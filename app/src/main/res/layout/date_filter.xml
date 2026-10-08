@@ -1,0 +1,66 @@
+<!--
+  Copyright (c) 2010 Denis Solonenko.
+  All rights reserved. This program and the accompanying materials
+  are made available under the terms of the GNU Public License v2.0
+  which accompanies this distribution, and is available at
+  http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+  
+  Contributors:
+      Denis Solonenko - initial API and implementation
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	android:layout_width="fill_parent"
+	android:layout_height="fill_parent"
+	android:minWidth="300dp"
+	android:background="@color/accent_light_color"
+	android:orientation="vertical">
+	<Spinner
+		android:id="@+id/period"
+		android:backgroundTint="@color/accent_color"
+		android:layout_width="fill_parent"
+		android:layout_height="wrap_content"
+		android:textColor="@color/main_text_color"
+		android:layout_marginLeft="3dp"
+		android:layout_marginRight="3dp"
+		android:prompt="@string/period" />
+	<TextView
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_gravity="center"
+		android:textColor="@color/main_text_color"
+		android:text="@string/period_from" />
+	<Button
+		android:id="@+id/bPeriodFrom"
+		android:layout_width="fill_parent"
+		android:layout_height="wrap_content"
+		android:backgroundTint="@color/button_background"
+		android:layout_marginLeft="3dp"
+		android:layout_marginRight="3dp"
+		android:enabled="false" />
+	<TextView
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:textColor="@color/main_text_color"
+		android:layout_gravity="center"
+		android:text="@string/period_to" />
+
+	<Button
+		android:id="@+id/bPeriodTo"
+		android:layout_width="fill_parent"
+		android:layout_height="wrap_content"
+		android:layout_marginLeft="3dp"
+		android:backgroundTint="@color/button_background"
+		android:layout_marginRight="3dp"
+		android:enabled="false" />
+	<Button
+		android:id="@+id/bNoFilter"
+		android:layout_width="fill_parent"
+		android:layout_height="wrap_content"
+		android:layout_marginLeft="3dp"
+		android:layout_marginTop="3dp"
+		android:layout_marginRight="3dp"
+		android:backgroundTint="@color/button_background"
+		android:drawableLeft="@drawable/actionbar_filter_cancel"
+		android:text="@string/no_filter" />
+	<include layout="@layout/ok_cancel_buttons" />
+</LinearLayout>
