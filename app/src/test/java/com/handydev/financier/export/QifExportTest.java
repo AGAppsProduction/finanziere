@@ -432,27 +432,27 @@ public class QifExportTest extends AbstractExportTest<QifExport, QifExportOption
     }
 
     private String exportAsString() throws Exception {
-        QifExportOptions options = new QifExportOptions(Currency.EMPTY, QifExportOptions.DEFAULT_DATE_FORMAT, null, WhereFilter.empty(), false);
+        QifExportOptions options = new QifExportOptions(Currency.EMPTY, QifExportOptions.DEFAULT_DATE_FORMAT, null, WhereFilter.empty());
         return exportAsString(options);
     }
 
     private String exportAsString(Currency currency) throws Exception {
-        QifExportOptions options = new QifExportOptions(currency, QifExportOptions.DEFAULT_DATE_FORMAT, null, WhereFilter.empty(), false);
+        QifExportOptions options = new QifExportOptions(currency, QifExportOptions.DEFAULT_DATE_FORMAT, null, WhereFilter.empty());
         return exportAsString(options);
     }
 
     private String exportAsString(String dateFormat) throws Exception {
-        QifExportOptions options = new QifExportOptions(Currency.EMPTY, dateFormat, null, WhereFilter.empty(), false);
+        QifExportOptions options = new QifExportOptions(Currency.EMPTY, dateFormat, null, WhereFilter.empty());
         return exportAsString(options);
     }
 
     private String exportAsString(WhereFilter filter) throws Exception {
-        QifExportOptions options = new QifExportOptions(Currency.EMPTY, QifExportOptions.DEFAULT_DATE_FORMAT, null, filter, false);
+        QifExportOptions options = new QifExportOptions(Currency.EMPTY, QifExportOptions.DEFAULT_DATE_FORMAT, null, filter);
         return exportAsString(options);
     }
 
     private String exportAsString(long[] accounts) throws Exception {
-        QifExportOptions options = new QifExportOptions(Currency.EMPTY, QifExportOptions.DEFAULT_DATE_FORMAT, accounts, WhereFilter.empty(), false);
+        QifExportOptions options = new QifExportOptions(Currency.EMPTY, QifExportOptions.DEFAULT_DATE_FORMAT, accounts, WhereFilter.empty());
         return exportAsString(options);
     }
 

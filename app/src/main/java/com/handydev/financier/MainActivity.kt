@@ -1,5 +1,17 @@
+/*******************************************************************************
+ * Copyright (c) 2010 Denis Solonenko.
+ * All rights reserved. This program and the accompanying materials
+ * are made available under the terms of the GNU Public License v2.0
+ * which accompanies this distribution, and is available at
+ * http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+ *
+ *
+ * Contributors:
+ * Denis Solonenko - initial API and implementation
+ */
 package com.handydev.financier
 
+import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.database.sqlite.SQLiteDatabase
@@ -11,18 +23,26 @@ import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.ViewModelProvider
 import androidx.viewpager2.widget.ViewPager2
+import com.google.android.gms.auth.api.signin.GoogleSignIn
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions
+import com.google.android.gms.common.api.Scope
+import com.google.api.services.drive.DriveScopes
+import com.handydev.financier.activity.PreferencesActivity.Companion.CHOOSE_ACCOUNT
 import com.handydev.financier.activity.RefreshSupportedActivity
+import com.handydev.financier.app.FinancierApp
+import com.handydev.financier.base.AbstractListFragment
 import com.handydev.financier.bus.RefreshData
 import com.handydev.financier.databinding.MainBinding
 import com.handydev.financier.db.DatabaseAdapter
 import com.handydev.financier.db.DatabaseHelper
 import com.handydev.financier.dialog.WebViewDialog
+import com.handydev.financier.export.drive.DriveBackupError
+import com.handydev.financier.protocol.IOnBackPressed
 import com.handydev.financier.utils.CurrencyCache
 import com.handydev.financier.utils.MyPreferences
 import com.handydev.financier.utils.PinProtection
-import com.handydev.financier.base.AbstractListFragment
 import com.handydev.financier.fragments.MenuListFragment
-import com.handydev.financier.protocol.IOnBackPressed
 import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode
@@ -46,6 +66,7 @@ class MainActivity : FragmentActivity() {
         eventBus = EventBus.getDefault()
         initialLoad()
         val tabPager = findViewById<ViewPager2>(R.id.mainViewPager)
+        tabPager.offscreenPageLimit = 4
         tabPager.isUserInputEnabled = false
     }
 
@@ -79,12 +100,6 @@ class MainActivity : FragmentActivity() {
             }
         }
         return super.onKeyUp(keyCode, event)
-    }
-
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        val fragment = supportFragmentManager.findFragmentByTag("f" + 4) as? MenuListFragment
-        fragment?.redirectedActivityResult(requestCode, resultCode, data)
-        super.onActivityResult(requestCode, resultCode, data)
     }
 
     override fun onResume() {
@@ -123,8 +138,7 @@ class MainActivity : FragmentActivity() {
 
     fun refreshCurrentTab() {
         for(fragment in supportFragmentManager.fragments) {
-            if(fragment.isVisible && fragment is RefreshSupportedActivity
-            ) {
+            if(fragment.isVisible && fragment is RefreshSupportedActivity) {
                 fragment.recreateCursor()
                 fragment.integrityCheck()
             }
@@ -173,5 +187,37 @@ class MainActivity : FragmentActivity() {
 
     private fun updateFieldInTable(db: SQLiteDatabase, table: String, id: Long, field: String, value: String) {
         db.execSQL("update $table set $field=? where _id=?", arrayOf<Any>(value, id))
+    }
+
+    // Google Drive Region
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (resultCode == Activity.RESULT_OK && requestCode == CHOOSE_ACCOUNT && data != null) {
+            handleSignInResult(data)
+        } else {
+            for(fragment in supportFragmentManager.fragments) {
+                if(fragment.isVisible && fragment is MenuListFragment) {
+                    fragment.redirectedActivityResult(requestCode, resultCode, data)
+                }
+            }
+        }
+    }
+
+    fun googleDriveLogin() {
+        val signInOptions = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+                .requestEmail()
+                .requestScopes(Scope(DriveScopes.DRIVE_FILE))
+                .build()
+        val client = GoogleSignIn.getClient(this, signInOptions)
+        startActivityForResult(client.signInIntent, CHOOSE_ACCOUNT)
+    }
+
+    private fun handleSignInResult(intent: Intent) {
+        GoogleSignIn.getSignedInAccountFromIntent(intent).addOnSuccessListener { googleSignInAccount: GoogleSignInAccount ->
+            MyPreferences.setGoogleDriveAccount(this, googleSignInAccount.email)
+            FinancierApp.driveClient.account = googleSignInAccount.account
+            EventBus.getDefault().post(MenuListFragment.ResumeDriveAction())
+        }.addOnFailureListener { e: Exception -> EventBus.getDefault().post(DriveBackupError(e.message)) }
     }
 }

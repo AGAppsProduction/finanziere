@@ -18,7 +18,7 @@ Financier is a fork of the great [Financisto](https://github.com/dsolonenko/fina
 - Recurring budgets
 - Projects and payees
 - Filtering and reporting
-- Cloud backup (Dropbox, Google Drive)
+- Cloud backup (Google Drive)
 - Automatic daily backups
 - QIF/CSV import/export
 

@@ -15,7 +15,6 @@ import android.content.Context;
 import android.database.Cursor;
 import android.util.Log;
 
-import com.dropbox.core.util.IOUtil;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
@@ -33,7 +32,6 @@ import com.handydev.financier.db.Database;
 import com.handydev.financier.db.DatabaseAdapter;
 import com.handydev.financier.db.DatabaseSchemaEvolution;
 import com.handydev.financier.export.Export;
-import com.handydev.financier.export.dropbox.Dropbox;
 
 import static com.handydev.financier.backup.Backup.RESTORE_SCRIPTS;
 import static com.handydev.financier.backup.Backup.tableHasOrder;
@@ -60,13 +58,6 @@ public class DatabaseImport extends FullDatabaseImport {
         return new DatabaseImport(context, db, in);
     }*/
 
-    public static DatabaseImport createFromDropboxBackup(Context context, DatabaseAdapter dbAdapter, Dropbox dropbox, String backupFile)
-            throws Exception {
-        InputStream inputStream = dropbox.getFileAsStream(backupFile);
-        InputStream in = new GZIPInputStream(inputStream);
-        return new DatabaseImport(context, dbAdapter, in);
-    }
-
     public DatabaseImport(Context context, DatabaseAdapter dbAdapter, InputStream backupStream) {
         super(context, dbAdapter);
         this.schemaEvolution = new DatabaseSchemaEvolution(context, Database.DATABASE_NAME, null, Database.DATABASE_VERSION);
@@ -82,7 +73,10 @@ public class DatabaseImport extends FullDatabaseImport {
             recoverDatabase(br);
             runRestoreAlterscripts();
         } finally {
-            IOUtil.closeInput(br);
+            try {
+                br.close();
+            } catch (IOException ignored) {
+            }
         }
     }
 

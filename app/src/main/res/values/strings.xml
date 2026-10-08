@@ -213,7 +213,6 @@
     <string name="csv_export_inprogress">Exporting database to CSV…</string>
     <string name="restore_database">Restore Database</string>
     <string name="restore_database_inprogress">Restoring database…</string>
-    <string name="restore_database_inprogress_dropbox">Restoring database…</string>
     <string name="restore_database_success">Database has been successfully restored.</string>
     <string name="gdocs_connection_failed">Can not connect to Google Drive.</string>
     <string name="gdocs_folder_not_configured">Please set the Google Drive backup folder in the preferences.</string>
@@ -616,19 +615,6 @@
     <string name="quick_menu_transaction_enabled">Blotter quick-menu</string>
     <string name="quick_menu_transaction_enabled_summary">Enable one-tap menu in the Blotter</string>
 
-    <string name="dropbox">Dropbox</string>
-    <string name="dropbox_authorize">Authorize</string>
-    <string name="dropbox_authorize_summary">Allow Financier to upload files to your Dropbox</string>
-    <string name="dropbox_unlink">Unlink</string>
-    <string name="dropbox_unlink_summary">Prevent Financier from uploading files to your Dropbox</string>
-    <string name="dropbox_upload_backup">Upload Backups</string>
-    <string name="dropbox_upload_backup_summary">Upload database backups to Dropbox</string>
-    <string name="dropbox_upload_autobackup">Upload Auto-backups</string>
-    <string name="dropbox_upload_autobackup_summary">Upload database auto-backups to Dropbox</string>
-    <string name="dropbox_uploading_file">Uploading file to Dropbox…</string>
-    <string name="dropbox_error">Error while working with Dropbox</string>
-    <string name="dropbox_auth_error">Not authorized to upload to Dropbox. Please check your Preferences.</string>
-    <string name="dropbox_loading_files">Loading files from Dropbox…</string>
 
     <string name="exchange_rates">Exchange rates</string>
     <string name="no_exchange_rates">No exchange rates</string>
@@ -653,7 +639,6 @@
     <string name="blotter_total_in_currency">All %s transactions</string>
     <string name="budget_total_in_currency">All %s budgets</string>
     <string name="home_currency_total">Total in home currency</string>
-    <string name="upload_to_dropbox">Upload to\nDropbox</string>
     <string name="not_available">N/A</string>
     <string name="rate_not_available_on_date_error" formatted="false">No exchange rate specified on %s to calculate between %s and %s</string>
 
@@ -758,9 +743,6 @@
 
     <string name="backup_database_online_google_drive">Google Drive Backup</string>
     <string name="restore_database_online_google_drive">Google Drive Restore</string>
-    <string name="backup_database_online_dropbox">Dropbox Backup</string>
-    <string name="restore_database_online_dropbox">Dropbox Restore</string>
-    <string name="backup_database_dropbox_inprogress">Backing up database…</string>
 
     <string name="request_permissions_title">Financier requires a few permissions to be granted manually.</string>
     <string name="request_permissions_description">Please grant the required permissions below, then return back to the previous screen and repeat the operation. Permissions can be revoked in the system Settings -> App Permissions.</string>
@@ -813,8 +795,6 @@
     <string name="restore_database_summary">Restore database from the local storage</string>
     <string name="backup_database_online_google_drive_summary">Backup database to Google Drive</string>
     <string name="restore_database_online_google_drive_summary">Restore database from Google Drive</string>
-    <string name="backup_database_online_dropbox_summary">Backup database to Dropbox</string>
-    <string name="restore_database_online_dropbox_summary">Restore database from Dropbox</string>
     <string name="backup_database_to_summary">Send database backup to email, etc</string>
     <string name="import_export_summary">Import/export database to another format like csv, qif, etc</string>
     <string name="mass_operations_summary">Apply operations to multiple transactions</string>
@@ -828,7 +808,7 @@
     <string name="auto_backup_reminder_enabled_summary">Remind if autobackup has not been enabled for a few days.</string>
     <string name="auto_backup_warning_enabled">Notify about failures</string>
     <string name="auto_backup_warning_summary">Notify if autobackup failed during the last execution.</string>
-    <string name="auto_backup_is_not_enabled">You should consider enabling autobackup to Google Drive or Dropbox to keep your data safe. Go to Menu -> Preferences -> Backup.</string>
+    <string name="auto_backup_is_not_enabled">You should consider enabling autobackup to Google Drive to keep your data safe. Go to Menu -> Preferences -> Backup.</string>
     <string name="integrity_error_message">%s (Tap to dismiss this message)</string>
     <string name="autobackup_failed_message">Autobackup failed at %1$s with error [%2$s].</string>
 

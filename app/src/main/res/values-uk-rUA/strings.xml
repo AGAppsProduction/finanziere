@@ -213,7 +213,6 @@
   <string name="csv_export_inprogress">Експорт бази даних в CSV...</string>
   <string name="restore_database">Відновлення бази даних</string>
   <string name="restore_database_inprogress">Відновлення бази даних...</string>
-  <string name="restore_database_inprogress_dropbox">Відновлення бази даних...</string>
   <string name="restore_database_success">Базу даних успішно відновлено.</string>
   <string name="gdocs_connection_failed">Не можна підключитися до Google Диска.</string>
   <string name="gdocs_folder_not_configured">Вкажіть папку для бекапів Google Диску у налаштуваннях.</string>
@@ -616,19 +615,6 @@
   <string name="quick_menu_transaction_enabled">Швидке меню журналу</string>
   <string name="quick_menu_transaction_enabled_summary">Увімкнути швидке меню у журналі</string>
 
-  <string name="dropbox">Dropbox</string>
-  <string name="dropbox_authorize">Авторизація</string>
-  <string name="dropbox_authorize_summary">Дозволити Financier вивантажувати файли на ваш Dropbox</string>
-  <string name="dropbox_unlink">Відв\'язати</string>
-  <string name="dropbox_unlink_summary">Заборонити Financier вивантажувати файли на ваш Dropbox </string>
-  <string name="dropbox_upload_backup">Вивантажувати бекапи</string>
-  <string name="dropbox_upload_backup_summary">Вивантажувати бекапи на Dropbox</string>
-  <string name="dropbox_upload_autobackup">Вивантажувати авто-бекапи</string>
-  <string name="dropbox_upload_autobackup_summary">Вивантажувати авто-бекапи на Dropbox</string>
-  <string name="dropbox_uploading_file">Вивантаження файлу на Dropbox…</string>
-  <string name="dropbox_error">Помилка при роботі з Dropbox</string>
-  <string name="dropbox_auth_error">Не дозволено вивантажувати в Dropbox. Будь ласка перевірте Налаштування.</string>
-  <string name="dropbox_loading_files">Завантаження файлів з Dropbox...</string>
 
   <string name="exchange_rates">Курси валют</string>
   <string name="no_exchange_rates">Немає курсів валют</string>
@@ -653,7 +639,6 @@
   <string name="blotter_total_in_currency">Усі %s транзакції</string>
   <string name="budget_total_in_currency">Усіх %s бюджети</string>
   <string name="home_currency_total">Всього в домашній валюті</string>
-  <string name="upload_to_dropbox">Завантажити у\nDropbox</string>
   <string name="not_available">Н/Д</string>
   <string name="rate_not_available_on_date_error" formatted="false">Немає обмінного курсу на %s, щоб обчислити суму від %s до %s</string>
 
@@ -758,9 +743,6 @@
 
   <string name="backup_database_online_google_drive">Бекап в Google Диск</string>
   <string name="restore_database_online_google_drive">Відновлення з Google Диску</string>
-  <string name="backup_database_online_dropbox">Бекап в Dropbox</string>
-  <string name="restore_database_online_dropbox">Відновлення з Dropbox</string>
-  <string name="backup_database_dropbox_inprogress">Бекап бази даних…</string>
 
   <string name="request_permissions_title">Financier вимагає кілька дозволів наданих вручну.</string>
   <string name="request_permissions_description">Надайте дозвіл нижче, а потім поверніться до попереднього екрану і повторіть операцію. Дозволи можна відкликати у системних налаштуваннях -&gt; Дозволи для додатків.</string>
@@ -813,8 +795,6 @@
   <string name="restore_database_summary">Відновлення бази даних з локального сховища</string>
   <string name="backup_database_online_google_drive_summary">Бекап бази даних на Google Диск</string>
   <string name="restore_database_online_google_drive_summary">Відновлення бази даних з Google Диску</string>
-  <string name="backup_database_online_dropbox_summary">Зберегти базу даних в Dropbox</string>
-  <string name="restore_database_online_dropbox_summary">Відновити базу даних з Dropbox</string>
   <string name="backup_database_to_summary">Надсилати бекап бази даних на електронну пошту і т. д</string>
   <string name="import_export_summary">Імпорт/експорт бази даних в інший формат на csv, qif, тощо</string>
   <string name="mass_operations_summary">Застосувати операції для кількох транзакцій</string>
@@ -828,7 +808,7 @@
   <string name="auto_backup_reminder_enabled_summary">Нагадувати, якщо авто-бекап не відбуся протягом декількох днів.</string>
   <string name="auto_backup_warning_enabled">Сповіщати про проблеми</string>
   <string name="auto_backup_warning_summary">Сповіщати, якщо авто-бекап не вдався під час останнього виконання.</string>
-  <string name="auto_backup_is_not_enabled">Ви повинні розглянути можливість увімкнення авто-бекапу до Google Диску або Dropbox, щоб зберегти ваші дані. Відкрийте меню -&gt; Налаштування -&gt; Бекап.</string>
+  <string name="auto_backup_is_not_enabled">Ви повинні розглянути можливість увімкнення авто-бекапу до Google Диску, щоб зберегти ваші дані. Відкрийте меню -&gt; Налаштування -&gt; Бекап.</string>
   <string name="integrity_error_message">%s (Натисніть, щоб відхилити це повідомлення)</string>
   <string name="autobackup_failed_message">Помилка авто-бекапу при %1$s з помилкою [%2$s].</string>
 

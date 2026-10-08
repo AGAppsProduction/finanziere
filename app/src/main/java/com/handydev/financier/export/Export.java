@@ -30,9 +30,8 @@ import java.util.zip.GZIPOutputStream;
 import com.handydev.financier.R;
 import com.handydev.financier.activity.RequestPermission;
 import com.handydev.financier.app.FinancierApp;
-import com.handydev.financier.export.dropbox.Dropbox;
 import com.handydev.financier.utils.MyPreferences;
-import com.handydev.main.googledrive.GoogleDriveClient;
+import com.handydev.financier.googledrive.GoogleDriveClient;
 
 public abstract class Export {
 
@@ -116,12 +115,6 @@ public abstract class Export {
     public static File getBackupFile(Context context, String backupFileName) {
         File path = getBackupFolder(context);
         return new File(path, backupFileName);
-    }
-
-    public static void uploadBackupFileToDropbox(Context context, String backupFileName) throws Exception {
-        File file = getBackupFile(context, backupFileName);
-        Dropbox dropbox = new Dropbox(context);
-        dropbox.uploadFile(file);
     }
 
     public static void uploadBackupFileToGoogleDrive(Context context, String backupFileName) throws Exception {

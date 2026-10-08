@@ -522,16 +522,6 @@
   <string name="quick_menu_account_enabled_summary">Schnellauswahl-Menü für Konten aktivieren</string>
   <string name="quick_menu_transaction_enabled">Schnellauswahl-Menü Protokoll</string>
   <string name="quick_menu_transaction_enabled_summary">Schnellauswahl-Menü für Protokoll aktivieren</string>
-  <string name="dropbox">Dropbox</string>
-  <string name="dropbox_authorize">Autorisieren</string>
-  <string name="dropbox_authorize_summary">Financier das Hochladen von Dateien auf Dropbox erlauben</string>
-  <string name="dropbox_unlink">Verknüpfung aufheben</string>
-  <string name="dropbox_unlink_summary">Hochladen von Dateien auf Dropbox verhindern</string>
-  <string name="dropbox_upload_backup">Backups hochladen</string>
-  <string name="dropbox_upload_backup_summary">Hochladen von Datenbank-Backups zu Dropbox</string>
-  <string name="dropbox_upload_autobackup">Auto-Backups hochladen</string>
-  <string name="dropbox_upload_autobackup_summary">Auto-Datenbankbackups zu Dropbox hochladen</string>
-  <string name="dropbox_uploading_file">Datei zu Dropbox hochladen...</string>
   <string name="exchange_rates">Wechselkurse</string>
   <string name="no_exchange_rates">Keine Wechselkurse</string>
   <string name="exchange_rate">Wechselkurs</string>
@@ -553,7 +543,6 @@
   <string name="blotter_total_in_currency">Alle %s-Transaktionen</string>
   <string name="budget_total_in_currency">Alle %s Budgets</string>
   <string name="home_currency_total">Gesamt in Heimatwährung</string>
-    <string name="upload_to_dropbox">Hochladen zu\nDropbox</string>
   <string name="not_available">nicht verfügbar</string>
   <string name="rate_not_available_on_date_error" formatted="false">Keinen Wechselkurs für %s angegeben, um von %s zu %s umzurechnen</string>
     <string name="collapse_blotter_buttons">Schaltflächen im Protokoll zusammenlegen</string>

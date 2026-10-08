@@ -519,16 +519,6 @@
   <string name="quick_menu_account_enabled_summary">Activer le menu en  \"un-click\" sur les comptes</string>
   <string name="quick_menu_transaction_enabled">Blotter quick-menu</string>
   <string name="quick_menu_transaction_enabled_summary">Activer \"en un clic\" comme menu sur la liste des transactions</string>
-  <string name="dropbox">Dropbox</string>
-  <string name="dropbox_authorize">Autoriser</string>
-  <string name="dropbox_authorize_summary">Autoriser l\'envoie sur Dropbox</string>
-  <string name="dropbox_unlink">Dissocier</string>
-  <string name="dropbox_unlink_summary">Annuler l\'autorisation d\'envoi sur Dropbox</string>
-  <string name="dropbox_upload_backup">Upload Backups</string>
-  <string name="dropbox_upload_backup_summary">Upload backups sur Dropbox</string>
-  <string name="dropbox_upload_autobackup">Upload Auto-backups</string>
-  <string name="dropbox_upload_autobackup_summary">Upload auto-backups sur Dropbox</string>
-  <string name="dropbox_uploading_file">Envoie sur Dropbox...</string>
   <string name="exchange_rates">Taux de change</string>
   <string name="no_exchange_rates">Aucun taux de change</string>
   <string name="exchange_rate">Taux de change</string>
@@ -550,7 +540,6 @@
   <string name="blotter_total_in_currency">Toutes transactions %s</string>
   <string name="budget_total_in_currency">Tous budgets %s</string>
   <string name="home_currency_total">Total dans la monnaie par défaut</string>
-    <string name="upload_to_dropbox">Envoyer sur\nDropbox</string>
   <string name="not_available">Indisp.</string>
   <string name="rate_not_available_on_date_error" formatted="false">Pas de taux de change specifié pour le %s afin de calculer %s et %s</string>
     <string name="collapse_blotter_buttons">Réduires boutons</string>

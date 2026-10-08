@@ -520,16 +520,6 @@
   <string name="quick_menu_account_enabled_summary">Egy tappintásos menü engedélyezése a \'Számlák\' fül alatt</string>
   <string name="quick_menu_transaction_enabled">Napló gyorsmenüje</string>
   <string name="quick_menu_transaction_enabled_summary">Egy tappintásos menü engedélyezése a \'Napló\' fül alatt</string>
-  <string name="dropbox">Dropbox</string>
-  <string name="dropbox_authorize">Engedélyezés</string>
-  <string name="dropbox_authorize_summary">Engedje a Financiernak, hogy fájlokat töltsön fel a Dropboxára</string>
-  <string name="dropbox_unlink">Engedély megvonása</string>
-  <string name="dropbox_unlink_summary">Ne engedélyezze a Financiernak, hogy fájlokat töltsön fel a Dropboxára</string>
-  <string name="dropbox_upload_backup">Biztonsági mentések feltöltése</string>
-  <string name="dropbox_upload_backup_summary">Az adatbázis biztonsági mentések feltöltése Dropboxra</string>
-  <string name="dropbox_upload_autobackup">Automatikus biztonsági mentések feltöltése</string>
-  <string name="dropbox_upload_autobackup_summary">Az adatbázis automatikus biztonsági mentéseinek feltöltése Dropboxra</string>
-  <string name="dropbox_uploading_file">Fájl feltöltése Dropboxra…</string>
   <string name="exchange_rates">Átváltási árfolyamok</string>
   <string name="no_exchange_rates">Nincs még átváltási árfolyam megadva</string>
   <string name="exchange_rate">Átváltási árfolyam</string>
@@ -551,7 +541,6 @@
   <string name="blotter_total_in_currency">Az összes %s tranzakció</string>
   <string name="budget_total_in_currency">Az összes %s költségvetés</string>
   <string name="home_currency_total">Összesen a saját pénznemben</string>
-    <string name="upload_to_dropbox">Feltöltés\nDropboxra</string>
   <string name="not_available">-</string>
   <string name="rate_not_available_on_date_error" formatted="false">Nincs megadva %s-(je)i átváltási árfolyam a(z) %s és %s között</string>
     <string name="collapse_blotter_buttons">A napló gombjainak összecsukása</string>

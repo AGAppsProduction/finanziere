@@ -5,13 +5,11 @@ import androidx.appcompat.app.AlertDialog
 import android.app.ProgressDialog
 import android.content.DialogInterface
 import android.content.Intent
-import android.content.IntentSender.SendIntentException
 import android.os.Bundle
 import android.view.View
 import android.widget.ListView
 import android.widget.Toast
 import androidx.fragment.app.ListFragment
-import com.google.android.gms.common.GooglePlayServicesUtil
 import com.google.api.services.drive.model.File
 import com.handydev.financier.R
 import com.handydev.financier.activity.MenuListItem
@@ -20,10 +18,6 @@ import com.handydev.financier.app.FinancierApp
 import com.handydev.financier.export.csv.CsvExportOptions
 import com.handydev.financier.export.csv.CsvImportOptions
 import com.handydev.financier.export.drive.*
-import com.handydev.financier.export.dropbox.DropboxBackupTask
-import com.handydev.financier.export.dropbox.DropboxFileList
-import com.handydev.financier.export.dropbox.DropboxListFilesTask
-import com.handydev.financier.export.dropbox.DropboxRestoreTask
 import com.handydev.financier.export.qif.QifExportOptions
 import com.handydev.financier.export.qif.QifImportOptions
 import com.handydev.financier.service.DailyAutoBackupScheduler
@@ -198,81 +192,40 @@ class MenuListFragment: ListFragment() {
             return
         }
         dismissProgressDialog()
-        val files = event.files
-        var filteredFiles = ArrayList<File>()
-        for (file in files.files) {
-            if(file.mimeType == "application/vnd.google-apps.folder") {
-                continue
-            }
-            filteredFiles.add(file)
-        }
-        val fileNames = getFileNames(filteredFiles)
+        val driveFiles = ArrayList<File>(event.files.files ?: emptyList())
+        val fileNames = getFileNames(driveFiles)
         var selectedDriveFile : File? = null
         AlertDialog.Builder(requireActivity())
                 .setTitle(R.string.restore_database_online_google_drive)
                 .setPositiveButton(R.string.restore) { _, _ ->
-                    if (selectedDriveFile != null) {
+                    selectedDriveFile?.let {
                         progressDialog = ProgressDialog.show(context, null, getString(R.string.google_drive_restore_in_progress), true)
-                        bus!!.post(DoDriveRestore(selectedDriveFile))
+                        bus!!.post(DoDriveRestore(it))
                     }
                 }
                 .setSingleChoiceItems(fileNames, -1, DialogInterface.OnClickListener { _: DialogInterface?, which: Int ->
-                    if (which >= 0 && which < files.size) {
-                        selectedDriveFile = filteredFiles[which]
+                    if (which >= 0 && which < driveFiles.size) {
+                        selectedDriveFile = driveFiles[which]
                     }
                 })
                 .show()
     }
 
     private fun getFileNames(files: ArrayList<File>): Array<String?> {
-        var res = arrayOfNulls<String>(files.count())
-        var added = 0
-        for (file in files) {
-            res[added] = file.name
-            added += 1
-        }
-        return res
+        return Array(files.size) { files[it].name }
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
-    fun onDriveConnectionFailed(event: DriveConnectionFailed) {
+    fun onDriveAuthRequired(event: DriveAuthRequired) {
+        dismissProgressDialog()
         if(activity == null) {
             return
         }
-        dismissProgressDialog()
-        val connectionResult = event.connectionResult
-        if (connectionResult.hasResolution()) {
-            try {
-                connectionResult.startResolutionForResult(requireActivity(), RESOLVE_CONNECTION_REQUEST_CODE)
-            } catch (e: SendIntentException) {
-                // Unable to resolve, message user appropriately
-                onDriveBackupError(DriveBackupError(e.message))
-            }
-        } else {
-            GooglePlayServicesUtil.getErrorDialog(connectionResult.errorCode, requireActivity(), 0).show()
-        }
+        resumeGoogleDriveBackupAction = !event.resumeRestore
+        resumeGoogleDriveRestoreAction = event.resumeRestore
+        // started through the activity so the result is routed via MainActivity.onActivityResult
+        requireActivity().startActivityForResult(event.intent, RESOLVE_CONNECTION_REQUEST_CODE)
     }
-
-    @Subscribe(threadMode = ThreadMode.MAIN)
-    fun onDriveBackupFailed(event: DriveBackupFailure) {
-        if(activity == null) {
-            return
-        }
-        dismissProgressDialog()
-        onDriveBackupError(DriveBackupError(getString(R.string.gdocs_connection_failed)))
-       /* val status = event.status
-        if (status.hasResolution()) {
-            try {
-                status.startResolutionForResult(requireActivity(), RESOLVE_CONNECTION_REQUEST_CODE)
-            } catch (e: SendIntentException) {
-                // Unable to resolve, message user appropriately
-                onDriveBackupError(DriveBackupError(e.message))
-            }
-        } else {
-            GooglePlayServicesUtil.getErrorDialog(status.statusCode, requireActivity(), 0).show()
-        }*/
-    }
-
     @Subscribe(threadMode = ThreadMode.MAIN)
     fun onDriveBackupSuccess(event: DriveBackupSuccess) {
         dismissProgressDialog()
@@ -302,55 +255,17 @@ class MenuListFragment: ListFragment() {
 
     //@OnActivityResult(RESOLVE_CONNECTION_REQUEST_CODE)
     private fun onConnectionRequest(resultCode: Int) {
-        if (resultCode == Activity.RESULT_OK && activity != null) {
-            Toast.makeText(requireActivity(), R.string.google_drive_connection_resolved, Toast.LENGTH_LONG).show()
-        }
-    }
-
-    // dropbox
-    @Subscribe(threadMode = ThreadMode.MAIN)
-    fun doImportFromDropbox(event: DropboxFileList) {
-        val backupFiles = event.files
-        if (backupFiles != null && activity != null) {
-            val selectedDropboxFile = arrayOfNulls<String>(1)
-            AlertDialog.Builder(requireActivity())
-                    .setTitle(R.string.restore_database_online_dropbox)
-                    .setPositiveButton(R.string.restore) { _, _ ->
-                        if (selectedDropboxFile[0] != null) {
-                            val d = ProgressDialog.show(requireActivity(), null, getString(R.string.restore_database_inprogress_dropbox), true)
-                            DropboxRestoreTask(requireActivity(), d, selectedDropboxFile[0]).execute()
-                        }
-                    }
-                    .setSingleChoiceItems(backupFiles, -1, DialogInterface.OnClickListener { dialog: DialogInterface?, which: Int ->
-                        if (which >= 0 && which < backupFiles.size) {
-                            selectedDropboxFile[0] = backupFiles[which]
-                        }
-                    })
-                    .show()
-        }
-    }
-
-    @Subscribe(threadMode = ThreadMode.MAIN)
-    fun doDropboxBackup(e: StartDropboxBackup?) {
-        if(activity == null) {
+        if (activity == null) {
             return
         }
-        val d = ProgressDialog.show(requireActivity(), null, this.getString(R.string.backup_database_dropbox_inprogress), true)
-        DropboxBackupTask(requireActivity(), d).execute()
-    }
-
-    @Subscribe(threadMode = ThreadMode.MAIN)
-    fun doDropboxRestore(e: StartDropboxRestore?) {
-        if(activity == null) {
-            return
+        if (resultCode == Activity.RESULT_OK) {
+            bus!!.post(ResumeDriveAction())
+        } else {
+            resumeGoogleDriveBackupAction = false
+            resumeGoogleDriveRestoreAction = false
+            onDriveBackupError(DriveBackupError(getString(R.string.gdocs_connection_failed)))
         }
-        val d = ProgressDialog.show(requireActivity(), null, this.getString(R.string.dropbox_loading_files), true)
-        DropboxListFilesTask(requireActivity(), d).execute()
     }
-
-    class StartDropboxBackup
-
-    class StartDropboxRestore
 
     class StartDriveBackup
 

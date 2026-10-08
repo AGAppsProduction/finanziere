@@ -520,16 +520,6 @@
   <string name="quick_menu_account_enabled_summary">Enable one-tap menu in the Accounts</string>
   <string name="quick_menu_transaction_enabled">Blotter quick-menu</string>
   <string name="quick_menu_transaction_enabled_summary">Enable one-tap menu in the Blotter</string>
-  <string name="dropbox">Dropbox</string>
-  <string name="dropbox_authorize">Autorizzare</string>
-  <string name="dropbox_authorize_summary">Permetti a Financier di caricare i file sul tuo Dropbox</string>
-  <string name="dropbox_unlink">Scollegare</string>
-  <string name="dropbox_unlink_summary">Impedisci a Financier di caricare i file sul tuo Dropbox</string>
-  <string name="dropbox_upload_backup">Carica i backup</string>
-  <string name="dropbox_upload_backup_summary">Carica i backup dei database su Dropbox</string>
-  <string name="dropbox_upload_autobackup">Carica i backup automatici</string>
-  <string name="dropbox_upload_autobackup_summary">Carica i backup automatici del database su Dropbox</string>
-  <string name="dropbox_uploading_file">Caricamento del file su Dropbox…</string>
   <string name="exchange_rates">Tassi di cambio</string>
   <string name="no_exchange_rates">Nessun tasso di cambio</string>
   <string name="exchange_rate">Tasso di cambio</string>
@@ -551,7 +541,6 @@
   <string name="blotter_total_in_currency">Tutte le transazioni di %s</string>
   <string name="budget_total_in_currency">Tutti i budget di %s</string>
   <string name="home_currency_total">Totale nella valuta principale</string>
-    <string name="upload_to_dropbox">Carica su\nDropbox</string>
   <string name="not_available">N/D</string>
   <string name="rate_not_available_on_date_error" formatted="false">No exchange rate specified on %s to calculate between %s and %s</string>
     <string name="collapse_blotter_buttons">Collapse Blotter buttons</string>

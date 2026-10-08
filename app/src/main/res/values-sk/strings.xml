@@ -520,16 +520,6 @@
   <string name="quick_menu_account_enabled_summary">Povoliť menu \"na dotyk\" v Účtoch</string>
   <string name="quick_menu_transaction_enabled">Rýchle menu Účtovnej knihy</string>
   <string name="quick_menu_transaction_enabled_summary">Povoliť menu \"na dotyk\" v Účtovnej knihe</string>
-  <string name="dropbox">Dropbox</string>
-  <string name="dropbox_authorize">Povoliť</string>
-  <string name="dropbox_authorize_summary">Povoliť nahrávanie súborov na váš Dropbox</string>
-  <string name="dropbox_unlink">Zrušiť prepojenie</string>
-  <string name="dropbox_unlink_summary">Zakázať nahrávanie súborov na váš Dropbox</string>
-  <string name="dropbox_upload_backup">Nahrať zálohy</string>
-  <string name="dropbox_upload_backup_summary">Nahrať zálohy databázy na Dropbox</string>
-  <string name="dropbox_upload_autobackup">Nahrať automatické zálohy</string>
-  <string name="dropbox_upload_autobackup_summary">Nahrať automatické zálohy databázy na Dropbox</string>
-  <string name="dropbox_uploading_file">Nahrávam súbor na Dropbox...</string>
   <string name="exchange_rates">Výmenné kurzy</string>
   <string name="no_exchange_rates">Žiadne výmenné kurzy</string>
   <string name="exchange_rate">Výmenný kurz</string>
@@ -551,7 +541,6 @@
   <string name="blotter_total_in_currency">Všetky transakcie %s</string>
   <string name="budget_total_in_currency">Všetky rozpočty %s</string>
   <string name="home_currency_total">Súčet v domácej mene</string>
-    <string name="upload_to_dropbox">Nahrať na\nDropbox</string>
   <string name="not_available">Nedostupné</string>
   <string name="rate_not_available_on_date_error" formatted="false">Na %s nie je uvedený žiadny výmenný kurz pre prepočet z %s na %s</string>
     <string name="collapse_blotter_buttons">Zbaliť tlačidlo účtovnej knihy</string>

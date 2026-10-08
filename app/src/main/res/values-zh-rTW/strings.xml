@@ -522,16 +522,6 @@
   <string name="quick_menu_account_enabled_summary">在帳戶畫面啟用單按選單</string>
   <string name="quick_menu_transaction_enabled">明細畫面快速選單</string>
   <string name="quick_menu_transaction_enabled_summary">在明細畫面啟用單按選單</string>
-  <string name="dropbox">Dropbox</string>
-  <string name="dropbox_authorize">授權</string>
-  <string name="dropbox_authorize_summary">允許 Financier 上傳檔案到您的 Dropbox</string>
-  <string name="dropbox_unlink">解除連結</string>
-  <string name="dropbox_unlink_summary">防止 Financier 上傳檔案到您的 Dropbox</string>
-  <string name="dropbox_upload_backup">上傳備份</string>
-  <string name="dropbox_upload_backup_summary">將資料庫備份檔上傳到 Dropbox</string>
-  <string name="dropbox_upload_autobackup">上傳自動備份</string>
-  <string name="dropbox_upload_autobackup_summary">將資料庫自動備份檔上傳到 Dropbox</string>
-  <string name="dropbox_uploading_file">正在上傳檔案到 Dropbox…</string>
   <string name="exchange_rates">匯率</string>
   <string name="no_exchange_rates">無匯率</string>
   <string name="exchange_rate">匯率</string>
@@ -553,7 +543,6 @@
   <string name="blotter_total_in_currency">所有 %s 交易</string>
   <string name="budget_total_in_currency">所有 %s 預算</string>
   <string name="home_currency_total">以本國貨幣計算的總額</string>
-    <string name="upload_to_dropbox">上傳到\nDropbox</string>
   <string name="not_available">N/A</string>
   <string name="rate_not_available_on_date_error" formatted="false">%s 沒有指定 %s 與 %s 之間的匯率</string>
     <string name="collapse_blotter_buttons">縮合明細畫面按鈕</string>
@@ -647,16 +636,11 @@
   </string-array>
   <string name="app_description">開放原始碼個人記帳程式</string>
     <string name="account_by_currency">所有 %s 帳戶</string>
-  <string name="backup_database_dropbox_inprogress">正在備份資料庫…</string>
-  <string name="backup_database_online_dropbox">Dropbox 備份</string>
   <string name="backup_database_online_google_drive">Google Drive 備份</string>
     <string name="budget_type_saving">儲蓄</string>
   <string name="budget_type_saving_summary">為了存錢的預算</string>
     <string name="downloading_rates">正在取得 %s 的匯率…</string>
   <string name="downloading_rates_result">匯率已更新完成</string>
-  <string name="dropbox_auth_error">未取得 Dropbox 上傳授權，請檢查您的設定。</string>
-  <string name="dropbox_error">操作 Dropbox 過程中出錯</string>
-  <string name="dropbox_loading_files">正在從 Dropbox 載入檔案…</string>
   <string name="exchange_rate_provider">匯率提供者</string>
     <string name="exchange_rate_provider_summary">選擇匯率資料的提供者</string>
     <string name="file_import_utf8_warning">請確認檔案是 UTF-8 編碼</string>
@@ -691,8 +675,6 @@
     <string name="request_permissions_storage_description">需要此權限以讀寫記憶卡上的備份檔。</string>
   <string name="request_permissions_storage_title">寫入外部儲存裝置</string>
   <string name="request_permissions_title">Financier 需要您手動允許一些權限。</string>
-  <string name="restore_database_inprogress_dropbox">正在匯回資料庫…</string>
-  <string name="restore_database_online_dropbox">Dropbox 復原</string>
   <string name="restore_database_online_google_drive">Google Drive 復原</string>
   <string name="show_is_ccard_payment">顯示「信用卡付款」</string>
   <string name="show_is_ccard_payment_summary">顯示勾選框以設定信用卡付款</string>

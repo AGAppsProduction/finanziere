@@ -520,16 +520,6 @@
   <string name="quick_menu_account_enabled_summary">Enable one-tap menu in the Accounts</string>
   <string name="quick_menu_transaction_enabled">Meniu-rapid operațiuni</string>
   <string name="quick_menu_transaction_enabled_summary">Activare meniu o-apasare în Operaţiuni</string>
-  <string name="dropbox">Dropbox</string>
-  <string name="dropbox_authorize">Autorizare</string>
-  <string name="dropbox_authorize_summary">Allow Financier to upload files to your Dropbox</string>
-  <string name="dropbox_unlink">Anulare legătură</string>
-  <string name="dropbox_unlink_summary">Prevent Financier from uploading files to your Dropbox</string>
-  <string name="dropbox_upload_backup">Încarcă backup-uri</string>
-  <string name="dropbox_upload_backup_summary">Upload database backups to Dropbox</string>
-  <string name="dropbox_upload_autobackup">Upload Auto-backups</string>
-  <string name="dropbox_upload_autobackup_summary">Upload database auto-backups to Dropbox</string>
-  <string name="dropbox_uploading_file">Încarcă fișierul în Dropbox…</string>
   <string name="exchange_rates">Cursuri de schimb</string>
   <string name="no_exchange_rates">Fără rate de schimb</string>
   <string name="exchange_rate">Curs de schimb</string>
@@ -551,7 +541,6 @@
   <string name="blotter_total_in_currency">Toate tranzacțiile %s</string>
   <string name="budget_total_in_currency">Toate bugetele %s</string>
   <string name="home_currency_total">Total în moneda locală</string>
-    <string name="upload_to_dropbox">Încărcaţi în\nDropbox</string>
   <string name="not_available">N/A</string>
   <string name="rate_not_available_on_date_error" formatted="false">No exchange rate specified on %s to calculate between %s and %s</string>
     <string name="collapse_blotter_buttons">Extinde butoanele din Operaţiuni</string>

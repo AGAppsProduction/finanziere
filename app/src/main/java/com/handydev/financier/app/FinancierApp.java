@@ -7,7 +7,7 @@ import androidx.multidex.MultiDexApplication;
 
 import com.handydev.financier.FinancierApplication;
 import com.handydev.financier.utils.MyPreferences;
-import com.handydev.main.googledrive.GoogleDriveClient;
+import com.handydev.financier.googledrive.GoogleDriveClient;
 
 import org.androidannotations.annotations.AfterInject;
 import org.androidannotations.annotations.EApplication;

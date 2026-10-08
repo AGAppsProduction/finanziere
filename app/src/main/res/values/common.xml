@@ -10,7 +10,7 @@
 	  Denis Solonenko - initial API and implementation
 -->
 <resources>
-	<string name="app_name">Financier</string>
+	<string name="app_name">Finanziere</string>
 	<string name="app_description">Open-source personal finance tracker</string>
     <color name="scheduled">#7cc623</color>
 	<color name="positive_amount">#66bb6a</color>

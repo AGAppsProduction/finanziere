@@ -31,7 +31,6 @@ import com.handydev.financier.dialog.FolderBrowser
 import com.handydev.financier.dialog.PinDialogPreference
 import com.handydev.financier.export.Export
 import com.handydev.financier.export.drive.DriveBackupError
-import com.handydev.financier.export.dropbox.Dropbox
 import com.handydev.financier.rates.ExchangeRateProviderFactory
 import com.handydev.financier.utils.FingerprintUtils.fingerprintUnavailable
 import com.handydev.financier.utils.FingerprintUtils.reasonWhyFingerprintUnavailable
@@ -42,7 +41,6 @@ import org.greenrobot.eventbus.EventBus
 
 class PreferencesFragment: PreferenceFragmentCompat(), SharedPreferences.OnSharedPreferenceChangeListener, PinView.PinListener {
     var pOpenExchangeRatesAppId: Preference? = null
-    var dropbox: Dropbox? = null
     private var rootKey: String? = null
     private var pinDialog: Dialog? = null
     private var pinPreference: Preference? = null
@@ -79,7 +77,6 @@ class PreferencesFragment: PreferenceFragmentCompat(), SharedPreferences.OnShare
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         this.rootKey = rootKey
-        dropbox = Dropbox(context)
         setPreferencesFromResource(R.xml.preferences, rootKey)
         if(rootKey != null) {
             return
@@ -121,16 +118,6 @@ class PreferencesFragment: PreferenceFragmentCompat(), SharedPreferences.OnShare
             setGDriveBackupFolder()
             true
         }
-        val pAuthDropbox: Preference? = preferenceScreen.findPreference("dropbox_authorize")
-        pAuthDropbox?.setOnPreferenceClickListener {
-            authDropbox()
-            true
-        }
-        val pDeauthDropbox: Preference? = preferenceScreen.findPreference("dropbox_unlink")
-        pDeauthDropbox?.setOnPreferenceClickListener {
-            deAuthDropbox()
-            true
-        }
         val pExchangeProvider: Preference? =
             preferenceScreen.findPreference("exchange_rate_provider")
         pOpenExchangeRatesAppId = preferenceScreen.findPreference("openexchangerates_app_id")
@@ -153,7 +140,6 @@ class PreferencesFragment: PreferenceFragmentCompat(), SharedPreferences.OnShare
             )
             useFingerprint?.isEnabled = false
         }
-        linkToDropbox()
         setCurrentDatabaseBackupFolder()
         enableOpenExchangeApp()
         selectAccount()
@@ -193,11 +179,12 @@ class PreferencesFragment: PreferenceFragmentCompat(), SharedPreferences.OnShare
     private fun chooseAccount() {
         val signInOptions: GoogleSignInOptions = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
             .requestEmail()
-            .requestScopes(Scope(DriveScopes.DRIVE_FILE), Scope(DriveScopes.DRIVE_APPDATA))
+            .requestScopes(Scope(DriveScopes.DRIVE_FILE))
             .build()
         val client: GoogleSignInClient = GoogleSignIn.getClient(requireContext(), signInOptions)
         client.signOut().addOnSuccessListener {
             MyPreferences.setGoogleDriveAccount(this@PreferencesFragment.context, "")
+            FinancierApp.driveClient.account = null
             startActivityForResult(client.signInIntent, PreferencesActivity.CHOOSE_ACCOUNT)
         }
     }
@@ -225,13 +212,6 @@ class PreferencesFragment: PreferenceFragmentCompat(), SharedPreferences.OnShare
             }
             return null
         }
-
-    private fun linkToDropbox() {
-        val dropboxAuthorized: Boolean = MyPreferences.isDropboxAuthorized(context)
-        preferenceScreen.findPreference<Preference>("dropbox_unlink")?.isEnabled = dropboxAuthorized
-        preferenceScreen.findPreference<Preference>("dropbox_upload_backup")?.isEnabled = dropboxAuthorized
-        preferenceScreen.findPreference<Preference>("dropbox_upload_autobackup")?.isEnabled = dropboxAuthorized
-    }
 
     private fun selectDatabaseBackupFolder() {
         val intent = Intent(context, FolderBrowser::class.java)
@@ -284,15 +264,6 @@ class PreferencesFragment: PreferenceFragmentCompat(), SharedPreferences.OnShare
         return intent
     }
 
-    private fun authDropbox() {
-        dropbox?.startAuth()
-    }
-
-    private fun deAuthDropbox() {
-        dropbox?.deAuth()
-        linkToDropbox()
-    }
-
     override fun onPause() {
         super.onPause()
         if(rootKey == null) {
@@ -308,9 +279,7 @@ class PreferencesFragment: PreferenceFragmentCompat(), SharedPreferences.OnShare
             PreferenceManager.getDefaultSharedPreferences(context)
                 .registerOnSharedPreferenceChangeListener(this)
             PinProtection.unlock(context)
-            dropbox?.completeAuth()
-            linkToDropbox()
-        }
+            }
     }
 }
 

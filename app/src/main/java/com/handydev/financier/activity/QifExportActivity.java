@@ -33,7 +33,6 @@ public class QifExportActivity extends AbstractExportActivity implements Activit
 
     public static final String QIF_EXPORT_SELECTED_ACCOUNTS = "QIF_EXPORT_SELECTED_ACCOUNTS";
     public static final String QIF_EXPORT_DATE_FORMAT = "QIF_EXPORT_DATE_FORMAT";
-    public static final String QIF_EXPORT_UPLOAD_TO_DROPBOX = "QIF_EXPORT_UPLOAD_TO_DROPBOX";
 
     private final CurrencyExportPreferences currencyPreferences = new CurrencyExportPreferences("qif");
 
@@ -126,8 +125,6 @@ public class QifExportActivity extends AbstractExportActivity implements Activit
         }
         Spinner dateFormats = (Spinner)findViewById(R.id.spinnerDateFormats);
         data.putExtra(QIF_EXPORT_DATE_FORMAT, dateFormats.getSelectedItem().toString());
-        CheckBox uploadToDropbox = (CheckBox)findViewById(R.id.checkboxUploadToDropbox);
-        data.putExtra(QIF_EXPORT_UPLOAD_TO_DROPBOX, uploadToDropbox.isChecked());
     }
 
     private long[] getSelectedAccountsIds() {
@@ -157,8 +154,6 @@ public class QifExportActivity extends AbstractExportActivity implements Activit
 
         Spinner dateFormats = (Spinner)findViewById(R.id.spinnerDateFormats);
 		editor.putInt(QIF_EXPORT_DATE_FORMAT, dateFormats.getSelectedItemPosition());
-        CheckBox uploadToDropbox = (CheckBox)findViewById(R.id.checkboxUploadToDropbox);
-        editor.putBoolean(QIF_EXPORT_UPLOAD_TO_DROPBOX, uploadToDropbox.isChecked());
 
 		editor.apply();
 	}
@@ -184,8 +179,6 @@ public class QifExportActivity extends AbstractExportActivity implements Activit
         Spinner dateFormats = (Spinner)findViewById(R.id.spinnerDateFormats);
         dateFormats.setSelection(preferences.getInt(QIF_EXPORT_DATE_FORMAT, 0));
 
-        CheckBox uploadToDropbox = (CheckBox)findViewById(R.id.checkboxUploadToDropbox);
-        uploadToDropbox.setChecked(preferences.getBoolean(QIF_EXPORT_UPLOAD_TO_DROPBOX, false));
 	}
 
     private void parseSelectedAccounts(String selectedIds) {

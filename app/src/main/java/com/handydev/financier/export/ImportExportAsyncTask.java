@@ -25,7 +25,6 @@ import com.handydev.financier.utils.MyPreferences;
 
 import org.greenrobot.eventbus.EventBus;
 
-import static com.handydev.financier.export.Export.uploadBackupFileToDropbox;
 import static com.handydev.financier.export.Export.uploadBackupFileToGoogleDrive;
 
 public abstract class ImportExportAsyncTask extends AsyncTask<String, String, Object> {
@@ -66,17 +65,6 @@ public abstract class ImportExportAsyncTask extends AsyncTask<String, String, Ob
     protected abstract Object work(Context context, DatabaseAdapter db, String... params) throws Exception;
 
     protected abstract String getSuccessMessage(Object result);
-
-    protected void doUploadToDropbox(Context context, String backupFileName) throws Exception {
-        if (MyPreferences.isDropboxUploadBackups(context)) {
-            doForceUploadToDropbox(context, backupFileName);
-        }
-    }
-
-    protected void doForceUploadToDropbox(Context context, String backupFileName) throws Exception {
-        publishProgress(context.getString(R.string.dropbox_uploading_file));
-        uploadBackupFileToDropbox(context, backupFileName);
-    }
 
     void doUploadToGoogleDrive(Context context, String backupFileName) throws Exception {
         if (MyPreferences.isGoogleDriveUploadBackups(context)) {

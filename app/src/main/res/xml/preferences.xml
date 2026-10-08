@@ -1,13 +1,3 @@
-<!--
-  Copyright (c) 2010 Denis Solonenko.
-  All rights reserved. This program and the accompanying materials
-  are made available under the terms of the GNU Public License v2.0
-  which accompanies this distribution, and is available at
-  http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
-  
-  Contributors:
-      Denis Solonenko - initial API and implementation
--->
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
     <PreferenceCategory android:title="@string/user_interface">
         <ListPreference
@@ -26,6 +16,7 @@
             android:title="@string/startup_screen" />
         <PreferenceScreen
             android:summary="@string/accounts_list_screen_summary"
+            android:key="accounts_list_screen_key"
             android:title="@string/accounts_list_screen">
             <CheckBoxPreference
                 android:defaultValue="true"
@@ -62,6 +53,7 @@
         </PreferenceScreen>
         <PreferenceScreen
             android:summary="@string/blotter_screen_summary"
+            android:key="blotter_screen_key"
             android:title="@string/blotter_screen">
             <CheckBoxPreference
                 android:defaultValue="true"
@@ -86,6 +78,7 @@
         </PreferenceScreen>
         <PreferenceScreen
             android:summary="@string/transaction_screen_summary"
+            android:key="transaction_screen_key"
             android:title="@string/transaction_screen">
             <PreferenceCategory android:title="@string/category_selector">
                 <!-- todo.mb: remove it as not used really >> -->
@@ -304,11 +297,7 @@
             android:key="auto_backup_enabled"
             android:summary="@string/auto_backup_enabled_summary"
             android:title="@string/auto_backup_enabled" />
-        <com.handydev.financier.dialog.TimePreference
-            android:dependency="auto_backup_enabled"
-            android:key="auto_backup_time"
-            android:summary="@string/auto_backup_time_summary"
-            android:title="@string/auto_backup_time" />
+
         <CheckBoxPreference
             android:defaultValue="true"
             android:dependency="auto_backup_enabled"
@@ -317,25 +306,31 @@
             android:title="@string/auto_backup_warning_enabled" />
     </PreferenceCategory>
 
-    <PreferenceCategory android:title="@string/dropbox">
+    <PreferenceCategory android:title="@string/gdocs_backup">
         <Preference
-            android:key="dropbox_authorize"
-            android:summary="@string/dropbox_authorize_summary"
-            android:title="@string/dropbox_authorize" />
-        <Preference
-            android:key="dropbox_unlink"
-            android:summary="@string/dropbox_unlink_summary"
-            android:title="@string/dropbox_unlink" />
+            android:key="google_drive_backup_account"
+            android:summary="@string/google_drive_backup_account_summary"
+            android:title="@string/google_drive_backup_account" />
+        <!--CheckBoxPreference
+            android:defaultValue="false"
+            android:key="google_drive_backup_full_readonly"
+            android:summary="@string/google_drive_backup_full_readonly_summary"
+            android:title="@string/google_drive_backup_full_readonly" /-->
+        <EditTextPreference
+            android:defaultValue="Financier Backups"
+            android:key="backup_folder"
+            android:summary="@string/backup_folder_summary"
+            android:title="@string/backup_folder" />
         <CheckBoxPreference
             android:defaultValue="false"
-            android:key="dropbox_upload_backup"
-            android:summary="@string/dropbox_upload_backup_summary"
-            android:title="@string/dropbox_upload_backup" />
-        <CheckBoxPreference
+            android:key="google_drive_upload_backup"
+            android:summary="@string/google_drive_upload_backup_summary"
+            android:title="@string/google_drive_upload_backup" />
+        <!--CheckBoxPreference
             android:defaultValue="false"
-            android:key="dropbox_upload_autobackup"
-            android:summary="@string/dropbox_upload_autobackup_summary"
-            android:title="@string/dropbox_upload_autobackup" />
+            android:key="google_drive_upload_autobackup"
+            android:summary="@string/google_drive_upload_autobackup_summary"
+            android:title="@string/google_drive_upload_autobackup" /-->
     </PreferenceCategory>
 
     <PreferenceCategory android:title="@string/exchange_rates">
@@ -417,6 +412,11 @@
             android:key="restore_missed_scheduled_transactions"
             android:summary="@string/restore_missed_scheduled_transactions_summary"
             android:title="@string/restore_missed_scheduled_transactions" />
+        <CheckBoxPreference
+            android:defaultValue="false"
+            android:key="acra.enable"
+            android:summary="@string/enable_crash_reporting_summary"
+            android:title="@string/enable_crash_reporting" />
     </PreferenceCategory>
 
 </PreferenceScreen>

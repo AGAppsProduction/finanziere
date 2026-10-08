@@ -520,16 +520,6 @@
   <string name="quick_menu_account_enabled_summary">Activar menú d\'un toc a Comptes</string>
   <string name="quick_menu_transaction_enabled">Menú ràpid a Registres</string>
   <string name="quick_menu_transaction_enabled_summary">Activar menú d\'un toc a Registres</string>
-  <string name="dropbox">Dropbox</string>
-  <string name="dropbox_authorize">Autoritzar</string>
-  <string name="dropbox_authorize_summary">Permet Financier carregar arxius al seu Dropbox</string>
-  <string name="dropbox_unlink">Desenllaça</string>
-  <string name="dropbox_unlink_summary">Impedir Financier de carregar arxius al seu Dropbox</string>
-  <string name="dropbox_upload_backup">Carregar còpies de seguretat</string>
-  <string name="dropbox_upload_backup_summary">Carregar còpies de seguretat de base de dades a Dropbox</string>
-  <string name="dropbox_upload_autobackup">Carregar còpies de seguretat automàtica</string>
-  <string name="dropbox_upload_autobackup_summary">Carregar còpies de seguretat automáticas de base de dades a Dropbox</string>
-  <string name="dropbox_uploading_file">Carregar l\'arxiu a Dropbox…</string>
   <string name="exchange_rates">Taxes de canvi</string>
   <string name="no_exchange_rates">Sense taxes de canvi</string>
   <string name="exchange_rate">Taxa de canvi</string>
@@ -551,7 +541,6 @@
   <string name="blotter_total_in_currency">Totes %s les transaccions</string>
   <string name="budget_total_in_currency">Tots %s els pressupostos</string>
   <string name="home_currency_total">Total en moneda local</string>
-    <string name="upload_to_dropbox">Pujar a \nDropbox</string>
   <string name="not_available">No disponible</string>
   <string name="rate_not_available_on_date_error" formatted="false">No hi ha ràtio de canvi especificat a %s per calcular entre %s i %s</string>
     <string name="collapse_blotter_buttons">Botons de contracció Blotter</string>
