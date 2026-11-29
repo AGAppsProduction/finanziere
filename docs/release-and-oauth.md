@@ -7,7 +7,7 @@
 
 ## Build
 
-Requirements: JDK 17 (`C:\Users\agrin\.jdks\jdk-17.0.21.0.3`), Android SDK with platform 35 and build-tools 35 (`C:\Users\agrin\Android`).
+Requirements: JDK 17 (`C:\Users\agrin\.jdks\jdk-17.0.21.0.3`), Android SDK with platform 36 and build-tools 36 (`C:\Users\agrin\Android`).
 
 ```powershell
 $env:JAVA_HOME = "C:\Users\agrin\.jdks\jdk-17.0.21.0.3"
@@ -16,7 +16,7 @@ $env:JAVA_HOME = "C:\Users\agrin\.jdks\jdk-17.0.21.0.3"
 ```
 
 Outputs: `app\build\outputs\apk\googleplay\debug\` and `app\build\outputs\bundle\googleplayRelease\`.
-The wrapper uses Gradle 8.10.2 (the same version is in `C:\Users\agrin\dev-tools\gradle-8.10.2`). `local.properties` must contain `sdk.dir=C\:\\Users\\agrin\\Android` (Android Studio creates it).
+The wrapper uses Gradle 8.11.1, the same as easy-vocabulary. `local.properties` must contain `sdk.dir=C\:\\Users\\agrin\\Android` (Android Studio creates it).
 
 ## Signing key
 
@@ -25,7 +25,7 @@ Same layout as the other apps, outside git, in `C:\Users\agrin\.android-keys\`:
 - `finanziere-release.jks`
 - `finanziere-signing.properties` (`storeFile`, `storePassword`, `keyAlias=finanziere`, `keyPassword`)
 
-Create both with `scripts\create-signing-key.ps1`. It generates the passwords itself and prints only the SHA-1 and SHA-256 fingerprints. `app/build.gradle` reads the properties file automatically; without it the release build is simply unsigned.
+Create both with `scripts\create-signing-key.ps1`. It generates the passwords itself and prints only the SHA-1 and SHA-256 fingerprints. `app/build.gradle` finds it automatically, or you can point at another file with `finanziere.signing=C:/path/to/file.properties` in `~/.gradle/gradle.properties` (the way easy-vocabulary does it). Without a key file the release build is simply unsigned.
 
 This is the **upload key**. Enrol the app in Play App Signing when you create it in Play Console, so Google holds the real signing key and a lost upload key can be reset. Back up the `.jks` and the properties file.
 

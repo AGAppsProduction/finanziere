@@ -8,7 +8,7 @@ Google Play: coming soon · Privacy policy: https://agappsproduction.com/finanzi
 
 Finanziere is derived from [Financier](https://github.com/handydevcom/financier) by Handydev, which is a fork of the great [Financisto](https://github.com/dsolonenko/financisto) by Denis Solonenko and contributors. Credits for the original authors are kept in the app (About) and in the source.
 
-Changes from Financier 2.0.25: new application id and name, Dropbox backup removed, Google Drive backup fixed, crash reporting removed, new icon, Android 15 (API 35) support, optional sample data.
+Changes from Financier 2.0.25: new application id and name, Dropbox backup removed, Google Drive backup fixed, crash reporting removed, new icon, Android 16 (API 36) support, optional sample data.
 
 ## Features
 

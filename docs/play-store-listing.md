@@ -70,5 +70,5 @@ Third-party SDKs bundled: Google Play services (sign-in) and Google API client f
 1. Make this repository public (GPL v2 requires the source to be available to recipients).
 2. Create the Google Cloud OAuth clients: steps in `docs/release-and-oauth.md`.
 3. Build a signed `.aab` (`./gradlew bundleGoogleplayRelease`, see `docs/release-and-oauth.md`) and upload it to the internal testing track.
-4. `targetSdkVersion` is 35 (Android 15). Check in Play Console whether a newer target is required at submission time; the next step would be API 36.
+4. `targetSdkVersion` is 36 (Android 16), the same as easy-vocabulary.
 5. Individual developer accounts may need a closed test with a minimum number of testers for a minimum number of days before production access. Check the Play Console dashboard.
