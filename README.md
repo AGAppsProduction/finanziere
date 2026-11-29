@@ -8,7 +8,7 @@ Google Play: coming soon · Privacy policy: https://agappsproduction.com/finanzi
 
 Finanziere is derived from [Financier](https://github.com/handydevcom/financier) by Handydev, which is a fork of the great [Financisto](https://github.com/dsolonenko/financisto) by Denis Solonenko and contributors. Credits for the original authors are kept in the app (About) and in the source.
 
-Changes from Financier 2.0.25: new application id and name, Dropbox backup removed, Google Drive backup fixed, crash reporting removed, new icon.
+Changes from Financier 2.0.25: new application id and name, Dropbox backup removed, Google Drive backup fixed, crash reporting removed, new icon, Android 15 (API 35) support, optional sample data.
 
 ## Features
 
@@ -26,11 +26,7 @@ Changes from Financier 2.0.25: new application id and name, Dropbox backup remov
 
 ## Building
 
-Open the project in Android Studio or run `./gradlew assembleGoogleplayDebug`.
-
-Google Drive backup needs an OAuth client in Google Cloud for the package `com.agappsproduction.finanziere` and your signing certificate's SHA-1.
-
-For release builds, put your signing details in `Keys/financier.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`). The `Keys/` folder and keystore files are git-ignored: never commit them.
+See [docs/release-and-oauth.md](docs/release-and-oauth.md) for building, signing and setting up Google Drive sign-in. In short: `./gradlew assembleGoogleplayDebug`. Release signing details are read from `~/.android-keys/finanziere-signing.properties` (or `Keys/financier.properties`), both outside git: never commit keystores or passwords.
 
 ## License
 

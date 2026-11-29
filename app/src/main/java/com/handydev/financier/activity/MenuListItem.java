@@ -25,6 +25,7 @@ import com.handydev.financier.export.csv.CsvImportTask;
 import com.handydev.financier.export.qif.QifExportOptions;
 import com.handydev.financier.export.qif.QifExportTask;
 import com.handydev.financier.export.qif.QifImportOptions;
+import com.handydev.financier.export.SampleDataTask;
 import com.handydev.financier.export.qif.QifImportTask;
 import com.handydev.financier.fragments.MenuListFragment;
 import com.handydev.financier.utils.EntityEnum;
@@ -168,6 +169,20 @@ public enum MenuListItem implements SummaryEntityEnum {
         @Override
         public void call(Activity activity) {
             activity.startActivity(new Intent(activity, PlannerActivity.class));
+        }
+    },
+    MENU_SAMPLE_DATA(R.string.load_sample_data, R.string.load_sample_data_summary, R.drawable.actionbar_db_restore) {
+        @Override
+        public void call(final Activity activity) {
+            new AlertDialog.Builder(activity)
+                    .setTitle(R.string.load_sample_data)
+                    .setMessage(R.string.load_sample_data_confirm)
+                    .setPositiveButton(R.string.ok, (dialog, which) -> {
+                        ProgressDialog d = ProgressDialog.show(activity, null, activity.getString(R.string.load_sample_data), true);
+                        new SampleDataTask(activity, d).execute();
+                    })
+                    .setNegativeButton(R.string.cancel, null)
+                    .show();
         }
     },
     MENU_PERMISSIONS(R.string.permissions, R.string.permissions_summary, R.drawable.ic_tab_about) {

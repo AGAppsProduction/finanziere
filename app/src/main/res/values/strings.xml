@@ -853,4 +853,8 @@
         <item>Show List</item>
     </string-array>
 
+    <string name="load_sample_data">Load sample data</string>
+    <string name="load_sample_data_summary">Add example accounts, categories and transactions to try the app</string>
+    <string name="load_sample_data_confirm">This adds three example accounts with categories, transactions and a budget. Your existing data is not changed. You can delete the examples later.</string>
+    <string name="load_sample_data_success">Sample data added</string>
 </resources>

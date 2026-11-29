@@ -11,7 +11,7 @@ Everything to paste into Play Console for the first release (1.0.0, versionCode 
 | Full description (4000 max) | `fastlane/metadata/android/en-US/full_description.txt` |
 | App icon 512x512 | `fastlane/metadata/android/en-US/images/icon.png` |
 | Feature graphic 1024x500 | `fastlane/metadata/android/en-US/images/featureGraphic.png` |
-| Phone screenshots (2 to 8, required) | Not made yet: capture them from the real app (see below) |
+| Phone screenshots (2 to 8, required) | Capture from the app after *Load sample data* (see below) |
 | App or game | App |
 | Category | Finance (alternative: Productivity) |
 | Tags | Personal finance, Budgeting (pick from the offered list) |
@@ -20,7 +20,7 @@ Everything to paste into Play Console for the first release (1.0.0, versionCode 
 | Privacy policy URL | https://agappsproduction.com/finanziere/privacy.html |
 | Price | Free, no in-app purchases, no ads |
 
-Screenshots: run the app on a phone or emulator with a few made-up accounts and transactions, then take 4 to 6 screenshots (accounts, add transaction, reports, budgets, backup). Use sample data only, never real finances.
+Screenshots: run a fresh install, choose menu > *Load sample data*, then take 4 to 6 screenshots (accounts, add transaction, reports, budgets, backup). Use sample data only, never real finances.
 
 ## App content declarations
 
@@ -68,7 +68,7 @@ Third-party SDKs bundled: Google Play services (sign-in) and Google API client f
 ## Before the first release
 
 1. Make this repository public (GPL v2 requires the source to be available to recipients).
-2. Create the Google Cloud OAuth client for `com.agappsproduction.finanziere` with the SHA-1 of the **Play app signing key** (and of your upload key for local test builds), then enable the Drive API and configure the OAuth consent screen (the `drive.file` scope is non-sensitive).
-3. Build a signed `.aab` (`./gradlew bundleGoogleplayRelease`) with your keystore in `Keys/` and upload it to the internal testing track.
-4. Check the current Play requirement for target API level: `targetSdkVersion` is 34 here, and new apps and updates are required to target a newer level.
+2. Create the Google Cloud OAuth clients: steps in `docs/release-and-oauth.md`.
+3. Build a signed `.aab` (`./gradlew bundleGoogleplayRelease`, see `docs/release-and-oauth.md`) and upload it to the internal testing track.
+4. `targetSdkVersion` is 35 (Android 15). Check in Play Console whether a newer target is required at submission time; the next step would be API 36.
 5. Individual developer accounts may need a closed test with a minimum number of testers for a minimum number of days before production access. Check the Play Console dashboard.
