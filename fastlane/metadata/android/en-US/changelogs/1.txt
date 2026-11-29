@@ -1,0 +1,4 @@
+First release of Finanziere, an open-source personal finance tracker based on Financier and Financisto.
+- Private by design: no ads, no analytics, no crash reporting
+- Optional backup to your own Google Drive
+- New app icon

@@ -8,17 +8,10 @@ apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-kapt'
 
-def acraUri = ""
-def acraLogin = ""
-def acraPassword = ""
-
 def financierProperties = new Properties()
 try {
     def financierPropertiesFile = rootProject.file("./Keys/financier.properties")
     financierProperties.load(new FileInputStream(financierPropertiesFile))
-    acraUri = financierProperties['acraUri']
-    acraLogin = financierProperties['acraLogin']
-    acraPassword = financierProperties['acraPassword']
 } catch(Exception ignored) {
 }
 
@@ -52,13 +45,10 @@ android {
         applicationId "com.agproduction.finanziere"
         minSdkVersion 21
         targetSdkVersion 34
-        versionCode 226
-        versionName "2.0.25"
+        versionCode 1
+        versionName "1.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled true
-        buildConfigField "String", "ACRA_URI", "\"$acraUri\""
-        buildConfigField "String", "ACRA_LOGIN", "\"$acraLogin\""
-        buildConfigField "String", "ACRA_PASSWORD", "\"$acraPassword\""
     }
 
     buildTypes {
@@ -117,10 +107,8 @@ android {
 
 def AAVersion = '4.7.0'
 def eventbus_version = '3.3.1'
-def acraVersion = "5.8.4"
 
 dependencies {
-    implementation("ch.acra:acra-http:$acraVersion")
     implementation 'androidx.legacy:legacy-support-v4:1.0.0'
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'androidx.multidex:multidex:2.0.1'

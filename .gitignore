@@ -15,3 +15,8 @@ Keys/financier.properties
 Keys/Signing.keystore
 fastlane/fastlane_key.json
 fastlane/report.xml
+
+# Release signing (never commit)
+*.jks
+*.keystore
+Keys/
