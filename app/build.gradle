@@ -42,7 +42,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.agproduction.finanziere"
+        applicationId "com.agappsproduction.finanziere"
         minSdkVersion 21
         targetSdkVersion 34
         versionCode 1

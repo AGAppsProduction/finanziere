@@ -68,7 +68,7 @@ Third-party SDKs bundled: Google Play services (sign-in) and Google API client f
 ## Before the first release
 
 1. Make this repository public (GPL v2 requires the source to be available to recipients).
-2. Create the Google Cloud OAuth client for `com.agproduction.finanziere` with the SHA-1 of the **Play app signing key** (and of your upload key for local test builds), then enable the Drive API and configure the OAuth consent screen (the `drive.file` scope is non-sensitive).
+2. Create the Google Cloud OAuth client for `com.agappsproduction.finanziere` with the SHA-1 of the **Play app signing key** (and of your upload key for local test builds), then enable the Drive API and configure the OAuth consent screen (the `drive.file` scope is non-sensitive).
 3. Build a signed `.aab` (`./gradlew bundleGoogleplayRelease`) with your keystore in `Keys/` and upload it to the internal testing track.
 4. Check the current Play requirement for target API level: `targetSdkVersion` is 34 here, and new apps and updates are required to target a newer level.
 5. Individual developer accounts may need a closed test with a minimum number of testers for a minimum number of days before production access. Check the Play Console dashboard.

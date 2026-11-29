@@ -28,7 +28,7 @@ Changes from Financier 2.0.25: new application id and name, Dropbox backup remov
 
 Open the project in Android Studio or run `./gradlew assembleGoogleplayDebug`.
 
-Google Drive backup needs an OAuth client in Google Cloud for the package `com.agproduction.finanziere` and your signing certificate's SHA-1.
+Google Drive backup needs an OAuth client in Google Cloud for the package `com.agappsproduction.finanziere` and your signing certificate's SHA-1.
 
 For release builds, put your signing details in `Keys/financier.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`). The `Keys/` folder and keystore files are git-ignored: never commit them.
 
