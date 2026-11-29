@@ -107,7 +107,7 @@
             <intent-filter>
                 <action android:name="android.intent.action.PACKAGE_REPLACED" />
                 <data
-                    android:path="com.agproduction.finanziere"
+                    android:path="com.agappsproduction.finanziere"
                     android:scheme="package" />
             </intent-filter>
         </receiver>

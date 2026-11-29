@@ -8,26 +8,25 @@ apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-kapt'
 
-def acraUri = ""
-def acraLogin = ""
-def acraPassword = ""
-
-def financierProperties = new Properties()
-try {
-    def financierPropertiesFile = rootProject.file("./Keys/financier.properties")
-    financierProperties.load(new FileInputStream(financierPropertiesFile))
-    acraUri = financierProperties['acraUri']
-    acraLogin = financierProperties['acraLogin']
-    acraPassword = financierProperties['acraPassword']
-} catch(Exception ignored) {
+// Release signing details live outside git: ~/.android-keys/finanziere-signing.properties
+// (storeFile, storePassword, keyAlias, keyPassword), or Keys/financier.properties in this project.
+def signingProperties = new Properties()
+def signingFile = [
+        new File(System.getProperty("user.home"), ".android-keys/finanziere-signing.properties"),
+        rootProject.file("Keys/financier.properties")
+].find { it.exists() }
+if (signingFile != null) {
+    signingFile.withInputStream { signingProperties.load(it) }
 }
+def hasSigning = signingProperties['storeFile'] != null && file(signingProperties['storeFile']).exists()
 
 android {
     buildFeatures {
+        buildConfig true
         dataBinding true
         viewBinding true
     }
-    compileSdk 34
+    compileSdk 35
 
     flavorDimensions "channel"
     productFlavors {
@@ -37,34 +36,32 @@ android {
     }
 
     signingConfigs {
-        release {
-            try {
-                storeFile file(financierProperties['storeFile'])
-                storePassword financierProperties['storePassword']
-                keyAlias financierProperties['keyAlias']
-                keyPassword financierProperties['keyPassword']
-            } catch(Exception ignored) {
+        if (hasSigning) {
+            release {
+                storeFile file(signingProperties['storeFile'])
+                storePassword signingProperties['storePassword']
+                keyAlias signingProperties['keyAlias']
+                keyPassword signingProperties['keyPassword']
             }
         }
     }
 
     defaultConfig {
-        applicationId "com.agproduction.finanziere"
+        applicationId "com.agappsproduction.finanziere"
         minSdkVersion 21
-        targetSdkVersion 34
-        versionCode 226
-        versionName "2.0.25"
+        targetSdkVersion 35
+        versionCode 1
+        versionName "1.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled true
-        buildConfigField "String", "ACRA_URI", "\"$acraUri\""
-        buildConfigField "String", "ACRA_LOGIN", "\"$acraLogin\""
-        buildConfigField "String", "ACRA_PASSWORD", "\"$acraPassword\""
     }
 
     buildTypes {
         release {
             minifyEnabled false
-            signingConfig signingConfigs.release
+            if (hasSigning) {
+                signingConfig signingConfigs.release
+            }
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
             applicationVariants.all { variant ->
                 variant.outputs.all { output ->
@@ -78,10 +75,6 @@ android {
                 }
             }
         }
-    }
-
-    dexOptions {
-        javaMaxHeapSize "2g"
     }
 
     compileOptions {
@@ -117,10 +110,8 @@ android {
 
 def AAVersion = '4.7.0'
 def eventbus_version = '3.3.1'
-def acraVersion = "5.8.4"
 
 dependencies {
-    implementation("ch.acra:acra-http:$acraVersion")
     implementation 'androidx.legacy:legacy-support-v4:1.0.0'
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'androidx.multidex:multidex:2.0.1'

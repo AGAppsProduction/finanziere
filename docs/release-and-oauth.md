@@ -1,0 +1,55 @@
+# Building, signing and Google Drive sign-in
+
+## What needs what
+
+- **Building the app does not need the OAuth client.** Nothing from Google Cloud is compiled in.
+- **Google Drive backup needs it at run time.** Without a matching OAuth client, sign-in fails with error 10 (`DEVELOPER_ERROR`). Everything else in the app works.
+
+## Build
+
+Requirements: JDK 17 (`C:\Users\agrin\.jdks\jdk-17.0.21.0.3`), Android SDK with platform 35 and build-tools 35 (`C:\Users\agrin\Android`).
+
+```powershell
+$env:JAVA_HOME = "C:\Users\agrin\.jdks\jdk-17.0.21.0.3"
+.\gradlew.bat assembleGoogleplayDebug      # debug APK, for screenshots and testing
+.\gradlew.bat bundleGoogleplayRelease      # signed .aab for Play (needs the key below)
+```
+
+Outputs: `app\build\outputs\apk\googleplay\debug\` and `app\build\outputs\bundle\googleplayRelease\`.
+The wrapper uses Gradle 8.10.2 (the same version is in `C:\Users\agrin\dev-tools\gradle-8.10.2`). `local.properties` must contain `sdk.dir=C\:\\Users\\agrin\\Android` (Android Studio creates it).
+
+## Signing key
+
+Same layout as the other apps, outside git, in `C:\Users\agrin\.android-keys\`:
+
+- `finanziere-release.jks`
+- `finanziere-signing.properties` (`storeFile`, `storePassword`, `keyAlias=finanziere`, `keyPassword`)
+
+Create both with `scripts\create-signing-key.ps1`. It generates the passwords itself and prints only the SHA-1 and SHA-256 fingerprints. `app/build.gradle` reads the properties file automatically; without it the release build is simply unsigned.
+
+This is the **upload key**. Enrol the app in Play App Signing when you create it in Play Console, so Google holds the real signing key and a lost upload key can be reset. Back up the `.jks` and the properties file.
+
+## Sample data for screenshots
+
+Open the menu and choose **Load sample data**. It adds three accounts, categories, about 40 transactions, transfers, one upcoming payment and a food budget, without touching existing data. Use a fresh install for clean screenshots.
+
+## OAuth client for Google Drive backup
+
+Do this in [Google Cloud Console](https://console.cloud.google.com/) with the Google account that owns the developer identity.
+
+1. **Project.** Create a project (for example "Finanziere") or pick an existing AG Apps Production one.
+2. **Enable the API.** APIs & Services > Library > search "Google Drive API" > Enable.
+3. **Consent screen** (Google Auth Platform > Branding / Audience / Data access):
+   - App name `Finanziere`, a support email and developer contact email.
+   - Authorized domain `agappsproduction.com`; home page `https://agappsproduction.com/`; privacy policy `https://agappsproduction.com/finanziere/privacy.html`.
+   - Audience: **External**. While testing, keep it in **Testing** and add your own Google account under Test users.
+   - Data access: add the scope `.../auth/drive.file` (see, edit, create and delete only the files this app created). It is a non-sensitive scope, so it does not need Google's verification review.
+4. **Create the Android OAuth clients** (Clients > Create client > Application type **Android**). You need one client per signing certificate, all with package name `com.agappsproduction.finanziere`:
+   - **Debug build**: SHA-1 of your debug keystore:
+     `& "$env:JAVA_HOME\bin\keytool.exe" -list -v -keystore "$env:USERPROFILE\.android\debug.keystore" -alias androiddebugkey -storepass android -keypass android`
+   - **Upload key** (for locally built release APKs): the SHA-1 printed by `create-signing-key.ps1`.
+   - **Play app signing key** (for installs from Google Play): Play Console > your app > Test and release > App integrity > App signing > "App signing key certificate" SHA-1. Create this client after the app exists in Play Console.
+5. **Publish the consent screen.** Before release, set the publishing status to **In production** (non-sensitive scope, so it publishes without review). Otherwise only the listed test users can sign in.
+6. No client ID or secret goes into the app or the repo. Android matches package name and SHA-1. Changes can take a few minutes to take effect.
+
+Test: install a build whose SHA-1 you registered, open Settings, enable Google Drive backup, choose your account, then run backup and restore.

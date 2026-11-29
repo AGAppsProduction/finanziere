@@ -34,10 +34,10 @@ public class AboutActivity extends TabActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState ) {
         super.onCreate(savedInstanceState);
-        setTitle("Financier ("+getAppVersion(this)+")");
+        setTitle("Finanziere ("+getAppVersion(this)+")");
 
         addTabForFile("whatsnew", R.string.whats_new);
-        addTabForUrl("https://handydev.com/financier/privacy", R.string.privacy_policy);
+        addTabForUrl("https://agappsproduction.com/finanziere/privacy.html", R.string.privacy_policy);
         addTabForFile("gpl-2.0-standalone", R.string.license);
         addTabForFile("about", R.string.about);
     }

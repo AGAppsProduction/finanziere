@@ -1,1 +1,1 @@
-Open-source personal finance tracker.
+Private, offline personal finance tracker: accounts, budgets, reports, backup.
