@@ -8,13 +8,15 @@ apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-kapt'
 
-// Release signing details live outside git: ~/.android-keys/finanziere-signing.properties
+// Release signing details live outside git: the file named by the Gradle property finanziere.signing
+// (e.g. in ~/.gradle/gradle.properties), else ~/.android-keys/finanziere-signing.properties
 // (storeFile, storePassword, keyAlias, keyPassword), or Keys/financier.properties in this project.
 def signingProperties = new Properties()
 def signingFile = [
+        project.hasProperty("finanziere.signing") ? file(project.property("finanziere.signing")) : null,
         new File(System.getProperty("user.home"), ".android-keys/finanziere-signing.properties"),
         rootProject.file("Keys/financier.properties")
-].find { it.exists() }
+].find { it != null && it.exists() }
 if (signingFile != null) {
     signingFile.withInputStream { signingProperties.load(it) }
 }
@@ -26,7 +28,7 @@ android {
         dataBinding true
         viewBinding true
     }
-    compileSdk 35
+    compileSdk 36
 
     flavorDimensions "channel"
     productFlavors {
@@ -49,7 +51,7 @@ android {
     defaultConfig {
         applicationId "com.agappsproduction.finanziere"
         minSdkVersion 21
-        targetSdkVersion 35
+        targetSdkVersion 36
         versionCode 1
         versionName "1.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
