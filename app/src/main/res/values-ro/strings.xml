@@ -390,7 +390,7 @@
   <string name="transaction_status_cleared">Autorizat</string>
   <string name="transaction_status_reconciled">Finalizat</string>
     <string name="system_attribute_delete_after_expired">Şterge după expirare</string>
-  <string name="no_transaction_found">Nu s-a găsit nici o tranzacţie, reporniţi Financier…</string>
+  <string name="no_transaction_found">Nu s-a găsit nici o tranzacţie, reporniţi Finanziere…</string>
   <string name="include_credit">Include credite</string>
   <string name="include_credit_summary">Include credite (venituri sau returnări) în totalul bugetului</string>
   <string name="enable_widget">Activează widget-ul</string>

@@ -390,7 +390,7 @@
   <string name="transaction_status_cleared">bezahlt</string>
   <string name="transaction_status_reconciled">beigelegt</string>
     <string name="system_attribute_delete_after_expired">nach Ablauf löschen</string>
-  <string name="no_transaction_found">Keine Transaktion gefunden, bitte Financier neustarten...</string>
+  <string name="no_transaction_found">Keine Transaktion gefunden, bitte Finanziere neustarten...</string>
   <string name="include_credit">Kredite miteinbeziehen</string>
   <string name="include_credit_summary">Bezieht die Überziehungen des Budgets mit in das Gesamtbudget</string>
   <string name="enable_widget">Widget aktivieren</string>

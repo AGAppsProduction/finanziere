@@ -389,7 +389,7 @@
   <string name="transaction_status_cleared">Godkendt</string>
   <string name="transaction_status_reconciled">Afstemt</string>
     <string name="system_attribute_delete_after_expired">Slet når udløbet</string>
-  <string name="no_transaction_found">Ingen transaktion fundet, venligst genstart Financier…</string>
+  <string name="no_transaction_found">Ingen transaktion fundet, venligst genstart Finanziere…</string>
   <string name="include_credit">Inkluder kreditter</string>
   <string name="include_credit_summary">Inkluder kreditter (indtægt eller afkast) i budget total</string>
   <string name="enable_widget">Aktiver widget</string>

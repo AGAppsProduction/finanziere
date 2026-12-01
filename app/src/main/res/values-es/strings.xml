@@ -62,7 +62,7 @@
   <string name="rate">Tasa</string>
   <string name="no_rate">Sin tasa</string>
   <string name="transaction">Transacción</string>
-    <string name="about">Sobre Financier</string>
+    <string name="about">Sobre Finanziere</string>
     <string name="menu">Menú</string>
   <string name="location">Ubicación</string>
   <string name="locations">Ubicaciones</string>
@@ -390,7 +390,7 @@
   <string name="transaction_status_cleared">Compensado</string>
   <string name="transaction_status_reconciled">Reconciliado</string>
     <string name="system_attribute_delete_after_expired">Eliminar al vencimiento</string>
-  <string name="no_transaction_found">Ninguna transacción localizada. Por favor, reinicie Financier...</string>
+  <string name="no_transaction_found">Ninguna transacción localizada. Por favor, reinicie Finanziere...</string>
   <string name="include_credit">Incluir Abonos</string>
   <string name="include_credit_summary">Incluye los abonos (ingresos o retornos) en el cómputo de la dotación presupuestaria</string>
   <string name="enable_widget">Activar Widget</string>

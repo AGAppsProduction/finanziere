@@ -35,7 +35,19 @@ import com.handydev.financier.googledrive.GoogleDriveClient;
 
 public abstract class Export {
 
-    public static final File DEFAULT_EXPORT_PATH = Environment.getExternalStoragePublicDirectory("financier");
+    /**
+     * Backups and exports live in the app's own external storage folder: it needs no storage permission
+     * (which Android 11+ no longer grants for shared folders). Use "Send backup to..." or Google Drive
+     * to keep a copy outside the app, because this folder is removed when the app is uninstalled.
+     */
+    public static File defaultExportPath(Context context) {
+        File dir = context.getExternalFilesDir("backups");
+        if (dir == null) {
+            dir = new File(context.getFilesDir(), "backups");
+        }
+        return dir;
+    }
+
     public static final String BACKUP_MIME_TYPE = "application/x-gzip";
 
     private final Context context;
@@ -106,7 +118,7 @@ public abstract class Export {
         if (file.isDirectory() && file.canWrite()) {
             return file;
         } else {
-            file = Export.DEFAULT_EXPORT_PATH;
+            file = defaultExportPath(context);
             file.mkdirs();
             return file;
         }

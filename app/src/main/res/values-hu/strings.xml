@@ -390,7 +390,7 @@
   <string name="transaction_status_cleared">Kiegyenlítve</string>
   <string name="transaction_status_reconciled">Egyeztetve</string>
     <string name="system_attribute_delete_after_expired">Lejárat után törölje</string>
-  <string name="no_transaction_found">Nem található tranzakció, kérjük, indítsa újra a Financier…</string>
+  <string name="no_transaction_found">Nem található tranzakció, kérjük, indítsa újra a Finanziere…</string>
   <string name="include_credit">Hitelekkel együtt</string>
   <string name="include_credit_summary">Számítsa bele a hiteleket (jövedelmeket vagy hozamokat) a költségvetés összesenjébe</string>
   <string name="enable_widget">Widget engedélyezése</string>

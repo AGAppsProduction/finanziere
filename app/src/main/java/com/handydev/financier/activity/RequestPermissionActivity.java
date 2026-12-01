@@ -91,6 +91,8 @@ public class RequestPermissionActivity extends AppCompatActivity {
     @AfterViews
     public void initViews() {
         checkPermissions();
+        toggleWriteStorageWrap.setVisibility(View.GONE);
+        toggleGetAccountsWrap.setVisibility(View.GONE);
         if (BuildConfig.FLAVOR.equals("googleplay")) {
             toggleSmsWrap.setVisibility(View.GONE);
         }

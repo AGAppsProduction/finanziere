@@ -20,11 +20,13 @@ public class RequestPermission {
     }
 
     public static boolean checkPermission(Context ctx, String permission) {
-        /*if(SDK_INT >= 30) {
-            if(permission.equals(Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
-                return Environment.isExternalStorageManager();
-            }
-        }*/
+        // Files are kept in the app's own storage and Google accounts come from Google Sign-In,
+        // so these legacy permissions are not needed (and cannot be granted on recent Android).
+        if (Manifest.permission.WRITE_EXTERNAL_STORAGE.equals(permission)
+                || Manifest.permission.READ_EXTERNAL_STORAGE.equals(permission)
+                || Manifest.permission.GET_ACCOUNTS.equals(permission)) {
+            return true;
+        }
         return ContextCompat.checkSelfPermission(ctx, permission) == PackageManager.PERMISSION_GRANTED;
     }
 

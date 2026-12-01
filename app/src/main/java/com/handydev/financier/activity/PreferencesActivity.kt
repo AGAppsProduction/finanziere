@@ -2,7 +2,6 @@ package com.handydev.financier.activity
 
 import android.Manifest
 import android.accounts.Account
-import android.accounts.AccountManager
 import android.app.Activity.RESULT_CANCELED
 import android.app.Activity.RESULT_OK
 import android.app.Dialog
@@ -106,13 +105,8 @@ class PreferencesFragment: PreferenceFragmentCompat(), SharedPreferences.OnShare
         }
         val pDatabaseBackupFolder: Preference? =
             preferenceScreen.findPreference("database_backup_folder")
-        pDatabaseBackupFolder?.setOnPreferenceClickListener {
-            if (isRequestingPermission(context, Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
-                return@setOnPreferenceClickListener false
-            }
-            selectDatabaseBackupFolder()
-            true
-        }
+        // Backups are kept in the app's own storage folder, which cannot be changed
+        pDatabaseBackupFolder?.isSelectable = false
         val pGDriveBackupFolder: Preference? = preferenceScreen?.findPreference("backup_folder")
         pGDriveBackupFolder?.setOnPreferenceChangeListener { _, _ ->
             setGDriveBackupFolder()
@@ -201,16 +195,7 @@ class PreferencesFragment: PreferenceFragmentCompat(), SharedPreferences.OnShare
     private val selectedAccount: Account?
         get() {
             val accountName = MyPreferences.getGoogleDriveAccount(context)
-            if (accountName != null) {
-                val accountManager: AccountManager = AccountManager.get(context)
-                val accounts: Array<Account> = accountManager.getAccountsByType("com.google")
-                for (account in accounts) {
-                    if (accountName.equals(account.name)) {
-                        return account
-                    }
-                }
-            }
-            return null
+            return if (accountName.isNullOrEmpty()) null else Account(accountName, "com.google")
         }
 
     private fun selectDatabaseBackupFolder() {

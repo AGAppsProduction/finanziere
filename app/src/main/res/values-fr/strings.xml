@@ -389,7 +389,7 @@
   <string name="transaction_status_cleared">Pointé</string>
   <string name="transaction_status_reconciled">Rapproché</string>
     <string name="system_attribute_delete_after_expired">Supprimer après expiration</string>
-  <string name="no_transaction_found">Aucune opération trouvée, veuillez redémarrer Financier…</string>
+  <string name="no_transaction_found">Aucune opération trouvée, veuillez redémarrer Finanziere…</string>
   <string name="include_credit">Inclure les crédits</string>
   <string name="include_credit_summary">Inclure les crédits (revenus ou remboursements) dans le budget total</string>
   <string name="enable_widget">Activer le widget</string>
