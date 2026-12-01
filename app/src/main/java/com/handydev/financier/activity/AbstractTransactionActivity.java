@@ -1,8 +1,12 @@
 package com.handydev.financier.activity;
 
 import android.Manifest;
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.database.Cursor;
+import android.net.Uri;
 import android.os.Bundle;
 import android.text.InputType;
 import android.util.Log;
@@ -10,15 +14,23 @@ import android.view.View;
 import android.view.Window;
 import android.widget.*;
 
-import com.mlsdev.rximagepicker.RxImageConverters;
-import com.mlsdev.rximagepicker.RxImagePicker;
-import com.mlsdev.rximagepicker.Sources;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.PickVisualMediaRequest;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.core.content.FileProvider;
+
 import com.wdullaer.materialdatetimepicker.date.DatePickerDialog;
 import com.wdullaer.materialdatetimepicker.time.TimePickerDialog;
 
+import org.apache.commons.io.FileUtils;
+
 import greendroid.widget.QuickActionGrid;
 import greendroid.widget.QuickActionWidget;
+import io.reactivex.Observable;
+import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.CompositeDisposable;
+import io.reactivex.schedulers.Schedulers;
+import com.handydev.financier.BuildConfig;
 import com.handydev.financier.R;
 import com.handydev.financier.datetime.DateUtils;
 import com.handydev.financier.db.DatabaseHelper.AccountColumns;
@@ -34,6 +46,8 @@ import com.handydev.financier.view.AttributeView;
 import com.handydev.financier.view.AttributeViewFactory;
 import com.handydev.financier.widget.RateLayoutView;
 
+import java.io.File;
+import java.io.InputStream;
 import java.text.DateFormat;
 import java.util.Calendar;
 import java.util.Date;
@@ -304,23 +318,132 @@ public abstract class AbstractTransactionActivity extends AbstractActivity imple
         pickImageActionGrid.setOnQuickActionClickListener((widget, position) -> {
             switch (position) {
                 case 0:
-                    requestImage(Sources.CAMERA);
+                    takePicture();
                     break;
                 case 1:
-                    requestImage(Sources.GALLERY);
+                    pickPicture();
                     break;
             }
         });
     }
 
-    protected void requestImage(Sources source) {
+    private final ActivityResultLauncher<Uri> takePictureLauncher =
+            registerForActivityResult(new ActivityResultContracts.TakePicture(), this::onPictureTaken);
+
+    private final ActivityResultLauncher<PickVisualMediaRequest> pickPictureLauncher =
+            registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), this::onPictureSelected);
+
+    /** The file the camera app is writing to; kept across activity re-creation while the camera is open. */
+    private File pendingCameraFile;
+
+    private static final String PENDING_CAMERA_FILE_STATE = "pendingCameraFile";
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        if (pendingCameraFile != null) {
+            outState.putString(PENDING_CAMERA_FILE_STATE, pendingCameraFile.getName());
+        }
+    }
+
+    @Override
+    protected void onRestoreInstanceState(Bundle savedInstanceState) {
+        super.onRestoreInstanceState(savedInstanceState);
+        String name = savedInstanceState.getString(PENDING_CAMERA_FILE_STATE);
+        if (name != null) {
+            pendingCameraFile = PicturesUtil.pictureFile(this, name, false);
+        }
+    }
+
+    private void takePicture() {
+        // the camera permission is only needed if the app declares it in its manifest: the camera app then
+        // refuses to take the picture for us until it is granted
+        if (declaresCameraPermission() && isRequestingPermission(this, Manifest.permission.CAMERA)) {
+            return;
+        }
         transaction.blobKey = null;
-        disposable.add(RxImagePicker.Companion.with(getSupportFragmentManager()).requestImage(source)
-                .flatMap(uri -> RxImageConverters.INSTANCE.uriToFile(this, uri, PicturesUtil.createEmptyImageFile()))
+        File file = PicturesUtil.createEmptyImageFile(this);
+        pendingCameraFile = file;
+        try {
+            Uri uri = FileProvider.getUriForFile(this, BuildConfig.APPLICATION_ID, file);
+            takePictureLauncher.launch(uri);
+        } catch (ActivityNotFoundException e) {
+            pendingCameraFile = null;
+            Toast.makeText(this, R.string.image_pick_camera_unavailable, Toast.LENGTH_LONG).show();
+        } catch (RuntimeException e) {
+            pendingCameraFile = null;
+            Log.e("TransactionActivity", "Unable to start the camera", e);
+            Toast.makeText(this, "Unable to start the camera: " + e.getMessage(), Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void pickPicture() {
+        transaction.blobKey = null;
+        try {
+            pickPictureLauncher.launch(new PickVisualMediaRequest.Builder()
+                    .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
+                    .build());
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(this, R.string.image_pick_gallery_unavailable, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void onPictureTaken(Boolean taken) {
+        File file = pendingCameraFile;
+        pendingCameraFile = null;
+        if (file == null) {
+            return;
+        }
+        if (Boolean.TRUE.equals(taken) && file.length() > 0) {
+            selectPicture(file.getName());
+        } else {
+            //noinspection ResultOfMethodCallIgnored
+            file.delete();
+        }
+    }
+
+    private void onPictureSelected(Uri uri) {
+        if (uri == null) {
+            return;
+        }
+        File target = PicturesUtil.createEmptyImageFile(this);
+        disposable.add(Observable.fromCallable(() -> {
+                    try (InputStream in = getContentResolver().openInputStream(uri)) {
+                        if (in == null) {
+                            throw new IllegalStateException("Cannot open " + uri);
+                        }
+                        FileUtils.copyInputStreamToFile(in, target);
+                    }
+                    return target;
+                })
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(
                         file -> selectPicture(file.getName()),
-                        e -> Toast.makeText(AbstractTransactionActivity.this, "Unable to pick up an image: " + e.getMessage(), Toast.LENGTH_LONG).show()
+                        e -> {
+                            //noinspection ResultOfMethodCallIgnored
+                            target.delete();
+                            Log.e("TransactionActivity", "Unable to copy the picture", e);
+                            Toast.makeText(AbstractTransactionActivity.this, "Unable to pick up an image: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                        }
                 ));
+    }
+
+    @SuppressWarnings("deprecation")
+    private boolean declaresCameraPermission() {
+        try {
+            PackageInfo info = getPackageManager().getPackageInfo(getPackageName(), PackageManager.GET_PERMISSIONS);
+            if (info.requestedPermissions != null) {
+                for (String permission : info.requestedPermissions) {
+                    if (Manifest.permission.CAMERA.equals(permission)) {
+                        return true;
+                    }
+                }
+            }
+        } catch (PackageManager.NameNotFoundException e) {
+            Log.e("TransactionActivity", "Own package not found", e);
+        }
+        return false;
     }
 
     protected void createPayeeNode(LinearLayout layout) {
@@ -431,9 +554,6 @@ public abstract class AbstractTransactionActivity extends AbstractActivity imple
                 break;
             }
             case R.id.attach_picture: {
-                if (isRequestingPermission(this, Manifest.permission.CAMERA)) {
-                    return;
-                }
                 transaction.blobKey = null;
                 pickImageActionGrid.show(v);
                 break;

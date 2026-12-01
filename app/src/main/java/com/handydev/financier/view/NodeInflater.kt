@@ -159,12 +159,9 @@ class NodeInflater(var inflater: LayoutInflater) {
         fun withPicture(context: Context, pictureFileName: String?): PictureBuilder {
             val imageView = v.findViewById<ImageView>(R.id.picture)
             imageView.setOnClickListener { arg0: View? ->
-                if (RequestPermission.isRequestingPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE)) {
-                    return@setOnClickListener
-                }
                 val fileName = imageView.getTag(R.id.attached_picture) as? String
                 if (fileName != null) {
-                    val target = FileProvider.getUriForFile(context, BuildConfig.APPLICATION_ID, PicturesUtil.pictureFile(fileName, true))
+                    val target = FileProvider.getUriForFile(context, BuildConfig.APPLICATION_ID, PicturesUtil.pictureFile(context, fileName, true))
                     val intent = Intent()
                     intent.action = Intent.ACTION_VIEW
                     intent.setDataAndType(target, "image/jpeg")
