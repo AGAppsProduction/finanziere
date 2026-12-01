@@ -171,7 +171,10 @@ public class RecurrenceScheduler {
             AlarmManager service = (AlarmManager)context.getSystemService(Context.ALARM_SERVICE);
             if (service != null) {
                 PendingIntent pendingIntent = createPendingIntentForScheduledAlarm(context, transaction.id);
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !service.canScheduleExactAlarms()) {
+                    // exact alarms need a special permission on Android 12+; an inexact alarm is fine for reminders
+                    service.set(AlarmManager.RTC_WAKEUP, scheduleTime.getTime(), pendingIntent);
+                } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                     service.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, scheduleTime.getTime(), pendingIntent);
                 } else {
                     service.set(AlarmManager.RTC_WAKEUP, scheduleTime.getTime(), pendingIntent);
@@ -208,7 +211,7 @@ public class RecurrenceScheduler {
         Intent intent = new Intent("com.handydev.financier.SCHEDULED_ALARM");
         intent.setClass(context, ScheduledAlarmReceiver.class);
         intent.putExtra(SCHEDULED_TRANSACTION_ID, transactionId);
-        return PendingIntent.getBroadcast(context, (int)transactionId, intent, PendingIntent.FLAG_UPDATE_CURRENT);
+        return PendingIntent.getBroadcast(context, (int)transactionId, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
     /**
