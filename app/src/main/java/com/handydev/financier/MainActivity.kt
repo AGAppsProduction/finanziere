@@ -113,14 +113,11 @@ class MainActivity : FragmentActivity() {
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     fun doRefresh(data: RefreshData) {
-        val tabPager = findViewById<ViewPager2>(R.id.mainViewPager)
-        if(tabPager != null) {
-            for(i in 0 until tabPager.childCount) {
-                val fragment = supportFragmentManager.findFragmentByTag("f$i") as? AbstractListFragment
-                if(fragment != null) {
-                    fragment.recreateCursor()
-                    fragment.integrityCheck()
-                }
+        // ViewPager2.childCount is 1 (its inner RecyclerView), so go through the fragment manager to reach every tab
+        for (fragment in supportFragmentManager.fragments) {
+            if (fragment is AbstractListFragment && fragment.isAdded && fragment.view != null) {
+                fragment.recreateCursor()
+                fragment.integrityCheck()
             }
         }
     }
