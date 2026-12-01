@@ -6,7 +6,7 @@ Google Play: coming soon · Privacy policy: https://agappsproduction.com/finanzi
 
 ## About
 
-Finanziere is derived from [Financier](https://github.com/handydevcom/financier) by Handydev, which is a fork of the great [Financisto](https://github.com/dsolonenko/financisto) by Denis Solonenko and contributors. Credits for the original authors are kept in the app (About) and in the source.
+Finanziere is derived from [Financier](https://github.com/handydevcom/financier) by Handydev, which is a fork of the great [Financisto](https://github.com/dsolonenko/financisto) by Denis Solonenko and contributors. Credits for the original authors are kept in the app (About), in the source files and in [NOTICE.md](NOTICE.md), which also lists the changes made.
 
 Changes from Financier 2.0.25: new application id and name, Dropbox backup removed, Google Drive backup fixed, crash reporting removed, new icon, Android 16 (API 36) support, optional sample data.
 
@@ -30,4 +30,4 @@ See [docs/release-and-oauth.md](docs/release-and-oauth.md) for building, signing
 
 ## License
 
-GNU General Public License v2.0 only, see [license.txt](license.txt). Anyone who receives the app may receive its source code under the same terms.
+GNU General Public License v2.0 only, see [license.txt](license.txt) and [NOTICE.md](NOTICE.md). Anyone who receives the app may receive its source code under the same terms.
