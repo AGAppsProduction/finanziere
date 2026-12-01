@@ -12,7 +12,7 @@ Features
 • Home-screen widgets for your accounts
 • PIN and fingerprint lock
 • Attach photos of receipts to transactions
-• Automatic daily backups on your device
+• Automatic daily backups in the app's own folder, and share a backup to any app
 • Optional backup and restore with your own Google Drive
 • Import and export in QIF and CSV formats
 
@@ -26,8 +26,6 @@ Please make a backup before moving to a new phone or reinstalling the app.
 Permissions
 • Camera: only to attach pictures to transactions
 • Internet: to download exchange rates and for Google Drive backup
-• Accounts: to choose the Google account for Drive backup
-• Storage: to create, import and export backup and data files
 • Boot completed, wake lock and vibrate: to keep scheduled transaction reminders working
 • Fingerprint: to unlock the app, if you turn it on
 
