@@ -58,6 +58,7 @@ public abstract class AbstractDbTest {
      * database would otherwise leak into every later test of the JVM.
      */
     private static void resetSingletons() {
+        CategoriesCache.INSTANCE.updateCache(new java.util.ArrayList<Category>());
         for (String name : new String[]{
                 "com.handydev.financier.db.DatabaseHelper_",
                 "com.handydev.financier.db.DatabaseAdapter_"}) {
