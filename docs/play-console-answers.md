@@ -7,7 +7,7 @@ Facts the answers rest on (verified in the merged release manifest and the bundl
 - Declared permissions: `CAMERA`, `INTERNET`, `RECEIVE_BOOT_COMPLETED`, `VIBRATE`, `WAKE_LOCK`, `USE_FINGERPRINT`, `INSTALL_SHORTCUT`. No storage, contacts, accounts, location, SMS, microphone, phone or advertising-ID (`AD_ID`) permission.
 - No ads, analytics, crash-reporting or attribution SDK. Third-party code that talks to the network: Google Play services Sign-In and the Google Drive API client (optional backup), OkHttp (exchange-rate download).
 - No developer server. All data is stored in the app's own database on the phone.
-- No native libraries (pure Java/Kotlin, 64-bit compatible), min SDK 21, target SDK 36.
+- No native libraries (pure Java/Kotlin, 64-bit compatible), min SDK 24, target SDK 36.
 - Pictures attached to transactions stay in the app's own storage. Backups and exports are written to the app's own folder.
 - The privacy policy is at https://agappsproduction.com/finanziere/privacy.html.
 
