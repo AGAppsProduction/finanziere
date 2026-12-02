@@ -561,6 +561,8 @@ open class DatabaseAdapter(context: Context?) : MyEntityManager(context) {
     }
 
     private fun moveCategory(category: Category) {
+        // building the tree re-links the cached category objects, which may include the one passed in
+        val newParentId = category.parentId
         val tree = getCategoriesTree(false)
         val map = tree.asMap()
         val oldCategory = map[category.id]
@@ -571,7 +573,7 @@ open class DatabaseAdapter(context: Context?) : MyEntityManager(context) {
             } else {
                 tree.remove(oldCategory)
             }
-            val newParent = map[category.parentId]
+            val newParent = map[newParentId]
             var newCategoryType = category.type
             if (newParent != null) {
                 newParent.addChild(oldCategory)
