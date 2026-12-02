@@ -39,6 +39,8 @@ public abstract class AbstractDbTest {
         app.grantPermissions(Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.READ_EXTERNAL_STORAGE);
 
         context = application;
+        // start every test from an empty database file
+        context.deleteDatabase(Database.DATABASE_NAME);
         dbHelper = new DatabaseHelper(context);
         db = new TestDatabaseAdapter(context, dbHelper);
         db.open();
@@ -47,6 +49,7 @@ public abstract class AbstractDbTest {
     @After
     public void tearDown() {
         dbHelper.close();
+        context.deleteDatabase(Database.DATABASE_NAME);
     }
 
     protected Context getContext() {
