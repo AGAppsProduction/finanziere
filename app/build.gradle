@@ -50,7 +50,7 @@ android {
 
     defaultConfig {
         applicationId "com.agappsproduction.finanziere"
-        minSdkVersion 21
+        minSdkVersion 24
         targetSdkVersion 36
         versionCode 1
         versionName "1.0.0"
