@@ -92,7 +92,7 @@ public class TransactionInfo extends TransactionBase {
 		} else {
 			return context.getString(R.string.new_scheduled_transaction_notification,
 					Utils.amountToString(fromAccount.currency, Math.abs(fromAmount)),
-					context.getString(fromAmount > 0 ? R.string.new_scheduled_transaction_debit : R.string.new_scheduled_transaction_credit),
+					context.getString(fromAmount > 0 ? R.string.new_scheduled_transaction_credit : R.string.new_scheduled_transaction_debit),
 					fromAccount.title);
 		}		
 	}

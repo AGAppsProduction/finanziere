@@ -119,7 +119,8 @@ public class CsvImportActivity extends AbstractImportActivity {
         selectedAccount(selectedAccountId);
 
         Spinner dateFormats = findViewById(R.id.spinnerDateFormats);
-        dateFormats.setSelection(preferences.getInt(CSV_IMPORT_DATE_FORMAT, 0));
+        // default to yyyy-MM-dd, the format the app's own CSV export writes
+        dateFormats.setSelection(preferences.getInt(CSV_IMPORT_DATE_FORMAT, 2));
         edFilename = findViewById(R.id.edFilename);
         edFilename.setText(preferences.getString(CSV_IMPORT_FILENAME, ""));
         Spinner fieldSeparator = findViewById(R.id.spinnerFieldSeparator);
