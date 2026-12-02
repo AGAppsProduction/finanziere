@@ -25,6 +25,8 @@ public class WebViewActivity extends Activity {
     public static final String FILENAME = "filename";
     public static final String URL = "url";
 
+    private WebView webView;
+
     @Override
     protected void attachBaseContext(Context base) {
         super.attachBaseContext(MyPreferences.switchLocale(base));
@@ -34,7 +36,7 @@ public class WebViewActivity extends Activity {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        WebView webView = new WebView(this);
+        webView = new WebView(this);
         setContentView(webView);
 
         String url = getIntent().getStringExtra(URL);
@@ -44,6 +46,21 @@ public class WebViewActivity extends Activity {
 
         }
         webView.loadUrl(url);
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (webView != null && webView.canGoBack()) {
+            webView.goBack();
+            return;
+        }
+        // embedded in the tabs of AboutActivity: closing only this child would leave the dialog open
+        Activity parent = getParent();
+        if (parent != null) {
+            parent.finish();
+        } else {
+            super.onBackPressed();
+        }
     }
 
 }

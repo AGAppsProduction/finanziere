@@ -12,7 +12,6 @@ package com.handydev.financier.model
 
 import android.database.Cursor
 import android.util.Log
-import com.handydev.financier.db.CategoriesCache.categoriesList
 import java.util.*
 import kotlin.collections.ArrayList
 
@@ -201,33 +200,28 @@ class CategoryTree<T : CategoryEntity<T>> : Iterable<T> {
         }
 
         fun createFromCache(categories: List<Category>): CategoryTree<Category> {
+            // The nested-set columns (left/right) define the hierarchy, the order of the list does not.
+            val sorted = categories
+                .filter { it.title != Category.noCategory().title }
+                .sortedBy { it.left }
+            // cached objects are reused between calls, so drop links left over from earlier trees
+            for (category in sorted) {
+                category.children = null
+                category.parent = null
+            }
             val roots = ArrayList<Category>()
-            val addedIds = ArrayList<Long>()
-            fun addCategoryIfNeeded(category: Category, parent: Category?) {
-                if(!addedIds.contains(category.id)) {
-                    addedIds.add(category.id)
-                    if(parent == null) {
-                        roots.add(category)
-                    } else {
-                        parent.addChild(category)
-                    }
+            val ancestors = ArrayList<Category>()
+            for (category in sorted) {
+                while (ancestors.isNotEmpty() &&
+                    !(category.left > ancestors.last().left && category.right < ancestors.last().right)) {
+                    ancestors.removeAt(ancestors.size - 1)
                 }
-            }
-            fun parseCategoryRecursive(category: Category?, parent: Category?, level: Int) {
-                if(category == null) {
-                    return
+                if (ancestors.isEmpty()) {
+                    roots.add(category)
+                } else {
+                    ancestors.last().addChild(category)
                 }
-                if(category.title == Category.noCategory().title) {
-                    return
-                }
-                addCategoryIfNeeded(category, parent)
-                var children = categoriesList.filter { it.left >= category.left && it.right <= category.right && it.id != category.id }
-                for(child in children) {
-                    parseCategoryRecursive(child, category, level + 1)
-                }
-            }
-            for (category in categories) {
-                parseCategoryRecursive(category, null, 0)
+                ancestors.add(category)
             }
             return CategoryTree(roots)
         }

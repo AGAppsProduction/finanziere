@@ -389,7 +389,7 @@
   <string name="transaction_status_cleared">정리됨</string>
   <string name="transaction_status_reconciled">일치</string>
     <string name="system_attribute_delete_after_expired">마감 후 삭제</string>
-  <string name="no_transaction_found">거래를 찾지 못했습니다. Financier를 다시 시작하세요..</string>
+  <string name="no_transaction_found">거래를 찾지 못했습니다. Finanziere를 다시 시작하세요..</string>
   <string name="include_credit">신용 포함</string>
   <string name="include_credit_summary">예산 총 계에 신용 거래(수입 또는 취소)를 포함</string>
   <string name="enable_widget">위젯 활성화</string>

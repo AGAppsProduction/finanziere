@@ -2,7 +2,6 @@ package com.handydev.financier.activity
 
 import android.Manifest
 import android.accounts.Account
-import android.accounts.AccountManager
 import android.app.Activity.RESULT_CANCELED
 import android.app.Activity.RESULT_OK
 import android.app.Dialog
@@ -106,13 +105,8 @@ class PreferencesFragment: PreferenceFragmentCompat(), SharedPreferences.OnShare
         }
         val pDatabaseBackupFolder: Preference? =
             preferenceScreen.findPreference("database_backup_folder")
-        pDatabaseBackupFolder?.setOnPreferenceClickListener {
-            if (isRequestingPermission(context, Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
-                return@setOnPreferenceClickListener false
-            }
-            selectDatabaseBackupFolder()
-            true
-        }
+        // Backups are kept in the app's own storage folder, which cannot be changed
+        pDatabaseBackupFolder?.isSelectable = false
         val pGDriveBackupFolder: Preference? = preferenceScreen?.findPreference("backup_folder")
         pGDriveBackupFolder?.setOnPreferenceChangeListener { _, _ ->
             setGDriveBackupFolder()
@@ -157,7 +151,7 @@ class PreferencesFragment: PreferenceFragmentCompat(), SharedPreferences.OnShare
         pinDialog?.dismiss()
     }
 
-    override fun onDisplayPreferenceDialog(preference: Preference?) {
+    override fun onDisplayPreferenceDialog(preference: Preference) {
         if (preference is PinDialogPreference) {
             pinPreference = preference
             val pinView = PinView(context, this, R.layout.lock)
@@ -201,16 +195,7 @@ class PreferencesFragment: PreferenceFragmentCompat(), SharedPreferences.OnShare
     private val selectedAccount: Account?
         get() {
             val accountName = MyPreferences.getGoogleDriveAccount(context)
-            if (accountName != null) {
-                val accountManager: AccountManager = AccountManager.get(context)
-                val accounts: Array<Account> = accountManager.getAccountsByType("com.google")
-                for (account in accounts) {
-                    if (accountName.equals(account.name)) {
-                        return account
-                    }
-                }
-            }
-            return null
+            return if (accountName.isNullOrEmpty()) null else Account(accountName, "com.google")
         }
 
     private fun selectDatabaseBackupFolder() {
@@ -267,18 +252,18 @@ class PreferencesFragment: PreferenceFragmentCompat(), SharedPreferences.OnShare
     override fun onPause() {
         super.onPause()
         if(rootKey == null) {
-            PreferenceManager.getDefaultSharedPreferences(context)
+            PreferenceManager.getDefaultSharedPreferences(requireContext())
                 .unregisterOnSharedPreferenceChangeListener(this)
-            PinProtection.lock(context)
+            PinProtection.lock(requireContext())
         }
     }
 
     override fun onResume() {
         super.onResume()
         if(rootKey == null) {
-            PreferenceManager.getDefaultSharedPreferences(context)
+            PreferenceManager.getDefaultSharedPreferences(requireContext())
                 .registerOnSharedPreferenceChangeListener(this)
-            PinProtection.unlock(context)
+            PinProtection.unlock(requireContext())
             }
     }
 }
@@ -308,11 +293,11 @@ class PreferencesActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPref
     }
 
     override fun onPreferenceStartScreen(
-        caller: PreferenceFragmentCompat?,
-        pref: PreferenceScreen?
+        caller: PreferenceFragmentCompat,
+        pref: PreferenceScreen
     ): Boolean {
         val intent = Intent(this@PreferencesActivity, PreferencesActivity::class.java)
-        intent.putExtra(STARTING_KEY, pref?.key)
+        intent.putExtra(STARTING_KEY, pref.key)
         startActivity(intent)
         return true
     }

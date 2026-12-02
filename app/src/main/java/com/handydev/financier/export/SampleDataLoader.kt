@@ -115,7 +115,12 @@ object SampleDataLoader {
         budget.amount = -45000
         budget.categories = "${c.food.id}"
         budget.includeSubcategories = true
-        budget.recur = RecurUtils.NoRecur().toString()
+        // one period that started two weeks ago and ends in about two weeks, so it covers the sample spending
+        val period = RecurUtils.NoRecur()
+        period.startDate = at(14, 0)
+        period.period = RecurUtils.RecurPeriod.STOPS_ON_DATE
+        period.periodParam = at(-16, 23)
+        budget.recur = period.toString()
         db.insertBudget(budget)
 
         return count
@@ -127,8 +132,8 @@ object SampleDataLoader {
         c.title = "American Dollar"
         c.symbol = "$"
         c.decimals = 2
-        c.decimalSeparator = "."
-        c.groupSeparator = ","
+        c.decimalSeparator = "'.'"
+        c.groupSeparator = "','"
         c.isDefault = true
         c.id = db.saveOrUpdate(c)
         return c
@@ -139,8 +144,17 @@ object SampleDataLoader {
         a.title = title
         a.type = type.name
         a.currency = currency
-        a.totalAmount = total
+        a.creationDate = at(95, 8)
         a.id = db.saveAccount(a)
+        // like the account screen does: the opening balance is a transaction, so running balances stay consistent
+        val opening = Transaction()
+        opening.fromAccountId = a.id
+        opening.categoryId = 0
+        opening.note = "Opening amount ($title)"
+        opening.fromAmount = total
+        opening.dateTime = at(95, 8)
+        opening.splits = ArrayList()
+        db.insertOrUpdate(opening, emptyList())
         return a
     }
 

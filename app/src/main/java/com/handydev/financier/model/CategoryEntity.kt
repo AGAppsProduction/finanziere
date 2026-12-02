@@ -36,6 +36,7 @@ open class CategoryEntity<T : CategoryEntity<T>> : MyEntity() {
     val parentId: Long
         get() = if (parent != null) parent!!.id else 0
 
+    @JvmOverloads
     fun addChild(category: T, uniqueOnly: Boolean = true) {
         if (children == null) {
             children = CategoryTree()

@@ -390,7 +390,7 @@
   <string name="transaction_status_cleared">Apurada</string>
   <string name="transaction_status_reconciled">Reconciliada</string>
     <string name="system_attribute_delete_after_expired">Apagar depois de expirada</string>
-  <string name="no_transaction_found">Sem fundos para a transação, por favor, reinicie o Financier…</string>
+  <string name="no_transaction_found">Sem fundos para a transação, por favor, reinicie o Finanziere…</string>
   <string name="include_credit">Adicionar créditos</string>
   <string name="include_credit_summary">Adicionar créditos (entrada ou retorno) na totalização do orçamento</string>
   <string name="enable_widget">Habilitar widget</string>

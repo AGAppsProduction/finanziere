@@ -392,7 +392,7 @@
   <string name="transaction_status_cleared">已出(入)帳</string>
   <string name="transaction_status_reconciled">已結清/已對帳</string>
     <string name="system_attribute_delete_after_expired">過期後自動刪除</string>
-  <string name="no_transaction_found">查無交易，請重新啟動 Financier</string>
+  <string name="no_transaction_found">查無交易，請重新啟動 Finanziere</string>
   <string name="include_credit">包含增額</string>
   <string name="include_credit_summary">將增額(收入或退款)加入預算總額</string>
   <string name="enable_widget">啟用小工具</string>
@@ -654,7 +654,7 @@
     <string name="google_drive_upload_backup">上傳備份</string>
   <string name="google_drive_upload_backup_summary">把資料庫備份檔上傳到 Google Drive</string>
   <string name="google_drive_uploading_file">正在上傳檔案到 Google Drive…</string>
-    <string name="installed_on_sd_card_warning">若把 Financier 移到 SD 卡，定期交易有可能無法自動執行。請把它移回手機內部儲存空間。</string>
+    <string name="installed_on_sd_card_warning">若把 Finanziere 移到 SD 卡，定期交易有可能無法自動執行。請把它移回手機內部儲存空間。</string>
   <string name="no_payees">無受款人</string>
     <string name="open_calculator_for_template_transactions">打開計算機</string>
   <string name="open_calculator_for_template_transactions_summary">在以樣板建立交易後，自動打開計算機</string>
@@ -674,7 +674,7 @@
   <string name="request_permissions_get_accounts_title">取用帳號</string>
     <string name="request_permissions_storage_description">需要此權限以讀寫記憶卡上的備份檔。</string>
   <string name="request_permissions_storage_title">寫入外部儲存裝置</string>
-  <string name="request_permissions_title">Financier 需要您手動允許一些權限。</string>
+  <string name="request_permissions_title">Finanziere 需要您手動允許一些權限。</string>
   <string name="restore_database_online_google_drive">Google Drive 復原</string>
   <string name="show_is_ccard_payment">顯示「信用卡付款」</string>
   <string name="show_is_ccard_payment_summary">顯示勾選框以設定信用卡付款</string>

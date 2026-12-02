@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="image_pick_camera_unavailable">No camera app found on this device</string>
+    <string name="image_pick_gallery_unavailable">No app found to pick a picture</string>
+</resources>

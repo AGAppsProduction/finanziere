@@ -390,7 +390,7 @@
   <string name="transaction_status_cleared">Pagato</string>
   <string name="transaction_status_reconciled">Risolto</string>
     <string name="system_attribute_delete_after_expired">Elimina dopo la scadenza</string>
-  <string name="no_transaction_found">Nessuna transazione trovata, riavvia Financier…</string>
+  <string name="no_transaction_found">Nessuna transazione trovata, riavvia Finanziere…</string>
   <string name="include_credit">Includi crediti</string>
   <string name="include_credit_summary">Includi crediti (entranti o di ritorno) nel budget totale</string>
   <string name="enable_widget">Abilita widget</string>

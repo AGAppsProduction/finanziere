@@ -389,7 +389,7 @@
   <string name="transaction_status_cleared">Klarert</string>
   <string name="transaction_status_reconciled">Avstemt</string>
     <string name="system_attribute_delete_after_expired">slett etter utløpt</string>
-  <string name="no_transaction_found">Ingen transaksjoner funnet, vennligst restart Financier…</string>
+  <string name="no_transaction_found">Ingen transaksjoner funnet, vennligst restart Finanziere…</string>
   <string name="include_credit">Inkluder kreditt</string>
   <string name="include_credit_summary">Inkluder kreditt (inntekt eller overskudd) inn i budsjett totalen.</string>
   <string name="enable_widget">Aktiver widget</string>

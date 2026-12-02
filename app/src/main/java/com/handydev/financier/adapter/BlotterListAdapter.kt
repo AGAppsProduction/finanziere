@@ -40,7 +40,9 @@ open class BlotterListAdapter @JvmOverloads constructor(
     private val colors: IntArray
     private var allChecked = true
     private val checkedItems = HashMap<Long, Boolean?>()
-    protected open val isShowRunningBalance: Boolean
+    private val showRunningBalance: Boolean
+
+    protected open fun isShowRunningBalance(): Boolean = showRunningBalance
 
     constructor(context: Context, db: DatabaseAdapter?, c: Cursor?) : this(
         context,
@@ -243,7 +245,7 @@ open class BlotterListAdapter @JvmOverloads constructor(
     }
 
     fun removeRightViewIfNeeded(v: BlotterViewHolder) {
-        if (v.rightView != null && !isShowRunningBalance) {
+        if (v.rightView != null && !isShowRunningBalance()) {
             v.rightView.visibility = View.GONE
         }
     }
@@ -337,7 +339,7 @@ open class BlotterListAdapter @JvmOverloads constructor(
 
     init {
         colors = initializeColors(context)
-        isShowRunningBalance = MyPreferences.isShowRunningBalance(context)
+        showRunningBalance = MyPreferences.isShowRunningBalance(context)
         this.db = db
     }
 }

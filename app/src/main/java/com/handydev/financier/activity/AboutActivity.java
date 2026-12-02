@@ -69,4 +69,9 @@ public class AboutActivity extends TabActivity {
         }
     }
 
+    @Override
+    public void onBackPressed() {
+        finish();
+    }
+
 }

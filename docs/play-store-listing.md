@@ -11,7 +11,7 @@ Everything to paste into Play Console for the first release (1.0.0, versionCode 
 | Full description (4000 max) | `fastlane/metadata/android/en-US/full_description.txt` |
 | App icon 512x512 | `fastlane/metadata/android/en-US/images/icon.png` |
 | Feature graphic 1024x500 | `fastlane/metadata/android/en-US/images/featureGraphic.png` |
-| Phone screenshots (2 to 8, required) | Capture from the app after *Load sample data* (see below) |
+| Phone screenshots (2 to 8, required) | `fastlane/metadata/android/en-US/images/phoneScreenshots/` (real app, sample data) |
 | App or game | App |
 | Category | Finance (alternative: Productivity) |
 | Tags | Personal finance, Budgeting (pick from the offered list) |
@@ -58,8 +58,6 @@ Third-party SDKs bundled: Google Play services (sign-in) and Google API client f
 |---|---|
 | CAMERA | Attach a photo to a transaction (optional feature; the camera hardware is not required) |
 | INTERNET | Download exchange rates, Google Drive backup |
-| GET_ACCOUNTS | Choose the Google account for Drive backup |
-| READ/WRITE_EXTERNAL_STORAGE | Create, import and export backup and data files |
 | RECEIVE_BOOT_COMPLETED | Re-create scheduled transaction reminders after a reboot |
 | WAKE_LOCK, VIBRATE | Scheduled reminders, PIN keypad feedback |
 | USE_FINGERPRINT | Optional biometric unlock |

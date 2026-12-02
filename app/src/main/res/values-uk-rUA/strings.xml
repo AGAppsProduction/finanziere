@@ -448,7 +448,7 @@
   <string name="transaction_status_cleared">Заплачено</string>
   <string name="transaction_status_reconciled">Вивірено</string>
   <string name="system_attribute_delete_after_expired">Видалити після закінчення терміну дії</string>
-  <string name="no_transaction_found">Немає транзакції, необхідно перезавантажити Financier…</string>
+  <string name="no_transaction_found">Немає транзакції, необхідно перезавантажити Finanziere…</string>
   <string name="include_credit">Включити прибуток</string>
   <string name="include_credit_summary">Включати доходи (надходження або прибутки) в увесь бюджет</string>
   <string name="enable_widget">Увімкнути віджет</string>
@@ -744,7 +744,7 @@
   <string name="backup_database_online_google_drive">Бекап в Google Диск</string>
   <string name="restore_database_online_google_drive">Відновлення з Google Диску</string>
 
-  <string name="request_permissions_title">Financier вимагає кілька дозволів наданих вручну.</string>
+  <string name="request_permissions_title">Finanziere вимагає кілька дозволів наданих вручну.</string>
   <string name="request_permissions_description">Надайте дозвіл нижче, а потім поверніться до попереднього екрану і повторіть операцію. Дозволи можна відкликати у системних налаштуваннях -&gt; Дозволи для додатків.</string>
   <string name="request_permissions_storage_title">Сховище</string>
   <string name="request_permissions_storage_description">Потрібно для читання/писання файлів бекапів із/до зовнішнього сховища.</string>

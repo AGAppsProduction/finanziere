@@ -39,6 +39,9 @@ public abstract class AbstractDbTest {
         app.grantPermissions(Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.READ_EXTERNAL_STORAGE);
 
         context = application;
+        resetSingletons();
+        // start every test from an empty database file
+        context.deleteDatabase(Database.DATABASE_NAME);
         dbHelper = new DatabaseHelper(context);
         db = new TestDatabaseAdapter(context, dbHelper);
         db.open();
@@ -47,6 +50,26 @@ public abstract class AbstractDbTest {
     @After
     public void tearDown() {
         dbHelper.close();
+        context.deleteDatabase(Database.DATABASE_NAME);
+    }
+
+    /**
+     * AndroidAnnotations keeps @EBean singletons in static fields, so the first test's context and
+     * database would otherwise leak into every later test of the JVM.
+     */
+    private static void resetSingletons() {
+        CategoriesCache.INSTANCE.updateCache(new java.util.ArrayList<Category>());
+        for (String name : new String[]{
+                "com.handydev.financier.db.DatabaseHelper_",
+                "com.handydev.financier.db.DatabaseAdapter_"}) {
+            try {
+                java.lang.reflect.Field f = Class.forName(name).getDeclaredField("instance_");
+                f.setAccessible(true);
+                f.set(null, null);
+            } catch (ReflectiveOperationException ignored) {
+                // generated class or field not present
+            }
+        }
     }
 
     protected Context getContext() {

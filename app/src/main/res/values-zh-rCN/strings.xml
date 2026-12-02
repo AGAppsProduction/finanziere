@@ -390,7 +390,7 @@
   <string name="transaction_status_cleared">已出(入)帐</string>
   <string name="transaction_status_reconciled">已结清/已对帐</string>
     <string name="system_attribute_delete_after_expired">过期后自动删除</string>
-  <string name="no_transaction_found">查无交易，请重新启动 Financier</string>
+  <string name="no_transaction_found">查无交易，请重新启动 Finanziere</string>
   <string name="include_credit">包含增额</string>
   <string name="include_credit_summary">将增额(收入或退款)加入预算总额</string>
   <string name="enable_widget">启用小工具</string>
