@@ -11,13 +11,19 @@ import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
+import android.database.Cursor;
 import android.net.Uri;
+import android.provider.OpenableColumns;
 import android.os.Bundle;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.Toast;
 
 import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 
 import com.handydev.financier.R;
 import com.handydev.financier.utils.MyPreferences;
@@ -53,13 +59,11 @@ public abstract class AbstractImportActivity extends Activity {
     }
 
     protected void openFile() {
-        String filePath = edFilename.getText().toString();
-
-        Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+        // The system file picker returns a content:// Uri, never a path, so the chosen file is copied into
+        // the app's cache and the import reads that copy.
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
         intent.addCategory(Intent.CATEGORY_OPENABLE);
-
-        File file = new File(filePath);
-        intent.setDataAndType(Uri.fromFile(file), "*/*");
+        intent.setType("*/*");
 
         try {
             startActivityForResult(intent, IMPORT_FILENAME_REQUESTCODE);
@@ -67,7 +71,32 @@ public abstract class AbstractImportActivity extends Activity {
             // No compatible file manager was found.
             Toast.makeText(this, R.string.no_filemanager_installed, Toast.LENGTH_SHORT).show();
         }
+    }
 
+    private File copyToCache(Uri uri) throws IOException {
+        String name = "import.tmp";
+        try (Cursor c = getContentResolver().query(uri, new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+            if (c != null && c.moveToFirst() && !c.isNull(0)) {
+                name = c.getString(0).replaceAll("[\\\\/:*?\"<>|]", "_");
+            }
+        }
+        File dir = new File(getCacheDir(), "import");
+        if (!dir.exists() && !dir.mkdirs()) {
+            throw new IOException("Cannot create " + dir);
+        }
+        File target = new File(dir, name);
+        try (InputStream in = getContentResolver().openInputStream(uri);
+             OutputStream out = new FileOutputStream(target)) {
+            if (in == null) {
+                throw new IOException("Cannot open " + uri);
+            }
+            byte[] buffer = new byte[8192];
+            int n;
+            while ((n = in.read(buffer)) > 0) {
+                out.write(buffer, 0, n);
+            }
+        }
+        return target;
     }
 
     protected abstract void internalOnCreate();
@@ -80,10 +109,11 @@ public abstract class AbstractImportActivity extends Activity {
             if (resultCode == RESULT_OK && data != null) {
                 Uri fileUri = data.getData();
                 if (fileUri != null) {
-                    String filePath = fileUri.getPath();
-                    if (filePath != null) {
-                        edFilename.setText(filePath);
+                    try {
+                        edFilename.setText(copyToCache(fileUri).getAbsolutePath());
                         savePreferences();
+                    } catch (IOException | RuntimeException e) {
+                        Toast.makeText(this, String.valueOf(e.getMessage()), Toast.LENGTH_LONG).show();
                     }
                 }
             }
