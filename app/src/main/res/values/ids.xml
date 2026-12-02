@@ -78,14 +78,6 @@
     <item name="category_show_filter" type="id" />
     <item name="backup" type="id" />
     <item name="original_currency" type="id" />
-    <item name="sms_number" type="id" />
-    <item name="sms_template" type="id" />
-    <item name="sms_tpl_id" type="id" />
-    <item name="sms_tpl_title" type="id" />
-    <item name="sms_tpl_desc" type="id" />
-    <item name="new_sms_template" type="id" />
-    <item name="edit_sms_template" type="id" />
-    <item name="remove_sms_template" type="id" />
     <item name="electronic_payment_type" type="id" />
     <item name="attached_picture" type="id" />
 </resources>

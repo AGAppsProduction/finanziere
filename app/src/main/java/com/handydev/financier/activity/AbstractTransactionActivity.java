@@ -40,6 +40,7 @@ import com.handydev.financier.recur.NotificationOptions;
 import com.handydev.financier.recur.Recurrence;
 import com.handydev.financier.utils.EnumUtils;
 import com.handydev.financier.utils.MyPreferences;
+import com.handydev.financier.utils.NotificationSupport;
 import com.handydev.financier.utils.PicturesUtil;
 import com.handydev.financier.utils.TransactionUtils;
 import com.handydev.financier.view.AttributeView;
@@ -326,6 +327,9 @@ public abstract class AbstractTransactionActivity extends AbstractActivity imple
             }
         });
     }
+
+    private final ActivityResultLauncher<String> notificationPermissionLauncher =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> { });
 
     private final ActivityResultLauncher<Uri> takePictureLauncher =
             registerForActivityResult(new ActivityResultContracts.TakePicture(), this::onPictureTaken);
@@ -676,6 +680,10 @@ public abstract class AbstractTransactionActivity extends AbstractActivity imple
                 case RECURRENCE_REQUEST:
                     String recurrence = data.getStringExtra(RecurrenceActivity.RECURRENCE_PATTERN);
                     setRecurrence(recurrence);
+                    if (recurrence != null && NotificationSupport.needsPermission(this)) {
+                        // reminders for scheduled transactions are notifications, which need the permission on Android 13+
+                        notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
+                    }
                     break;
                 case NOTIFICATION_REQUEST:
                     String notificationOptions = data.getStringExtra(NotificationOptionsActivity.NOTIFICATION_OPTIONS);

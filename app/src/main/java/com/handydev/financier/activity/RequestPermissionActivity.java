@@ -60,12 +60,6 @@ public class RequestPermissionActivity extends AppCompatActivity {
     @ViewById(R.id.toggleCamera)
     SwitchCompat toggleCamera;
 
-    @ViewById(R.id.toggleSmsWrap)
-    ViewGroup toggleSmsWrap;
-
-    @ViewById(R.id.toggleSms)
-    SwitchCompat toggleSms;
-
     ActivityResultLauncher<Intent> activityResultLauncher;
 
     @Override
@@ -93,9 +87,6 @@ public class RequestPermissionActivity extends AppCompatActivity {
         checkPermissions();
         toggleWriteStorageWrap.setVisibility(View.GONE);
         toggleGetAccountsWrap.setVisibility(View.GONE);
-        if (BuildConfig.FLAVOR.equals("googleplay")) {
-            toggleSmsWrap.setVisibility(View.GONE);
-        }
     }
 
     /*private void checkAllFilesPermission() {
@@ -110,9 +101,6 @@ public class RequestPermissionActivity extends AppCompatActivity {
         //}
         disableToggleIfGranted(Manifest.permission.GET_ACCOUNTS, toggleGetAccounts, toggleGetAccountsWrap);
         disableToggleIfGranted(Manifest.permission.CAMERA, toggleCamera, toggleCameraWrap);
-        if(!BuildConfig.FLAVOR.equals("googleplay")) {
-            disableToggleIfGranted(Manifest.permission.RECEIVE_SMS, toggleSms, toggleSmsWrap);
-        }
     }
 
     private void disableToggleIfGranted(String permission, CompoundButton toggleButton, ViewGroup wrapLayout) {
@@ -147,13 +135,6 @@ public class RequestPermissionActivity extends AppCompatActivity {
     @Click(R.id.toggleCamera)
     public void onGrantCamera() {
         requestPermission(Manifest.permission.CAMERA, toggleCamera);
-    }
-
-    @Click(R.id.toggleSms)
-    public void onGrantSms() {
-        if (!BuildConfig.FLAVOR.equals("googleplay")) {
-            requestPermission(Manifest.permission.RECEIVE_SMS, toggleSms);
-        }
     }
 
     private void requestPermission(String permission, CompoundButton toggleButton) {
