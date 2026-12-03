@@ -738,6 +738,8 @@
     <string name="google_drive_backup_success">Backup success on Google Drive: %s</string>
     <string name="google_drive_restore_in_progress">Restoring database from Google Drive…</string>
     <string name="google_drive_connection_resolved">Connection resolved. Please try the last operation again…</string>
+    <string name="google_drive_signin_not_registered">Google sign-in is not set up for this version of the app (error 10). Please update the app or report this problem.</string>
+    <string name="google_drive_signin_failed">Google sign-in failed (%1$d: %2$s).</string>
     <string name="google_drive_connection_failed">Unable to connect to Google Drive:\n%s</string>
     <string name="google_drive_uploading_file">Uploading file to Google Drive…</string>
     <string name="google_drive_upload_backup">Upload Backups</string>

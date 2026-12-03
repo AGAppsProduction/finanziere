@@ -26,6 +26,12 @@ The wrapper uses Gradle 8.11.1, the same as easy-vocabulary. `local.properties` 
 4. Build the bundle, then give the owner the Play text ready to paste: the contents of that file wrapped in `<en-US>` and `</en-US>` tags, in a code block, with its character count.
 5. Commit all three changes together and do not build from a tree where they differ.
 
+## OAuth clients and the Play signing certificates
+
+Register one Android OAuth client per certificate, all with package `com.agappsproduction.finanziere`: the debug key, the upload key (builds you install yourself) and the Play App Signing key (installs from Play). The APK installed from Play can carry several certificates; on the tested phone (Android 17) the original Play certificate (the "App signing key certificate" read from the installed APK) was the one that made sign-in work. If sign-in fails with error 10 after a Play install, read the certificates of the installed APK (`apksigner verify --print-certs`) and register the missing one.
+
+The OAuth consent screen needs the home page `https://agappsproduction.com/finanziere/`, the privacy policy and, optionally, `https://agappsproduction.com/finanziere/terms.html`.
+
 ## Signing key
 
 Same layout as the other apps, outside git, in `C:\Users\agrin\.android-keys\`:

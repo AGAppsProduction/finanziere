@@ -41,6 +41,9 @@
 -keepclassmembers class * { @com.google.api.client.util.Key <fields>; }
 -keepclassmembers class * { @com.google.api.client.util.Value <fields>; }
 -keep class com.google.api.services.drive.** { *; }
+# error replies of Google APIs are parsed by reflection
+-keep class com.google.api.client.googleapis.json.** { *; }
+-keep class com.google.api.client.json.** { *; }
 -dontwarn com.google.api.client.**
 -dontwarn org.apache.http.**
 -dontwarn javax.annotation.**
