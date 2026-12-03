@@ -111,7 +111,7 @@ android {
         }
     }
 
-    namespace 'com.handydev.financier'
+    namespace 'com.agappsproduction.finanziere'
     lint {
         abortOnError false
         checkReleaseBuilds false
@@ -177,7 +177,7 @@ configurations.all {
 
 kapt {
     arguments {
-        arg('eventBusIndex', 'com.handydev.financier.MyEventBusIndex')
+        arg('eventBusIndex', 'com.agappsproduction.finanziere.MyEventBusIndex')
         // AndroidAnnotations cannot resolve its log file under current kapt and crashes (NPE in FileAppender)
         arg('logAppenderFile', 'false')
         // AndroidAnnotations 4.x cannot find the merged manifest of AGP 8 by itself, and the manifest package is
