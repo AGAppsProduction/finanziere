@@ -11,6 +11,7 @@
  */
 package com.agappsproduction.finanziere
 
+import android.Manifest
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
@@ -21,6 +22,7 @@ import android.util.Log
 import android.view.KeyEvent
 import android.view.Window
 import androidx.databinding.DataBindingUtil
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.ViewModelProvider
 import androidx.viewpager2.widget.ViewPager2
@@ -41,6 +43,7 @@ import com.agappsproduction.finanziere.export.BackupImportTask
 import com.agappsproduction.finanziere.db.DatabaseHelper
 import com.agappsproduction.finanziere.dialog.WebViewDialog
 import com.agappsproduction.finanziere.utils.DriveSignInErrors
+import com.agappsproduction.finanziere.utils.NotificationSupport
 import com.agappsproduction.finanziere.protocol.IOnBackPressed
 import com.agappsproduction.finanziere.utils.CurrencyCache
 import com.agappsproduction.finanziere.utils.MyPreferences
@@ -52,6 +55,10 @@ import org.greenrobot.eventbus.ThreadMode
 
 
 class MainActivity : FragmentActivity() {
+    companion object {
+        private var notificationPermissionAsked = false
+    }
+
     private var eventBus: EventBus? = null
     private lateinit var viewModel: MainViewModel
 
@@ -105,11 +112,46 @@ class MainActivity : FragmentActivity() {
         return super.onKeyUp(keyCode, event)
     }
 
+    private val notificationPermissionLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
+
+    /**
+     * Reminders for scheduled transactions are notifications, which need a permission on Android 13+.
+     * Ask once per app start when scheduled transactions exist (a one-time schedule, or ones restored from a backup).
+     */
+    private fun askNotificationPermissionIfScheduled() {
+        if (notificationPermissionAsked || !NotificationSupport.needsPermission(this)) {
+            return
+        }
+        Thread {
+            val adapter = DatabaseAdapter(this)
+            adapter.open()
+            val hasScheduled = try {
+                adapter.db().rawQuery(
+                    "select count(*) from ${DatabaseHelper.TRANSACTION_TABLE} where is_template=2", null
+                ).use { it.moveToFirst() && it.getInt(0) > 0 }
+            } catch (e: Exception) {
+                false
+            } finally {
+                adapter.close()
+            }
+            if (hasScheduled) {
+                runOnUiThread {
+                    if (!isFinishing && !notificationPermissionAsked) {
+                        notificationPermissionAsked = true
+                        notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    }
+                }
+            }
+        }.start()
+    }
+
     override fun onResume() {
         super.onResume()
         PinProtection.unlock(this)
         if (PinProtection.isUnlocked()) {
             WebViewDialog.checkVersionAndShowWhatsNewIfNeeded(this)
+            askNotificationPermissionIfScheduled()
         }
         EventBus.getDefault().register(this)
     }
