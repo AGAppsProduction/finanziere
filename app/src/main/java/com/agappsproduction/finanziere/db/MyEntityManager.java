@@ -60,6 +60,54 @@ public abstract class MyEntityManager extends EntityManager {
         return q.execute();
     }
 
+    public static final int RECENT_ENTITIES_COUNT = 10;
+
+    /**
+     * Ids of the entities most recently used in transactions, newest first. The transaction ids grow
+     * in the order the transactions were entered, so they say what was used last even when a
+     * transaction is back-dated.
+     *
+     * @param transactionColumn one of the entity columns of the transactions table, e.g. payee_id
+     */
+    public List<Long> getRecentlyUsedIds(String transactionColumn, int limit) {
+        if (!RECENT_COLUMNS.contains(transactionColumn)) {
+            throw new IllegalArgumentException("Unsupported column " + transactionColumn);
+        }
+        String sql = "select " + transactionColumn + " from " + TRANSACTION_TABLE
+                + " where " + transactionColumn + " > 0 and is_template = 0"
+                + " group by " + transactionColumn + " order by max(_id) desc limit " + limit;
+        List<Long> ids = new ArrayList<>();
+        try (Cursor c = db().rawQuery(sql, null)) {
+            while (c.moveToNext()) {
+                ids.add(c.getLong(0));
+            }
+        }
+        return ids;
+    }
+
+    private static final Set<String> RECENT_COLUMNS = new HashSet<>(Arrays.asList(
+            "payee_id", "project_id", "location_id", "category_id"));
+
+    /**
+     * The active entities used most recently in transactions, newest first, at most
+     * {@link #RECENT_ENTITIES_COUNT}.
+     */
+    public <T extends MyEntity> List<T> getRecentlyUsedEntities(Class<T> clazz, String transactionColumn) {
+        // look further than needed, as some of the entities may have been deactivated or deleted
+        List<Long> ids = getRecentlyUsedIds(transactionColumn, RECENT_ENTITIES_COUNT * 5);
+        List<T> list = new ArrayList<>();
+        for (Long id : ids) {
+            T e = get(clazz, id);
+            if (e != null && e.isActive) {
+                list.add(e);
+                if (list.size() == RECENT_ENTITIES_COUNT) {
+                    break;
+                }
+            }
+        }
+        return list;
+    }
+
     public <T extends MyEntity> ArrayList<T> getAllEntitiesList(Class<T> clazz, boolean include0, boolean onlyActive, Sort... sort) {
         return getAllEntitiesList(clazz, include0, onlyActive, null, sort);
     }

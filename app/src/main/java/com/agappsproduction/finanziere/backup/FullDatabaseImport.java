@@ -41,6 +41,8 @@ public abstract class FullDatabaseImport {
         } finally {
             db.endTransaction();
         }
+        // the category cache still describes the replaced data
+        dbAdapter.updateCategoriesCache(true);
         new IntegrityFix(dbAdapter).fix();
         CurrencyCache.initialize(dbAdapter);
         scheduleAll();

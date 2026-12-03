@@ -827,6 +827,8 @@
   <string-array name="entity_selector_entities">
     <item>Показати фільтри</item>
     <item>Показати список</item>
+    <item>Фільтр і нещодавні</item>
   </string-array>
+  <string name="no_recent_items">Ще нічого не використовувалось</string>
 
 </resources>

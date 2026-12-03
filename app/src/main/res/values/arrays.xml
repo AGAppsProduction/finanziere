@@ -3,5 +3,6 @@
     <string-array name="entity_selector_values">
         <item>filter</item>
         <item>list</item>
+        <item>filter_recent</item>
     </string-array>
 </resources>

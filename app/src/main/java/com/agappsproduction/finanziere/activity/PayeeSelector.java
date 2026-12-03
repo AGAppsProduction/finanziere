@@ -42,6 +42,16 @@ public class PayeeSelector<A extends AbstractActivity> extends MyEntitySelector<
     }
 
     @Override
+    protected boolean isRecentPickConfigured() {
+        return MyPreferences.isPayeeSelectorRecent(getActivity());
+    }
+
+    @Override
+    protected String getRecentTransactionColumn() {
+        return "payee_id";
+    }
+
+    @Override
     protected boolean isListPickConfigured() {
         return MyPreferences.isPayeeSelectorList(getActivity());
     }
