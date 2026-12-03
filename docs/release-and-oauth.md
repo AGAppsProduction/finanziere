@@ -18,6 +18,20 @@ $env:JAVA_HOME = "C:\Users\agrin\.jdks\jdk-17.0.21.0.3"
 Outputs: `app\build\outputs\apk\googleplay\debug\` and `app\build\outputs\bundle\googleplayRelease\`.
 The wrapper uses Gradle 8.11.1, the same as easy-vocabulary. `local.properties` must contain `sdk.dir=C\:\\Users\\agrin\\Android` (Android Studio creates it).
 
+## Release checklist (do this before every `bundleGoogleplayRelease`)
+
+1. Raise `versionCode` (and `versionName` if needed) in `app/build.gradle`. Play rejects a versionCode it has already seen.
+2. Update the in-app notes in `app/src/main/assets/whatsnew.htm`: add a new `<p><b>version, date</b></p>` block with the changes of this release, so the notes inside the app match the release. Do this first, because the file is packaged into the bundle.
+3. Write the Play notes into `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` (max 500 characters, plain text, one `•` bullet per line). Keep the same facts as `whatsnew.htm`.
+4. Build the bundle, then give the owner the Play text ready to paste: the contents of that file wrapped in `<en-US>` and `</en-US>` tags, in a code block, with its character count.
+5. Commit all three changes together and do not build from a tree where they differ.
+
+## OAuth clients and the Play signing certificates
+
+Register one Android OAuth client per certificate, all with package `com.agappsproduction.finanziere`: the debug key, the upload key (builds you install yourself) and the Play App Signing key (installs from Play). The APK installed from Play can carry several certificates; on the tested phone (Android 17) the original Play certificate (the "App signing key certificate" read from the installed APK) was the one that made sign-in work. If sign-in fails with error 10 after a Play install, read the certificates of the installed APK (`apksigner verify --print-certs`) and register the missing one.
+
+The OAuth consent screen needs the home page `https://agappsproduction.com/finanziere/`, the privacy policy and, optionally, `https://agappsproduction.com/finanziere/terms.html`.
+
 ## Signing key
 
 Same layout as the other apps, outside git, in `C:\Users\agrin\.android-keys\`:

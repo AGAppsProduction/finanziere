@@ -36,7 +36,6 @@ import com.handydev.financier.db.DatabaseUtils;
 import com.handydev.financier.model.MyEntity;
 import com.handydev.financier.model.SortableEntity;
 
-import static com.handydev.financier.db.DatabaseHelper.SmsTemplateColumns.sort_order;
 
 public abstract class EntityManager {
 
@@ -334,10 +333,10 @@ public abstract class EntityManager {
             db.beginTransaction();
             try {
                 if (srcOrder > targetOrder) {
-                    db.execSQL(String.format("update %1$s set %2$s = %2$s + 1 where %2$s >= ? and %2$s < ? ", ed.tableName, sort_order),
+                    db.execSQL(String.format("update %1$s set %2$s = %2$s + 1 where %2$s >= ? and %2$s < ? ", ed.tableName, DEF_SORT_COL),
                             new String[]{"" + targetOrder, "" + srcOrder});
                 } else if (srcOrder < targetOrder) {
-                    db.execSQL(String.format("update %1$s set %2$s = %2$s - 1 where %2$s > ? and %2$s <= ? ", ed.tableName, sort_order),
+                    db.execSQL(String.format("update %1$s set %2$s = %2$s - 1 where %2$s > ? and %2$s <= ? ", ed.tableName, DEF_SORT_COL),
                             new String[]{"" + srcOrder, "" + targetOrder});
                 }
                 final ContentValues cv = new ContentValues(1);

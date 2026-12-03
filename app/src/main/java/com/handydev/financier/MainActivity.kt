@@ -14,6 +14,7 @@ package com.handydev.financier
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.widget.Toast
 import android.database.sqlite.SQLiteDatabase
 import android.os.Bundle
 import android.util.Log
@@ -37,7 +38,7 @@ import com.handydev.financier.databinding.MainBinding
 import com.handydev.financier.db.DatabaseAdapter
 import com.handydev.financier.db.DatabaseHelper
 import com.handydev.financier.dialog.WebViewDialog
-import com.handydev.financier.export.drive.DriveBackupError
+import com.handydev.financier.utils.DriveSignInErrors
 import com.handydev.financier.protocol.IOnBackPressed
 import com.handydev.financier.utils.CurrencyCache
 import com.handydev.financier.utils.MyPreferences
@@ -190,7 +191,7 @@ class MainActivity : FragmentActivity() {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (resultCode == Activity.RESULT_OK && requestCode == CHOOSE_ACCOUNT && data != null) {
+        if (requestCode == CHOOSE_ACCOUNT) {
             handleSignInResult(data)
         } else {
             for(fragment in supportFragmentManager.fragments) {
@@ -210,11 +211,15 @@ class MainActivity : FragmentActivity() {
         startActivityForResult(client.signInIntent, CHOOSE_ACCOUNT)
     }
 
-    private fun handleSignInResult(intent: Intent) {
+    private fun handleSignInResult(intent: Intent?) {
         GoogleSignIn.getSignedInAccountFromIntent(intent).addOnSuccessListener { googleSignInAccount: GoogleSignInAccount ->
             MyPreferences.setGoogleDriveAccount(this, googleSignInAccount.email)
             FinancierApp.driveClient.account = googleSignInAccount.account
             EventBus.getDefault().post(MenuListFragment.ResumeDriveAction())
-        }.addOnFailureListener { e: Exception -> EventBus.getDefault().post(DriveBackupError(e.message)) }
+        }.addOnFailureListener { e: Exception ->
+            DriveSignInErrors.messageFor(this, e)?.let {
+                Toast.makeText(this, it, Toast.LENGTH_LONG).show()
+            }
+        }
     }
 }

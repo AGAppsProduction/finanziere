@@ -752,35 +752,11 @@
   <string name="request_permissions_camera_description">Потрібно для робити з зображеннями і додаванням їх до транзакцій.</string>
   <string name="request_permissions_get_accounts_title">Контакти</string>
   <string name="request_permissions_get_accounts_description">Потрібно для створення бекапів в особистий Google Диск.</string>
-  <string name="request_permissions_receive_sms_title">SMS</string>
-  <string name="request_permissions_receive_sms_description">Потрібно для додавання нових операцій автоматично по шаблонах SMS.</string>
   <string name="privacy_policy">Політика конфіденційності</string>
 
   <string name="show_menu_button_on_accounts_screen">Показати меню</string>
   <string name="show_menu_button_on_accounts_screen_summary">Показувати кнопку меню на екрані Облікові записи</string>
 
-  <!-- SMS stuff >> -->
-  <string name="sms_number">Номер SMS</string>
-  <string name="sms_number_hint">Номер відправника SMS або ім\'я</string>
-  <string name="sms_tpl">Шаблони SMS</string>
-  <string name="sms_tpl_title">Шаблон (?)</string>
-  <string name="sms_tpl_desc">Заповнювачі: \n{{p}} - ціна\n{{a}} - цифри останнього облікового запису\n{{*}} - будь які символи/слова</string>
-  <string name="sms_tpl_hint">Вкажіть шаблон із заповнювачами</string>
-  <string name="sms_tpl_check">Спробуй приклад SMS тут</string>
-  <string name="sms_templates">Шаблони SMS</string>
-  <string name="no_sms_templates">Немає шаблонів SMS</string>
-  <string name="add_sms_template">Додати шаблон SMS</string>
-  <string name="new_sms_template">Новий шаблон SMS</string>
-  <string name="duplicate_sms_template">Шаблон SMS продубльовано</string>
-  <string name="sms_delete_alert">Видалити цей шаблон SMS?</string>
-  <string name="new_sms_transaction_text">Нова операція додана SMS з %s</string>
-  <string name="new_sms_transaction_title">Операція SMS з %s</string>
-  <string name="choose_sms_template_type_and_account">Виберіть тип та обліковий запис (опціонально)</string>
-  <string name="pref_sms">SMS</string>
-  <string name="pref_sms_transaction_status_title">Статус транзакції</string>
-  <string name="pref_sms_transaction_status">Статус транзакції з SMS: %s</string>
-  <string name="pref_sms_adding_to_note_title">Збереження тексту SMS</string>
-  <string name="pref_sms_adding_to_note">Додати текст SMS до нотатки транзакції</string>
 
   <string name="card_issuer_default">За замовчуванням</string>
   <string name="card_issuer_mir">Mir</string>

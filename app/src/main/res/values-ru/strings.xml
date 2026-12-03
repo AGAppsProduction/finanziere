@@ -609,8 +609,6 @@
     <string name="request_permissions_camera_description">Требуется для того чтобы делать фотографии и прикреплять их к транзакциям.</string>
     <string name="request_permissions_get_accounts_title">Контакты</string>
     <string name="request_permissions_get_accounts_description">Требуется чтобы разрешить бэкап базы на Ваш личный Google Диск</string>
-    <string name="request_permissions_receive_sms_title">SMS</string>
-    <string name="request_permissions_receive_sms_description">Требуется для автоматического добавления транзаций по SMS шаблонам</string>
 
     <string name="show_menu_button_on_accounts_screen">Показывать Меню</string>
     <string name="show_menu_button_on_accounts_screen_summary">Показывать кнопку меню на экране Счетов</string>
@@ -675,27 +673,6 @@
         <item>Бюджеты</item>
         <item>Отчёты</item>
     </string-array>
-    <string name="sms_number">Номер</string>
-    <string name="sms_tpl_check">Введите SMS текст для проверки</string>
-    <string name="sms_templates">Шаблоны SMS</string>
-    <string name="no_sms_templates">Нет SMS шаблонов</string>
-    <string name="add_sms_template">Добавить шаблон SMS</string>
-    <string name="new_sms_template">Новый шаблон SMS</string>
-    <string name="duplicate_sms_template">SMS шаблон был продублирован</string>
-    <string name="sms_delete_alert">Удалить данный SMS шаблон?</string>
-    <string name="new_sms_transaction_text">Новая транзация по SMS от %s</string>
-    <string name="new_sms_transaction_title">SMS Транзакция от %s</string>
-    <string name="choose_sms_template_type_and_account">Выберите тип и счет (необязательно)</string>
-    <string name="pref_sms">SMS</string>
-    <string name="pref_sms_transaction_status_title">Статус SMS транзакции</string>
-    <string name="pref_sms_transaction_status">Текущий статус SMS транзакций: %s</string>
-    <string name="pref_sms_adding_to_note_title">Сохранять текст SMS</string>
-    <string name="pref_sms_adding_to_note">Добавить текст SMS в комментарий транзакции</string>
-    <string name="sms_number_hint">SMS отправитель</string>
-    <string name="sms_tpl">Шаблон SMS</string>
-    <string name="sms_tpl_title">Шаблон (?)</string>
-    <string name="sms_tpl_desc">Спец-маркеры: \n{{p}} - цена\n{{a}} - аккаунт (последние цифры)\n{{*}} - любые символы/слова</string>
-    <string name="sms_tpl_hint">Шаблон со спец-маркерами</string>
 
     <string name="card_issuer_default">По умолчанию</string>
     <string name="card_issuer_mir">Мир</string>
