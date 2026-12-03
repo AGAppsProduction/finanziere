@@ -164,16 +164,21 @@ public class AccountWidget extends AppWidgetProvider {
     }
 
     private static void addTapOnClick(Context context, RemoteViews updateViews) {
-        Intent intent = new Intent(context, MainActivity.class);
+        // like tapping the app icon: bring the running instance to the front instead of stacking a second one on top
+        Intent intent = new Intent(Intent.ACTION_MAIN)
+                .addCategory(Intent.CATEGORY_LAUNCHER)
+                .setComponent(new ComponentName(context, MainActivity.class))
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
         PendingIntent pendingIntent = PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_IMMUTABLE);
         updateViews.setOnClickPendingIntent(R.id.layout, pendingIntent);
     }
 
     private static void addButtonsClick(Context context, RemoteViews updateViews) {
-        Intent intent = new Intent(context, TransactionActivity.class);
+        // own task (see taskAffinity in the manifest): Back returns to the home screen instead of to the app's old screen
+        Intent intent = new Intent(context, TransactionActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         PendingIntent pendingIntent = PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_IMMUTABLE);
         updateViews.setOnClickPendingIntent(R.id.add_transaction, pendingIntent);
-        intent = new Intent(context, TransferActivity.class);
+        intent = new Intent(context, TransferActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         pendingIntent = PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_IMMUTABLE);
         updateViews.setOnClickPendingIntent(R.id.add_transfer, pendingIntent);
     }
