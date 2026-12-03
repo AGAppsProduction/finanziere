@@ -603,4 +603,16 @@
     <item>필터와 최근 목록</item>
   </string-array>
   <string name="no_recent_items">아직 사용한 항목이 없습니다</string>
+
+  <string name="request_permissions_title">Finanziere를 사용하려면 몇 가지 권한을 직접 허용해야 합니다.</string>
+  <string name="request_permissions_description">아래의 필요한 권한을 허용한 다음 이전 화면으로 돌아가 작업을 다시 실행하세요. 권한은 시스템 설정의 앱 권한에서 해제할 수 있습니다.</string>
+  <string name="request_permissions_storage_title">저장소</string>
+  <string name="request_permissions_storage_description">외부 저장소에서 백업 파일을 읽고 쓰는 데 필요합니다.</string>
+  <string name="request_permissions_notifications_title">알림</string>
+  <string name="request_permissions_notifications_description">예약된 거래를 알려 드리는 데 필요합니다.</string>
+  <string name="request_permissions_camera_title">카메라</string>
+  <string name="request_permissions_camera_description">사진을 촬영하여 거래에 첨부하는 데 필요합니다.</string>
+  <string name="request_permissions_get_accounts_title">연락처</string>
+  <string name="request_permissions_get_accounts_description">개인 Google 드라이브에 백업하는 데 필요합니다.</string>
+  <string name="request_permissions_storage_not_granted">외부 저장소 쓰기 권한이 허용되지 않았습니다</string>
 </resources>

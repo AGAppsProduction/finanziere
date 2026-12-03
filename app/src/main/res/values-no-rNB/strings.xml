@@ -603,4 +603,16 @@
     <item>Filter med siste</item>
   </string-array>
   <string name="no_recent_items">Ingenting er brukt ennå</string>
+
+  <string name="request_permissions_title">Finanziere krever at du gir noen tillatelser manuelt.</string>
+  <string name="request_permissions_description">Gi de nødvendige tillatelsene nedenfor, gå tilbake til forrige skjerm og gjenta handlingen. Tillatelser kan trekkes tilbake i systeminnstillingene under Apptillatelser.</string>
+  <string name="request_permissions_storage_title">Lagring</string>
+  <string name="request_permissions_storage_description">Kreves for å lese og skrive sikkerhetskopier på ekstern lagring.</string>
+  <string name="request_permissions_notifications_title">Varsler</string>
+  <string name="request_permissions_notifications_description">Kreves for å minne deg på planlagte transaksjoner.</string>
+  <string name="request_permissions_camera_title">Kamera</string>
+  <string name="request_permissions_camera_description">Kreves for å ta bilder og legge dem ved transaksjoner.</string>
+  <string name="request_permissions_get_accounts_title">Kontakter</string>
+  <string name="request_permissions_get_accounts_description">Kreves for å sikkerhetskopiere til din personlige Google Disk.</string>
+  <string name="request_permissions_storage_not_granted">Tillatelse til å skrive til ekstern lagring er ikke gitt</string>
 </resources>

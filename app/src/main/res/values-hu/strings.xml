@@ -644,4 +644,16 @@
     <item>Szűrő legutóbbiakkal</item>
   </string-array>
   <string name="no_recent_items">Még nem használt semmit</string>
+
+  <string name="request_permissions_title">A Finanziere működéséhez néhány engedélyt kézzel kell megadnia.</string>
+  <string name="request_permissions_description">Adja meg lent a szükséges engedélyeket, majd lépjen vissza az előző képernyőre, és ismételje meg a műveletet. Az engedélyek a rendszerbeállítások Alkalmazásengedélyek részében vonhatók vissza.</string>
+  <string name="request_permissions_storage_title">Tárhely</string>
+  <string name="request_permissions_storage_description">A biztonsági mentések külső tárhelyre írásához és onnan olvasásához szükséges.</string>
+  <string name="request_permissions_notifications_title">Értesítések</string>
+  <string name="request_permissions_notifications_description">Az ütemezett tranzakciókra való emlékeztetéshez szükséges.</string>
+  <string name="request_permissions_camera_title">Kamera</string>
+  <string name="request_permissions_camera_description">Fényképek készítéséhez és tranzakciókhoz csatolásához szükséges.</string>
+  <string name="request_permissions_get_accounts_title">Névjegyek</string>
+  <string name="request_permissions_get_accounts_description">A személyes Google Drive-ra történő mentéshez szükséges.</string>
+  <string name="request_permissions_storage_not_granted">A külső tárhelyre írási engedély nincs megadva</string>
 </resources>

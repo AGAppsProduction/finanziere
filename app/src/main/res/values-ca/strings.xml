@@ -644,4 +644,16 @@
     <item>Filtre amb llista recent</item>
   </string-array>
   <string name="no_recent_items">Encara no s\'ha usat res</string>
+
+  <string name="request_permissions_title">Finanziere necessita que concedeixis manualment alguns permisos.</string>
+  <string name="request_permissions_description">Concedeix els permisos necessaris a continuació, torna a la pantalla anterior i repeteix l\'operació. Els permisos es poden revocar a Configuració del sistema > Permisos de les aplicacions.</string>
+  <string name="request_permissions_storage_title">Emmagatzematge</string>
+  <string name="request_permissions_storage_description">Necessari per llegir i escriure còpies de seguretat a l\'emmagatzematge extern.</string>
+  <string name="request_permissions_notifications_title">Notificacions</string>
+  <string name="request_permissions_notifications_description">Necessari per recordar-te les transaccions programades.</string>
+  <string name="request_permissions_camera_title">Càmera</string>
+  <string name="request_permissions_camera_description">Necessari per fer fotos i adjuntar-les a les transaccions.</string>
+  <string name="request_permissions_get_accounts_title">Contactes</string>
+  <string name="request_permissions_get_accounts_description">Necessari per fer còpies de seguretat al teu Google Drive personal.</string>
+  <string name="request_permissions_storage_not_granted">No s\'ha concedit el permís d\'escriptura a l\'emmagatzematge extern</string>
 </resources>

@@ -603,4 +603,16 @@
     <item>Filter med seneste</item>
   </string-array>
   <string name="no_recent_items">Intet er brugt endnu</string>
+
+  <string name="request_permissions_title">Finanziere kræver, at du manuelt giver nogle tilladelser.</string>
+  <string name="request_permissions_description">Giv de nødvendige tilladelser nedenfor, gå tilbage til forrige skærm, og gentag handlingen. Tilladelser kan tilbagekaldes i systemindstillingerne under Apptilladelser.</string>
+  <string name="request_permissions_storage_title">Lager</string>
+  <string name="request_permissions_storage_description">Påkrævet for at læse og skrive sikkerhedskopier på ekstern lagerplads.</string>
+  <string name="request_permissions_notifications_title">Notifikationer</string>
+  <string name="request_permissions_notifications_description">Påkrævet for at minde dig om planlagte transaktioner.</string>
+  <string name="request_permissions_camera_title">Kamera</string>
+  <string name="request_permissions_camera_description">Påkrævet for at tage billeder og knytte dem til transaktioner.</string>
+  <string name="request_permissions_get_accounts_title">Kontakter</string>
+  <string name="request_permissions_get_accounts_description">Påkrævet for at sikkerhedskopiere til din personlige Google Drev.</string>
+  <string name="request_permissions_storage_not_granted">Tilladelse til at skrive på ekstern lagerplads er ikke givet</string>
 </resources>

@@ -644,4 +644,16 @@
     <item>Filtru cu recente</item>
   </string-array>
   <string name="no_recent_items">Nimic nu a fost folosit încă</string>
+
+  <string name="request_permissions_title">Finanziere necesită acordarea manuală a unor permisiuni.</string>
+  <string name="request_permissions_description">Acordă permisiunile necesare de mai jos, apoi revino la ecranul anterior și repetă operația. Permisiunile pot fi revocate din Setările sistemului, la Permisiunile aplicațiilor.</string>
+  <string name="request_permissions_storage_title">Stocare</string>
+  <string name="request_permissions_storage_description">Necesar pentru citirea și scrierea copiilor de rezervă în stocarea externă.</string>
+  <string name="request_permissions_notifications_title">Notificări</string>
+  <string name="request_permissions_notifications_description">Necesar pentru a-ți reaminti tranzacțiile programate.</string>
+  <string name="request_permissions_camera_title">Cameră</string>
+  <string name="request_permissions_camera_description">Necesar pentru a face fotografii și a le atașa tranzacțiilor.</string>
+  <string name="request_permissions_get_accounts_title">Contacte</string>
+  <string name="request_permissions_get_accounts_description">Necesar pentru copia de rezervă pe contul tău personal Google Drive.</string>
+  <string name="request_permissions_storage_not_granted">Permisiunea de scriere în stocarea externă nu a fost acordată</string>
 </resources>

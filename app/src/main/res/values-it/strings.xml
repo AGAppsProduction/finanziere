@@ -644,4 +644,16 @@
     <item>Filtro con recenti</item>
   </string-array>
   <string name="no_recent_items">Nulla è stato ancora usato</string>
+
+  <string name="request_permissions_title">Finanziere richiede la concessione manuale di alcune autorizzazioni.</string>
+  <string name="request_permissions_description">Concedi le autorizzazioni richieste qui sotto, poi torna alla schermata precedente e ripeti l\'operazione. Le autorizzazioni possono essere revocate in Impostazioni di sistema > Autorizzazioni app.</string>
+  <string name="request_permissions_storage_title">Archiviazione</string>
+  <string name="request_permissions_storage_description">Necessaria per leggere e scrivere i backup nell\'archiviazione esterna.</string>
+  <string name="request_permissions_notifications_title">Notifiche</string>
+  <string name="request_permissions_notifications_description">Necessarie per ricordarti le transazioni pianificate.</string>
+  <string name="request_permissions_camera_title">Fotocamera</string>
+  <string name="request_permissions_camera_description">Necessaria per scattare foto e allegarle alle transazioni.</string>
+  <string name="request_permissions_get_accounts_title">Contatti</string>
+  <string name="request_permissions_get_accounts_description">Necessari per consentire il backup sul tuo Google Drive personale.</string>
+  <string name="request_permissions_storage_not_granted">Autorizzazione di scrittura sull\'archiviazione esterna non concessa</string>
 </resources>
