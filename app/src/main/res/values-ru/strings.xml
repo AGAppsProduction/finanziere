@@ -605,6 +605,8 @@
     <string name="request_permissions_description">Пожалуйста выдайте нужное разрешение внизу, потом перейдите на предыдущий экран и повторите операцию. Разрешения могут быть отозваны в системных Настройки -> Разрешения Приложений.</string>
     <string name="request_permissions_storage_title">Память</string>
     <string name="request_permissions_storage_description">Требуется для чтения и записи файлов бэкапа базы на внешний носитель.</string>
+    <string name="request_permissions_notifications_title">Уведомления</string>
+    <string name="request_permissions_notifications_description">Требуются для напоминаний о запланированных транзакциях.</string>
     <string name="request_permissions_camera_title">Камера</string>
     <string name="request_permissions_camera_description">Требуется для того чтобы делать фотографии и прикреплять их к транзакциям.</string>
     <string name="request_permissions_get_accounts_title">Контакты</string>

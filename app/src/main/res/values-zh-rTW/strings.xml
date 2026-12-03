@@ -668,6 +668,8 @@
   <string name="pin_protection_haptic_feedback_summary">按密碼按鈕時震動</string>
   <string name="privacy_policy">隱私條款</string>
   <string name="request_permissions_camera_description">需要此權限以拍攝照片、附加到交易。</string>
+  <string name="request_permissions_notifications_title">通知</string>
+  <string name="request_permissions_notifications_description">需要此權限以提醒排程的交易。</string>
   <string name="request_permissions_camera_title">照相機</string>
   <string name="request_permissions_description">請允許以下權限，然後回到上個畫面重試一次。</string>
   <string name="request_permissions_get_accounts_description">需要此權限以將備份檔傳送到您的 Google Drive。</string>

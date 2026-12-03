@@ -748,6 +748,8 @@
   <string name="request_permissions_description">Надайте дозвіл нижче, а потім поверніться до попереднього екрану і повторіть операцію. Дозволи можна відкликати у системних налаштуваннях -&gt; Дозволи для додатків.</string>
   <string name="request_permissions_storage_title">Сховище</string>
   <string name="request_permissions_storage_description">Потрібно для читання/писання файлів бекапів із/до зовнішнього сховища.</string>
+  <string name="request_permissions_notifications_title">Сповіщення</string>
+  <string name="request_permissions_notifications_description">Потрібні для нагадувань про заплановані транзакції.</string>
   <string name="request_permissions_camera_title">Камера</string>
   <string name="request_permissions_camera_description">Потрібно для робити з зображеннями і додаванням їх до транзакцій.</string>
   <string name="request_permissions_get_accounts_title">Контакти</string>

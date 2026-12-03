@@ -114,5 +114,34 @@
                 a:layout_height="wrap_content"
                 a:layout_alignParentEnd="true" />
         </RelativeLayout>
+
+        <RelativeLayout
+            a:id="@+id/toggleNotificationsWrap"
+            a:layout_width="match_parent"
+            a:layout_height="wrap_content"
+            a:padding="10dp">
+
+            <TextView
+                a:id="@+id/toggleNotificationsTitle"
+                style="@android:style/TextAppearance.Large"
+                a:layout_width="wrap_content"
+                a:layout_height="wrap_content"
+                a:layout_alignParentStart="true"
+                a:layout_toStartOf="@+id/toggleNotifications"
+                a:text="@string/request_permissions_notifications_title" />
+
+            <TextView
+                style="@android:style/TextAppearance.Small"
+                a:layout_width="match_parent"
+                a:layout_height="wrap_content"
+                a:layout_below="@id/toggleNotificationsTitle"
+                a:text="@string/request_permissions_notifications_description" />
+
+            <androidx.appcompat.widget.SwitchCompat
+                a:id="@id/toggleNotifications"
+                a:layout_width="wrap_content"
+                a:layout_height="wrap_content"
+                a:layout_alignParentEnd="true" />
+        </RelativeLayout>
     </LinearLayout>
 </ScrollView>
