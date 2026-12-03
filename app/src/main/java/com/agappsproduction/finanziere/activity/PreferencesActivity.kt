@@ -12,6 +12,9 @@ import android.widget.Toast
 import android.content.SharedPreferences
 import android.os.Bundle
 import androidx.appcompat.app.AlertDialog
+import androidx.core.content.pm.ShortcutInfoCompat
+import androidx.core.content.pm.ShortcutManagerCompat
+import androidx.core.graphics.drawable.IconCompat
 import androidx.appcompat.app.AppCompatActivity
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
@@ -227,29 +230,22 @@ class PreferencesFragment: PreferenceFragmentCompat(), SharedPreferences.OnShare
     }
 
     private fun addShortcut(activity: String, nameId: Int, iconId: Int) {
-        val intent: Intent = createShortcutIntent(
-            activity, getString(nameId), Intent.ShortcutIconResource.fromContext(context, iconId),
-            "com.android.launcher.action.INSTALL_SHORTCUT"
-        )
-        requireActivity().sendBroadcast(intent)
-    }
-
-    private fun createShortcutIntent(
-        activity: String,
-        shortcutName: String,
-        shortcutIcon: Intent.ShortcutIconResource,
-        action: String
-    ): Intent {
-        val shortcutIntent = Intent()
-        shortcutIntent.component = ComponentName(requireContext().packageName, activity)
-        shortcutIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        shortcutIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
-        val intent = Intent()
-        intent.putExtra(Intent.EXTRA_SHORTCUT_INTENT, shortcutIntent)
-        intent.putExtra(Intent.EXTRA_SHORTCUT_NAME, shortcutName)
-        intent.putExtra(Intent.EXTRA_SHORTCUT_ICON_RESOURCE, shortcutIcon)
-        intent.action = action
-        return intent
+        val ctx = requireContext()
+        if (!ShortcutManagerCompat.isRequestPinShortcutSupported(ctx)) {
+            Toast.makeText(ctx, R.string.shortcut_not_supported, Toast.LENGTH_LONG).show()
+            return
+        }
+        val target = Intent(Intent.ACTION_MAIN).apply {
+            component = ComponentName(ctx.packageName, ctx.packageName + activity)
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        }
+        val info = ShortcutInfoCompat.Builder(ctx, activity)
+            .setShortLabel(getString(nameId))
+            .setIcon(IconCompat.createWithResource(ctx, iconId))
+            .setIntent(target)
+            .build()
+        // the system asks the user to confirm and place the shortcut on the home screen
+        ShortcutManagerCompat.requestPinShortcut(ctx, info, null)
     }
 
     override fun onPause() {
