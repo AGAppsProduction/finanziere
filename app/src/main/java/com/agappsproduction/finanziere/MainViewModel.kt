@@ -14,17 +14,21 @@ import androidx.viewpager2.adapter.FragmentStateAdapter
 import com.agappsproduction.finanziere.utils.MyPreferences
 import com.agappsproduction.finanziere.fragments.*
 
-class MainViewModelFactory(val activity: FragmentActivity, val context: Context) : ViewModelProvider.Factory {
+class MainViewModelFactory(val context: Context) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        return MainViewModel(activity, context) as T
+        return MainViewModel(context.applicationContext) as T
     }
 }
 
-class MainViewModel(activity: FragmentActivity, val context: Context): ViewModel() {
+/**
+ * Survives activity recreation (language, theme or font size change), so it must not hold the activity
+ * or anything tied to its views, such as the pager adapter.
+ */
+class MainViewModel(context: Context): ViewModel() {
     var currentTab = MutableLiveData(0)
     var bottomNavigationSelectedItem = MutableLiveData(0)
 
-    class MainPagerAdapter(activity: FragmentActivity, val context: Context) : FragmentStateAdapter(activity)
+    class MainPagerAdapter(activity: FragmentActivity) : FragmentStateAdapter(activity)
     {
         override fun getItemCount(): Int {
             return 5
@@ -63,6 +67,10 @@ class MainViewModel(activity: FragmentActivity, val context: Context): ViewModel
     }
 
     fun onNavigationClick(item: MenuItem): Boolean {
+        // remember the tab for a recreated activity; only on a change, as updating re-selects the item
+        if (bottomNavigationSelectedItem.value != item.itemId) {
+            bottomNavigationSelectedItem.value = item.itemId
+        }
         when (item.itemId) {
             R.id.main_page_accounts -> {
                 currentTab.postValue(0)
@@ -100,8 +108,6 @@ class MainViewModel(activity: FragmentActivity, val context: Context): ViewModel
         currentTab.postValue(activePage)
         updateBottomNavigationPosition(activePage)
     }
-
-    var tabPageAdapter: MainPagerAdapter = MainPagerAdapter(activity, context)
 
     private fun updateBottomNavigationPosition(page: Int) {
         when(page) {

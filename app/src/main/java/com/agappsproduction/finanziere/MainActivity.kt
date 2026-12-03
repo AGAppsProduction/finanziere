@@ -69,7 +69,7 @@ class MainActivity : FragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         requestWindowFeature(Window.FEATURE_NO_TITLE)
-        viewModel = ViewModelProvider(this, MainViewModelFactory(this, this)).get(MainViewModel::class.java)
+        viewModel = ViewModelProvider(this, MainViewModelFactory(this)).get(MainViewModel::class.java)
         val binding: MainBinding =  DataBindingUtil.setContentView(this, R.layout.main)
         binding.viewModel = viewModel
         binding.lifecycleOwner = this
@@ -78,6 +78,8 @@ class MainActivity : FragmentActivity() {
         val tabPager = findViewById<ViewPager2>(R.id.mainViewPager)
         tabPager.offscreenPageLimit = 4
         tabPager.isUserInputEnabled = false
+        // a new adapter for every activity instance: it is bound to this activity's fragments and views
+        tabPager.adapter = MainViewModel.MainPagerAdapter(this)
     }
 
     override fun onBackPressed() {
