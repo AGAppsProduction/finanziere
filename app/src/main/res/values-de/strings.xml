@@ -634,4 +634,16 @@
     <item>Budgets</item>
     <item>Berichte</item>
   </string-array>
+
+  <string name="entity_selector">Auswahl von Einträgen</string>
+  <string name="payee_selector_title">Empfängerauswahl</string>
+  <string name="location_selector_title">Positionsauswahl</string>
+  <string name="project_selector_title">Projektauswahl</string>
+  <string name="entity_selector_summary">Beim Antippen Liste oder Filter anzeigen. Die Option mit letzten Einträgen zeigt die 10 zuletzt verwendeten.</string>
+  <string-array name="entity_selector_entities">
+    <item>Filter anzeigen</item>
+    <item>Liste anzeigen</item>
+    <item>Filter mit letzten Einträgen</item>
+  </string-array>
+  <string name="no_recent_items">Noch nichts verwendet</string>
 </resources>

@@ -632,4 +632,16 @@
     <item>Rozpočty</item>
     <item>Správy</item>
   </string-array>
+
+  <string name="entity_selector">Výber položiek</string>
+  <string name="payee_selector_title">Výber príjemcu</string>
+  <string name="location_selector_title">Výber miesta</string>
+  <string name="project_selector_title">Výber projektu</string>
+  <string name="entity_selector_summary">Po ťuknutí zobrazí zoznam alebo filter. Možnosť s nedávnymi zobrazí posledných 10 použitých položiek.</string>
+  <string-array name="entity_selector_entities">
+    <item>Zobraziť filter</item>
+    <item>Zobraziť zoznam</item>
+    <item>Filter s nedávnymi</item>
+  </string-array>
+  <string name="no_recent_items">Zatiaľ sa nič nepoužilo</string>
 </resources>

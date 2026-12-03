@@ -824,7 +824,7 @@
     <string name="payee_selector_title">Payee selector</string>
     <string name="location_selector_title">Location selector</string>
     <string name="project_selector_title">Project selector</string>
-    <string name="entity_selector_summary">Show list or filter on tap. "Show Filter with recent list" types to filter and lists the last 10 used items.</string>
+    <string name="entity_selector_summary">Show a list or a filter on tap. "Show Filter with recent list" shows the last 10 used items from its list button.</string>
 
     <string name="type_template">Type template…</string>
 

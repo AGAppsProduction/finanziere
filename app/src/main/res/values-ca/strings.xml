@@ -632,4 +632,16 @@
     <item>Pressupostos</item>
     <item>Informes</item>
   </string-array>
+
+  <string name="entity_selector">Selector d\'entitats</string>
+  <string name="payee_selector_title">Selector de beneficiaris</string>
+  <string name="location_selector_title">Selector d\'ubicacions</string>
+  <string name="project_selector_title">Selector de projectes</string>
+  <string name="entity_selector_summary">Mostra una llista o un filtre en tocar. L\'opció amb llista recent mostra els 10 últims elements usats.</string>
+  <string-array name="entity_selector_entities">
+    <item>Mostra el filtre</item>
+    <item>Mostra la llista</item>
+    <item>Filtre amb llista recent</item>
+  </string-array>
+  <string name="no_recent_items">Encara no s\'ha usat res</string>
 </resources>

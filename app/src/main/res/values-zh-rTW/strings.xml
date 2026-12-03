@@ -680,4 +680,16 @@
   <string name="show_is_ccard_payment_summary">顯示勾選框以設定信用卡付款</string>
   <string name="show_payee_in_transfer">移轉收款人</string>
   <string name="show_payee_in_transfer_summary">新增移轉時顯示收款人欄位</string>
+
+  <string name="entity_selector">項目選擇器</string>
+  <string name="payee_selector_title">受款人選擇器</string>
+  <string name="location_selector_title">位置選擇器</string>
+  <string name="project_selector_title">專案選擇器</string>
+  <string name="entity_selector_summary">點按時顯示清單或篩選。「篩選並顯示最近」選項會列出最近使用的 10 個項目。</string>
+  <string-array name="entity_selector_entities">
+    <item>顯示篩選</item>
+    <item>顯示清單</item>
+    <item>篩選並顯示最近</item>
+  </string-array>
+  <string name="no_recent_items">尚未使用任何項目</string>
 </resources>

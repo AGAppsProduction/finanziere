@@ -591,4 +591,16 @@
     <item>10 minutter</item>
     <item>15 minutter</item>
   </string-array>
+
+  <string name="entity_selector">Valg af emner</string>
+  <string name="payee_selector_title">Valg af modtager</string>
+  <string name="location_selector_title">Valg af placering</string>
+  <string name="project_selector_title">Valg af projekt</string>
+  <string name="entity_selector_summary">Vis en liste eller et filter ved tryk. Indstillingen med seneste viser de 10 senest brugte emner.</string>
+  <string-array name="entity_selector_entities">
+    <item>Vis filter</item>
+    <item>Vis liste</item>
+    <item>Filter med seneste</item>
+  </string-array>
+  <string name="no_recent_items">Intet er brugt endnu</string>
 </resources>

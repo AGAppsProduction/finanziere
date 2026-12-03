@@ -632,4 +632,16 @@
     <item>预算</item>
     <item>报告</item>
   </string-array>
+
+  <string name="entity_selector">条目选择器</string>
+  <string name="payee_selector_title">收款人选择器</string>
+  <string name="location_selector_title">位置选择器</string>
+  <string name="project_selector_title">项目选择器</string>
+  <string name="entity_selector_summary">点按时显示列表或筛选。“筛选并显示最近”选项会列出最近使用的 10 个条目。</string>
+  <string-array name="entity_selector_entities">
+    <item>显示筛选</item>
+    <item>显示列表</item>
+    <item>筛选并显示最近</item>
+  </string-array>
+  <string name="no_recent_items">尚未使用任何条目</string>
 </resources>
