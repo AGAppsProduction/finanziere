@@ -222,7 +222,7 @@
             android:key="pin_protection"
             android:summary="@string/pin_protection_summary"
             android:title="@string/pin_protection" />
-        <com.handydev.financier.dialog.PinDialogPreference
+        <com.agappsproduction.finanziere.dialog.PinDialogPreference
             android:dependency="pin_protection"
             android:dialogLayout="@layout/lock"
             android:key="pin"

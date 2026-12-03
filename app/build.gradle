@@ -52,7 +52,7 @@ android {
         applicationId "com.agappsproduction.finanziere"
         minSdkVersion 24
         targetSdkVersion 36
-        versionCode 2
+        versionCode 8
         versionName "1.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled true
@@ -111,7 +111,7 @@ android {
         }
     }
 
-    namespace 'com.handydev.financier'
+    namespace 'com.agappsproduction.finanziere'
     lint {
         abortOnError false
         checkReleaseBuilds false
@@ -123,18 +123,18 @@ def eventbus_version = '3.3.1'
 
 dependencies {
     implementation 'androidx.legacy:legacy-support-v4:1.0.0'
-    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'androidx.appcompat:appcompat:1.8.0'
     implementation 'androidx.multidex:multidex:2.0.1'
     implementation "androidx.constraintlayout:constraintlayout:2.1.4"
     implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:$lifecycle_version"
     implementation "androidx.lifecycle:lifecycle-livedata-ktx:$lifecycle_version"
-    implementation "androidx.viewpager2:viewpager2:1.0.0"
+    implementation "androidx.viewpager2:viewpager2:1.1.0"
     implementation "androidx.lifecycle:lifecycle-common-java8:$lifecycle_version"
     implementation "androidx.preference:preference-ktx:1.2.1"
 
     //googledrive
-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.6.4'
-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.6.4'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0'
     implementation 'com.google.android.gms:play-services-auth:20.7.0'
     implementation 'com.google.http-client:google-http-client-gson:1.26.0'
     implementation 'com.google.api-client:google-api-client-android:1.26.0'
@@ -151,7 +151,7 @@ dependencies {
     implementation "org.greenrobot:eventbus:$eventbus_version"
     kapt "org.greenrobot:eventbus-annotation-processor:$eventbus_version"
     implementation 'com.wdullaer:materialdatetimepicker:3.6.4'
-    implementation 'commons-io:commons-io:2.6'
+    implementation 'commons-io:commons-io:2.22.0'
     // rxfingerprint was only published on JCenter, which is gone; use the JitPack build
     implementation 'com.github.Mauin:RxFingerprint:v2.2.1'
     implementation 'io.reactivex.rxjava2:rxjava:2.2.21'
@@ -163,7 +163,7 @@ dependencies {
     implementation fileTree(include: '**/*.jar', dir: 'libs')
 
     testImplementation 'junit:junit:4.13.2'
-    testImplementation 'org.hamcrest:hamcrest:2.2'
+    testImplementation 'org.hamcrest:hamcrest:3.0'
     testImplementation 'androidx.test:core:1.5.0'
     testImplementation 'org.robolectric:robolectric:4.16.1'
     implementation "androidx.core:core-ktx:1.12.0"
@@ -177,7 +177,7 @@ configurations.all {
 
 kapt {
     arguments {
-        arg('eventBusIndex', 'com.handydev.financier.MyEventBusIndex')
+        arg('eventBusIndex', 'com.agappsproduction.finanziere.MyEventBusIndex')
         // AndroidAnnotations cannot resolve its log file under current kapt and crashes (NPE in FileAppender)
         arg('logAppenderFile', 'false')
         // AndroidAnnotations 4.x cannot find the merged manifest of AGP 8 by itself, and the manifest package is

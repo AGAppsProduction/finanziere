@@ -211,6 +211,8 @@
     <string name="backup_database_gdocs_inprogress">Backing up database…</string>
     <string name="csv_export">CSV Export</string>
     <string name="csv_export_inprogress">Exporting database to CSV…</string>
+    <string name="restore_from_file">From file…</string>
+    <string name="restore_from_file_confirm">Restore the database from the chosen file? This replaces all data currently in the app.</string>
     <string name="restore_database">Restore Database</string>
     <string name="restore_database_inprogress">Restoring database…</string>
     <string name="restore_database_success">Database has been successfully restored.</string>
@@ -299,6 +301,7 @@
     <string name="home_screen">Home Screen</string>
     <string name="shortcut_new_transaction">\'New Transaction\' shortcut</string>
     <string name="shortcut_new_transfer">\'New Transfer\' shortcut</string>
+    <string name="shortcut_not_supported">Your launcher cannot add shortcuts from the app. Long-press the home screen to add the app instead.</string>
     <string name="shortcut_summary">Add the shortcut to the Home Screen</string>
     <string name="use_fixed_layout">Use fixed layout</string>
     <string name="use_fixed_layout_summary">Fix OK/Cancel buttons in the layout</string>
@@ -738,6 +741,8 @@
     <string name="google_drive_backup_success">Backup success on Google Drive: %s</string>
     <string name="google_drive_restore_in_progress">Restoring database from Google Drive…</string>
     <string name="google_drive_connection_resolved">Connection resolved. Please try the last operation again…</string>
+    <string name="google_drive_signin_not_registered">Google sign-in is not set up for this version of the app (error 10). Please update the app or report this problem.</string>
+    <string name="google_drive_signin_failed">Google sign-in failed (%1$d: %2$s).</string>
     <string name="google_drive_connection_failed">Unable to connect to Google Drive:\n%s</string>
     <string name="google_drive_uploading_file">Uploading file to Google Drive…</string>
     <string name="google_drive_upload_backup">Upload Backups</string>

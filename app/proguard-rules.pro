@@ -22,12 +22,12 @@
 -keepattributes *Annotation*, Signature, InnerClasses, EnclosingMethod, SourceFile, LineNumberTable
 -renamesourcefileattribute SourceFile
 
-# The database mapper (com.handydev.orb) reads entity fields and javax.persistence annotations by reflection,
+# The database mapper (com.agappsproduction.finanziere.orb) reads entity fields and javax.persistence annotations by reflection,
 # and entities are also instantiated by class.
 -keep @javax.persistence.Table class * { *; }
 -keep @javax.persistence.Entity class * { *; }
--keep class com.handydev.financier.model.** { *; }
--keep class com.handydev.orb.** { *; }
+-keep class com.agappsproduction.finanziere.model.** { *; }
+-keep class com.agappsproduction.finanziere.orb.** { *; }
 -keep class javax.persistence.** { *; }
 
 # Database columns and backup use enum names.
@@ -41,6 +41,9 @@
 -keepclassmembers class * { @com.google.api.client.util.Key <fields>; }
 -keepclassmembers class * { @com.google.api.client.util.Value <fields>; }
 -keep class com.google.api.services.drive.** { *; }
+# error replies of Google APIs are parsed by reflection
+-keep class com.google.api.client.googleapis.json.** { *; }
+-keep class com.google.api.client.json.** { *; }
 -dontwarn com.google.api.client.**
 -dontwarn org.apache.http.**
 -dontwarn javax.annotation.**
