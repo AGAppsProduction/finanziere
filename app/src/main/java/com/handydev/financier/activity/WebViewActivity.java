@@ -45,6 +45,8 @@ public class WebViewActivity extends Activity {
             url = "file:///android_asset/" + fileName + ".htm";
 
         }
+        webView.getSettings().setAllowFileAccess(false); // bundled assets still load
+        webView.getSettings().setAllowContentAccess(false);
         webView.loadUrl(url);
     }
 

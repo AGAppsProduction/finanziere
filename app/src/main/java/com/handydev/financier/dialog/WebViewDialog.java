@@ -43,6 +43,8 @@ public class WebViewDialog {
 
 	private static void showHTMDialog(Context context, String fileName, int dialogTitleResId) {
 		WebView webView = new WebView(context);
+		webView.getSettings().setAllowFileAccess(false); // bundled assets still load
+		webView.getSettings().setAllowContentAccess(false);
 		webView.loadUrl("file:///android_asset/"+fileName);
 		new AlertDialog.Builder(context)
 			.setView(webView)

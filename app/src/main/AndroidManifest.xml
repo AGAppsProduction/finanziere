@@ -41,7 +41,7 @@
 
     <application
         android:name="com.handydev.financier.app.FinancierApp_"
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:enableOnBackInvokedCallback="false"
         android:description="@string/app_description"
         android:hardwareAccelerated="true"

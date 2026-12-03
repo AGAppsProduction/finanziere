@@ -196,7 +196,7 @@ These are not blockers, but a reviewer or a user might notice them:
 1. **Done:** the SMS feature (receiver, templates, preferences) was removed.
 2. **Done:** reminders ask for the notification permission on Android 13+ and use notification channels.
 3. **`CAMERA` permission:** the picture feature uses the system camera app, which does not need the permission. Removing `CAMERA` from the manifest would remove the camera permission prompt and the "camera" entry from the permissions screen. The code already copes with it either way.
-4. **`allowBackup="true"`:** Android's automatic backup may copy the app's database to the user's Google account (a system feature). It is covered by Google's own privacy terms; mention it in the privacy policy if you want to be exact, or set `allowBackup="false"` if you prefer.
+4. **Done:** `allowBackup="false"`, so Android's automatic backup and `adb backup` no longer copy the finance database. Users back up with the app's own local backup or the optional Google Drive backup.
 5. **Donations:** your original goal included a donate option through Google. It is not implemented (the menu item is commented out). Adding it would mean Play Billing in-app products, a payments profile, and changing the "No in-app purchases" answers above.
 6. **Done:** the only exchange-rate provider with plain `http://` (WebserviceX) was removed, so all downloads use HTTPS.
 7. **Unit tests** run in GitHub Actions (`.github/workflows/unit-tests.yml`); check that the latest run is green before you promote the build to production.
