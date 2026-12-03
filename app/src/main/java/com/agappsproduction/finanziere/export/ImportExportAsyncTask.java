@@ -108,8 +108,17 @@ public abstract class ImportExportAsyncTask extends AsyncTask<String, String, Ob
             return;
         }
 
-        if (result instanceof Exception)
+        if (result instanceof Exception) {
+            // any other failure (for example a file that is not a backup) must not pass silently
+            Exception ex = (Exception) result;
+            String text = ex.getLocalizedMessage();
+            new AlertDialog.Builder(context)
+                    .setTitle(R.string.fail)
+                    .setMessage(text == null || text.isEmpty() ? ex.getClass().getSimpleName() : text)
+                    .setPositiveButton(R.string.ok, null)
+                    .show();
             return;
+        }
 
         String message = getSuccessMessage(result);
         refreshMainActivity();
