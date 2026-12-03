@@ -610,8 +610,12 @@ public class MyPreferences {
 
     private static ExchangeRateProviderFactory getExchangeRateProviderFactory(SharedPreferences sharedPreferences) {
         String provider = sharedPreferences.getString("exchange_rate_provider", ExchangeRateProviderFactory.freeCurrency.name());
-        if ("flowzr".equals(provider)) provider = ExchangeRateProviderFactory.freeCurrency.name();
-        return ExchangeRateProviderFactory.valueOf(provider);
+        // "flowzr" and "webservicex" providers no longer exist; fall back to the default one
+        try {
+            return ExchangeRateProviderFactory.valueOf(provider);
+        } catch (IllegalArgumentException e) {
+            return ExchangeRateProviderFactory.freeCurrency;
+        }
     }
 
     public static boolean isOpenExchangeRatesProviderSelected(Context context) {
@@ -654,16 +658,6 @@ public class MyPreferences {
 
     public static boolean isGoogleDriveUploadAutoBackups(Context context) {
         return getBoolean(context, "google_drive_upload_autobackup", false);
-    }
-
-    public static TransactionStatus getSmsTransactionStatus(Context context) {
-        SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context);
-        return TransactionStatus.valueOf(sharedPreferences.getString("sms_transaction_status", "PN"));
-    }
-
-    public static boolean shouldSaveSmsToTransactionNote(Context context) {
-        SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context);
-        return sharedPreferences.getBoolean("sms_transaction_note", true);
     }
 
     public static long getLastAutobackupCheck(Context context) {

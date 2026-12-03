@@ -716,6 +716,8 @@
     <string name="period_this_and_next_month">This and next month</string>
     <string name="period_next_3_months">Next 3 months</string>
 
+    <string name="notification_channel_transactions">Scheduled transactions</string>
+    <string name="notification_channel_restored">Restored schedules</string>
     <string name="exchange_rate_provider">Exchange Rate Provider</string>
     <string name="exchange_rate_provider_summary">Select provider to download exchange rates</string>
     <string name="openexchangerates_app_id" translatable="false">OpenExchangeRates App ID</string>
@@ -736,6 +738,8 @@
     <string name="google_drive_backup_success">Backup success on Google Drive: %s</string>
     <string name="google_drive_restore_in_progress">Restoring database from Google Drive…</string>
     <string name="google_drive_connection_resolved">Connection resolved. Please try the last operation again…</string>
+    <string name="google_drive_signin_not_registered">Google sign-in is not set up for this version of the app (error 10). Please update the app or report this problem.</string>
+    <string name="google_drive_signin_failed">Google sign-in failed (%1$d: %2$s).</string>
     <string name="google_drive_connection_failed">Unable to connect to Google Drive:\n%s</string>
     <string name="google_drive_uploading_file">Uploading file to Google Drive…</string>
     <string name="google_drive_upload_backup">Upload Backups</string>
@@ -752,35 +756,11 @@
     <string name="request_permissions_camera_description">Required to take pictures and attach them to transactions.</string>
     <string name="request_permissions_get_accounts_title">Contacts</string>
     <string name="request_permissions_get_accounts_description">Required to allow backup to your personal Google Drive.</string>
-    <string name="request_permissions_receive_sms_title">SMS</string>
-    <string name="request_permissions_receive_sms_description">Required for adding new transactions automatically by SMS templates.</string>
     <string name="privacy_policy">Privacy Policy</string>
 
     <string name="show_menu_button_on_accounts_screen">Show Menu</string>
     <string name="show_menu_button_on_accounts_screen_summary">Show menu button on the Accounts screen</string>
 
-    <!-- SMS stuff >> -->
-    <string name="sms_number">Sms Number</string>
-    <string name="sms_number_hint">SMS sender number or name</string>
-    <string name="sms_tpl">Sms Template</string>
-    <string name="sms_tpl_title">Template (?)</string>
-    <string name="sms_tpl_desc">Placeholders: \n{{p}} - price\n{{a}} - account last digits\n{{*}} - any symbols/words</string>
-    <string name="sms_tpl_hint">Specify template with placeholders here</string>
-    <string name="sms_tpl_check">Try with sms example here</string>
-    <string name="sms_templates">SMS Templates</string>
-    <string name="no_sms_templates">No SMS templates</string>
-    <string name="add_sms_template">Add SMS template</string>
-    <string name="new_sms_template">New SMS template</string>
-    <string name="duplicate_sms_template">SMS template has been duplicated</string>
-    <string name="sms_delete_alert">Delete this SMS template?</string>
-    <string name="new_sms_transaction_text">New transaction added by SMS from %s</string>
-    <string name="new_sms_transaction_title">SMS transaction from %s</string>
-    <string name="choose_sms_template_type_and_account">Choose type and account (optional)</string>
-    <string name="pref_sms">SMS</string>
-    <string name="pref_sms_transaction_status_title">Transaction Status</string>
-    <string name="pref_sms_transaction_status">Status of transaction from SMS: %s</string>
-    <string name="pref_sms_adding_to_note_title">Saving SMS text</string>
-    <string name="pref_sms_adding_to_note">Add SMS text to transaction note</string>
 
     <string name="card_issuer_default">Default</string>
     <string name="card_issuer_mir">Mir</string>

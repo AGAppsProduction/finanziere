@@ -8,6 +8,7 @@ import android.app.Dialog
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.widget.Toast
 import android.content.SharedPreferences
 import android.os.Bundle
 import androidx.appcompat.app.AlertDialog
@@ -29,7 +30,7 @@ import com.handydev.financier.app.FinancierApp
 import com.handydev.financier.dialog.FolderBrowser
 import com.handydev.financier.dialog.PinDialogPreference
 import com.handydev.financier.export.Export
-import com.handydev.financier.export.drive.DriveBackupError
+import com.handydev.financier.utils.DriveSignInErrors
 import com.handydev.financier.rates.ExchangeRateProviderFactory
 import com.handydev.financier.utils.FingerprintUtils.fingerprintUnavailable
 import com.handydev.financier.utils.FingerprintUtils.reasonWhyFingerprintUnavailable
@@ -58,19 +59,21 @@ class PreferencesFragment: PreferenceFragmentCompat(), SharedPreferences.OnShare
                     MyPreferences.setDatabaseBackupFolder(context, databaseBackupFolder)
                     setCurrentDatabaseBackupFolder()
                 }
-                CHOOSE_ACCOUNT -> if(data != null) { handleSignInResult(data) }
+                CHOOSE_ACCOUNT -> handleSignInResult(data)
             }
         }
     }
 
-    private fun handleSignInResult(intent: Intent) {
+    private fun handleSignInResult(intent: Intent?) {
         GoogleSignIn.getSignedInAccountFromIntent(intent)
             .addOnSuccessListener { googleSignInAccount ->
                 MyPreferences.setGoogleDriveAccount(context, googleSignInAccount.email)
                 FinancierApp.driveClient.account = googleSignInAccount.account
                 selectAccount()
             }.addOnFailureListener { e ->
-                EventBus.getDefault().post(DriveBackupError(e.message))
+                DriveSignInErrors.messageFor(requireContext(), e)?.let {
+                    Toast.makeText(requireContext(), it, Toast.LENGTH_LONG).show()
+                }
             }
     }
 

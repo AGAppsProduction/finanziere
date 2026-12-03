@@ -35,11 +35,7 @@ import com.handydev.financier.model.TransactionInfo;
 import com.handydev.financier.model.TransactionStatus;
 import com.handydev.financier.recur.NotificationOptions;
 import static com.handydev.financier.service.DailyAutoBackupScheduler.scheduleNextAutoBackup;
-import static com.handydev.financier.service.SmsReceiver.SMS_TRANSACTION_BODY;
-import static com.handydev.financier.service.SmsReceiver.SMS_TRANSACTION_NUMBER;
 import com.handydev.financier.utils.MyPreferences;
-import static com.handydev.financier.utils.MyPreferences.getSmsTransactionStatus;
-import static com.handydev.financier.utils.MyPreferences.shouldSaveSmsToTransactionNote;
 
 public class FinancierService extends JobIntentService {
 
@@ -50,13 +46,11 @@ public class FinancierService extends JobIntentService {
     public static final String ACTION_SCHEDULE_ONE = "com.handydev.financier.SCHEDULE_ONE";
     public static final String ACTION_SCHEDULE_AUTO_BACKUP = "com.handydev.financier.ACTION_SCHEDULE_AUTO_BACKUP";
     public static final String ACTION_AUTO_BACKUP = "com.handydev.financier.ACTION_AUTO_BACKUP";
-    public static final String ACTION_NEW_TRANSACTION_SMS = "com.handydev.financier.NEW_TRANSACTON_SMS";
 
     private static final int RESTORED_NOTIFICATION_ID = 0;
 
     private DatabaseAdapter db;
     private RecurrenceScheduler scheduler;
-    private SmsTransactionProcessor smsProcessor;
 
     public static void enqueueWork(Context context, Intent work) {
         enqueueWork(context, FinancierService.class, JOB_ID, work);
@@ -68,7 +62,6 @@ public class FinancierService extends JobIntentService {
         db = new DatabaseAdapter(this);
         db.open();
         scheduler = new RecurrenceScheduler(db);
-        smsProcessor = new SmsTransactionProcessor(db);
     }
 
     @Override
@@ -96,28 +89,6 @@ public class FinancierService extends JobIntentService {
                 case ACTION_AUTO_BACKUP:
                     doAutoBackup();
                     break;
-                case ACTION_NEW_TRANSACTION_SMS:
-                    processSmsTransaction(intent);
-                    break;
-            }
-        }
-    }
-
-    private void processSmsTransaction(Intent intent) {
-        String number = intent.getStringExtra(SMS_TRANSACTION_NUMBER);
-        String body = intent.getStringExtra(SMS_TRANSACTION_BODY);
-        if (number != null && body != null) {
-            Transaction t = smsProcessor.createTransactionBySms(number, body, getSmsTransactionStatus(this),
-                shouldSaveSmsToTransactionNote(this));
-            if (t != null) {
-                TransactionInfo transactionInfo = db.getTransactionInfo(t.id);
-                if (transactionInfo != null) {
-                    Notification notification = createSmsTransactionNotification(transactionInfo, number);
-                    notifyUser(notification, (int) t.id);
-                    AccountWidget.updateWidgets(this);
-                } else {
-                    Log.e("Financier", "Transaction info does not exist for "+t.id);
-                }
             }
         }
     }
@@ -201,14 +172,6 @@ public class FinancierService extends JobIntentService {
                 .setAutoCancel(true)
                 .setDefaults(Notification.DEFAULT_ALL)
                 .build();
-    }
-
-    private Notification createSmsTransactionNotification(TransactionInfo t, String number) {
-        String tickerText = getString(R.string.new_sms_transaction_text, number);
-        String contentTitle = getString(R.string.new_sms_transaction_title, number);
-        String text = t.getNotificationContentText(this);
-
-        return generateNotification(t, tickerText, contentTitle, text);
     }
 
     private Notification createScheduledNotification(TransactionInfo t) {

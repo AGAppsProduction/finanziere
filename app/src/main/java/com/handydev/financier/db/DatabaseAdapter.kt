@@ -34,8 +34,6 @@ import com.handydev.financier.db.DatabaseHelper.CategoryViewColumns
 import com.handydev.financier.db.DatabaseHelper.CategoryColumns
 import com.handydev.financier.utils.ArrUtils
 import com.handydev.financier.model.CategoryTree.NodeCreator
-import com.handydev.financier.db.DatabaseHelper.SmsTemplateColumns
-import com.handydev.financier.db.DatabaseHelper.SmsTemplateListColumns
 import com.handydev.financier.db.DatabaseHelper.AttributeColumns
 import com.handydev.financier.db.DatabaseHelper.AttributeViewColumns
 import com.handydev.financier.db.DatabaseHelper.CreditCardClosingDateColumns
@@ -891,74 +889,6 @@ open class DatabaseAdapter(context: Context?) : MyEntityManager(context) {
         sid[0] = Category.NO_CATEGORY_ID.toString()
         db().update(DatabaseHelper.CATEGORY_TABLE, values, WHERE_CATEGORY_ID, sid)
         updateCategoriesCache(true)
-    }
-
-    // ===================================================================
-    // SMS TEMPLATES >>
-    // ===================================================================
-    fun getSmsTemplatesForCategory(categoryId: Long): List<SmsTemplate> {
-        db().query(DatabaseHelper.SMS_TEMPLATES_TABLE, SmsTemplateColumns.NORMAL_PROJECTION, SmsTemplateColumns.category_id.toString() + "=?", arrayOf(categoryId.toString()), null, null, SmsTemplateColumns.title.name).use { c ->
-            val res: MutableList<SmsTemplate> = ArrayList(c.count)
-            while (c.moveToNext()) {
-                val a = SmsTemplate.fromCursor(c)
-                res.add(a)
-            }
-            return res
-        }
-    }
-
-    fun getSmsTemplatesByNumber(smsNumber: String): List<SmsTemplate> {
-        db().rawQuery(String.format("select %s from %s where %s=? order by %s, length(%s) desc",
-                DatabaseUtils.generateSelectClause(SmsTemplateColumns.NORMAL_PROJECTION, null),
-                DatabaseHelper.SMS_TEMPLATES_TABLE, SmsTemplateColumns.title, SmsTemplateColumns.sort_order, SmsTemplateColumns.template), arrayOf(smsNumber)).use { c ->
-            val res: MutableList<SmsTemplate> = ArrayList(c.count)
-            while (c.moveToNext()) {
-                val a = SmsTemplate.fromCursor(c)
-                res.add(a)
-            }
-            return res
-        }
-    }
-
-    fun findAllSmsTemplateNumbers(): Set<String> {
-        db().rawQuery("select distinct " + SmsTemplateColumns.title + " from " + DatabaseHelper.SMS_TEMPLATES_TABLE +
-                " where " + SmsTemplateColumns.template + " is not null", null).use { c ->
-            val res: MutableSet<String> = HashSet(c.count)
-            while (c.moveToNext()) {
-                res.add(c.getString(0))
-            }
-            return res
-        }
-    }
-
-    val allSmsTemplates: Cursor
-        get() = db().query(DatabaseHelper.SMS_TEMPLATES_TABLE, SmsTemplateColumns.NORMAL_PROJECTION, SmsTemplateColumns.template.toString() + " is not null", null, null, null, SmsTemplateColumns.title.name)
-    val smsTemplatesWithFullInfo: Cursor
-        get() = getSmsTemplatesWithFullInfo(null)
-
-    fun getSmsTemplatesWithFullInfo(filter: String?): Cursor {
-        var nativeQuery = String.format(
-                "select %s, c.%s as %s, c.%s as %s " +
-                        "from %s t left outer join %s c on t.%s = c.%s ",
-                DatabaseUtils.generateSelectClause(SmsTemplateColumns.NORMAL_PROJECTION, "t"),
-                CategoryViewColumns.title, SmsTemplateListColumns.cat_name, CategoryViewColumns.level, SmsTemplateListColumns.cat_level,
-                DatabaseHelper.SMS_TEMPLATES_TABLE,
-                DatabaseHelper.V_CATEGORY, SmsTemplateColumns.category_id, CategoryViewColumns._id)
-        if (!StringUtil.isEmpty(filter)) {
-            nativeQuery += String.format("where t.%s like '%%%s%%' or t.%s like '%%%2\$s%%' ",
-                    CategoryViewColumns.title, filter, SmsTemplateColumns.template)
-        }
-        nativeQuery += "order by t." + SmsTemplateColumns.sort_order
-        return db().rawQuery(nativeQuery, arrayOf())
-    }
-
-    fun duplicateSmsTemplateBelowOriginal(id: Long): Long {
-        val newId = duplicate(SmsTemplate::class.java, id)
-        val nextOrderItem = getNextByOrder(SmsTemplate::class.java, id)
-        if (nextOrderItem > 0) {
-            moveItemByChangingOrder(SmsTemplate::class.java, newId, nextOrderItem)
-        }
-        return newId
     }
 
     // ===================================================================

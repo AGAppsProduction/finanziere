@@ -18,6 +18,7 @@
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.USE_FINGERPRINT" />
@@ -109,15 +110,6 @@
             </intent-filter>
         </receiver>
 
-        <receiver
-            android:name="com.handydev.financier.service.SmsReceiver"
-            android:exported="true"
-            android:permission="android.permission.BROADCAST_SMS">
-            <intent-filter android:priority="1000"> <!-- https://stackoverflow.com/a/23732410/365675 -->
-                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
-            </intent-filter>
-        </receiver>
-
         <service
             android:name="com.handydev.financier.service.FinancierService"
             android:exported="true"
@@ -128,7 +120,6 @@
                 <action android:name=".SCHEDULE_ALL" />
                 <action android:name=".ACTION_SCHEDULE_AUTO_BACKUP" />
                 <action android:name=".ACTION_AUTO_BACKUP" />
-                <action android:name=".NEW_TRANSACTON_SMS" />
             </intent-filter>
         </service>
 
@@ -273,17 +264,7 @@
             android:label="@string/attribute"
             android:theme="@style/Theme.AppCompat.Dialog" />
 
-        <activity
-            android:name="com.handydev.financier.activity.SmsTemplateActivity"
-            android:configChanges="orientation|screenSize|keyboardHidden"
-            android:label="@string/sms_tpl"
-            android:theme="@style/Theme.AppCompat.Dialog" />
 
-        <activity
-            android:name="com.handydev.financier.activity.SmsDragListActivity"
-            android:label="@string/sms_templates"
-            android:theme="@style/Theme.AppCompat"
-        />
 
         <activity
             android:name="com.handydev.financier.activity.DateFilterActivity"

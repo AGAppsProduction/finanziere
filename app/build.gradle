@@ -50,9 +50,9 @@ android {
 
     defaultConfig {
         applicationId "com.agappsproduction.finanziere"
-        minSdkVersion 21
+        minSdkVersion 24
         targetSdkVersion 36
-        versionCode 1
+        versionCode 3
         versionName "1.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled true
@@ -60,7 +60,8 @@ android {
 
     buildTypes {
         release {
-            minifyEnabled false
+            minifyEnabled true
+            shrinkResources true
             if (hasSigning) {
                 signingConfig signingConfigs.release
             }
