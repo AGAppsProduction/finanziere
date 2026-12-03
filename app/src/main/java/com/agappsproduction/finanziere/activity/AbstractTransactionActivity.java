@@ -688,6 +688,9 @@ public abstract class AbstractTransactionActivity extends AbstractActivity imple
                 case NOTIFICATION_REQUEST:
                     String notificationOptions = data.getStringExtra(NotificationOptionsActivity.NOTIFICATION_OPTIONS);
                     setNotification(notificationOptions);
+                    if (notificationOptions != null && NotificationSupport.needsPermission(this)) {
+                        notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
+                    }
                     break;
                 default:
                     break;
