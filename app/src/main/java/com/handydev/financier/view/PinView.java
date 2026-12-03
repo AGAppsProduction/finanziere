@@ -10,12 +10,9 @@
  ******************************************************************************/
 package com.handydev.financier.view;
 
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-
 import android.os.Vibrator;
 import com.handydev.financier.R;
-import com.handydev.financier.utils.Base64Coder;
+import com.handydev.financier.utils.PinHasher;
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -44,12 +41,10 @@ public class PinView implements OnClickListener {
 	private final PinListener listener;
 	private final View v;	
 	private final ViewSwitcher switcher;
-	private final MessageDigest digest;
     private final Vibrator vibrator;
 	
 	private TextView result;
 	private String pin1;
-	private String pin2;
 	private boolean confirmPin;
 
 	public PinView(Context context, PinListener listener, int layoutId) {
@@ -70,11 +65,6 @@ public class PinView implements OnClickListener {
 		switcher = v.findViewById(R.id.switcher);
 		switcher.setInAnimation(inFromRightAnimation());
 		switcher.setOutAnimation(outToLeftAnimation());		
-		try {
-			digest = MessageDigest.getInstance("SHA-1");
-		} catch (NoSuchAlgorithmException e) {
-			throw new RuntimeException(e);
-		}
         this.vibrator = (Vibrator) context.getSystemService(Context.VIBRATOR_SERVICE);
 	}
 
@@ -91,11 +81,6 @@ public class PinView implements OnClickListener {
 		switcher = v.findViewById(R.id.switcher);
 		switcher.setInAnimation(inFromRightAnimation());
 		switcher.setOutAnimation(outToLeftAnimation());
-		try {
-			digest = MessageDigest.getInstance("SHA-1");
-		} catch (NoSuchAlgorithmException e) {
-			throw new RuntimeException(e);
-		}
 		this.vibrator = (Vibrator) context.getSystemService(Context.VIBRATOR_SERVICE);
 	}
 	
@@ -127,25 +112,26 @@ public class PinView implements OnClickListener {
 	}
 
 	private void nextStep() {
+		String entered = result.getText().toString();
 		if (confirmPin) {
-			pin1 = pinBase64(result.getText().toString());
+			// choosing a new PIN: first entry (kept in memory only), then confirm
+			pin1 = entered;
 			result = (TextView)v.findViewById(R.id.result2);
-			confirmPin = false;			
-			switcher.showNext();		
-			listener.onConfirm(pin1);			
-		} else {
-			pin2 = pinBase64(result.getText().toString());
-			if (pin1.equals(pin2)) {
-				listener.onSuccess(pin2);				
+			confirmPin = false;
+			switcher.showNext();
+			listener.onConfirm(null);
+		} else if (pin1 != null && pin1.startsWith("pbkdf2$")) {
+			// unlocking: pin1 is the stored hash
+			if (PinHasher.verify(entered, pin1)) {
+				listener.onSuccess(pin1);
 			} else {
 				result.startAnimation(shakeAnimation());
 			}
+		} else if (entered.equals(pin1)) {
+			listener.onSuccess(PinHasher.hash(entered));
+		} else {
+			result.startAnimation(shakeAnimation());
 		}
-	}
-	
-	private String pinBase64(String pin) {
-		byte[] a = digest.digest(pin.getBytes());
-        return new String(Base64Coder.encode(a));
 	}
 
 	private Animation inFromRightAnimation() {
