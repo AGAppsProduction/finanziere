@@ -646,4 +646,16 @@
     <item>Filter mit letzten Einträgen</item>
   </string-array>
   <string name="no_recent_items">Noch nichts verwendet</string>
+
+  <string name="request_permissions_title">Finanziere benötigt einige Berechtigungen, die manuell erteilt werden müssen.</string>
+  <string name="request_permissions_description">Erteilen Sie unten die erforderlichen Berechtigungen, kehren Sie dann zum vorherigen Bildschirm zurück und wiederholen Sie den Vorgang. Berechtigungen können in den Systemeinstellungen unter App-Berechtigungen widerrufen werden.</string>
+  <string name="request_permissions_storage_title">Speicher</string>
+  <string name="request_permissions_storage_description">Erforderlich, um Sicherungsdateien auf dem externen Speicher zu lesen und zu schreiben.</string>
+  <string name="request_permissions_notifications_title">Benachrichtigungen</string>
+  <string name="request_permissions_notifications_description">Erforderlich, um Sie an geplante Transaktionen zu erinnern.</string>
+  <string name="request_permissions_camera_title">Kamera</string>
+  <string name="request_permissions_camera_description">Erforderlich, um Fotos aufzunehmen und Transaktionen anzuhängen.</string>
+  <string name="request_permissions_get_accounts_title">Kontakte</string>
+  <string name="request_permissions_get_accounts_description">Erforderlich, um Sicherungen in Ihrem persönlichen Google Drive zu ermöglichen.</string>
+  <string name="request_permissions_storage_not_granted">Berechtigung zum Schreiben auf den externen Speicher nicht erteilt</string>
 </resources>

@@ -644,4 +644,16 @@
     <item>Filtr s nedávnými</item>
   </string-array>
   <string name="no_recent_items">Zatím nebylo nic použito</string>
+
+  <string name="request_permissions_title">Finanziere vyžaduje ruční udělení několika oprávnění.</string>
+  <string name="request_permissions_description">Udělte níže požadovaná oprávnění, vraťte se na předchozí obrazovku a operaci zopakujte. Oprávnění lze odvolat v systémovém nastavení v části Oprávnění aplikací.</string>
+  <string name="request_permissions_storage_title">Úložiště</string>
+  <string name="request_permissions_storage_description">Potřebné pro čtení a zápis záloh na externí úložiště.</string>
+  <string name="request_permissions_notifications_title">Oznámení</string>
+  <string name="request_permissions_notifications_description">Potřebné pro připomínání plánovaných transakcí.</string>
+  <string name="request_permissions_camera_title">Fotoaparát</string>
+  <string name="request_permissions_camera_description">Potřebné pro pořizování fotografií a jejich přiložení k transakcím.</string>
+  <string name="request_permissions_get_accounts_title">Kontakty</string>
+  <string name="request_permissions_get_accounts_description">Potřebné pro zálohování na váš osobní Disk Google.</string>
+  <string name="request_permissions_storage_not_granted">Oprávnění k zápisu na externí úložiště nebylo uděleno</string>
 </resources>

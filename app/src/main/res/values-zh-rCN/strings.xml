@@ -644,4 +644,16 @@
     <item>筛选并显示最近</item>
   </string-array>
   <string name="no_recent_items">尚未使用任何条目</string>
+
+  <string name="request_permissions_title">Finanziere 需要您手动授予若干权限。</string>
+  <string name="request_permissions_description">请在下方授予所需权限,然后返回上一屏幕并重复该操作。权限可在系统设置的“应用权限”中撤销。</string>
+  <string name="request_permissions_storage_title">存储</string>
+  <string name="request_permissions_storage_description">需要此权限以在外部存储上读取和写入备份文件。</string>
+  <string name="request_permissions_notifications_title">通知</string>
+  <string name="request_permissions_notifications_description">需要此权限以提醒您计划的交易。</string>
+  <string name="request_permissions_camera_title">相机</string>
+  <string name="request_permissions_camera_description">需要此权限以拍摄照片并附加到交易。</string>
+  <string name="request_permissions_get_accounts_title">联系人</string>
+  <string name="request_permissions_get_accounts_description">需要此权限以备份到您的个人 Google 云端硬盘。</string>
+  <string name="request_permissions_storage_not_granted">未授予写入外部存储的权限</string>
 </resources>

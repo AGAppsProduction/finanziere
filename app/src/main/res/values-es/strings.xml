@@ -644,4 +644,16 @@
     <item>Filtro con recientes</item>
   </string-array>
   <string name="no_recent_items">Aún no se ha usado nada</string>
+
+  <string name="request_permissions_title">Finanziere necesita que concedas manualmente algunos permisos.</string>
+  <string name="request_permissions_description">Concede los permisos necesarios a continuación, vuelve a la pantalla anterior y repite la operación. Los permisos se pueden revocar en Ajustes del sistema > Permisos de aplicaciones.</string>
+  <string name="request_permissions_storage_title">Almacenamiento</string>
+  <string name="request_permissions_storage_description">Necesario para leer y escribir copias de seguridad en el almacenamiento externo.</string>
+  <string name="request_permissions_notifications_title">Notificaciones</string>
+  <string name="request_permissions_notifications_description">Necesario para recordarte las transacciones programadas.</string>
+  <string name="request_permissions_camera_title">Cámara</string>
+  <string name="request_permissions_camera_description">Necesario para hacer fotos y adjuntarlas a las transacciones.</string>
+  <string name="request_permissions_get_accounts_title">Contactos</string>
+  <string name="request_permissions_get_accounts_description">Necesario para permitir la copia de seguridad en tu Google Drive personal.</string>
+  <string name="request_permissions_storage_not_granted">No se concedió el permiso de escritura en el almacenamiento externo</string>
 </resources>

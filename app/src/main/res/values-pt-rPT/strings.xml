@@ -644,4 +644,16 @@
     <item>Filtro com recentes</item>
   </string-array>
   <string name="no_recent_items">Ainda não foi usado nada</string>
+
+  <string name="request_permissions_title">O Finanziere precisa que conceda algumas permissões manualmente.</string>
+  <string name="request_permissions_description">Conceda as permissões necessárias abaixo, volte ao ecrã anterior e repita a operação. As permissões podem ser revogadas em Definições do sistema > Permissões de aplicações.</string>
+  <string name="request_permissions_storage_title">Armazenamento</string>
+  <string name="request_permissions_storage_description">Necessário para ler e escrever ficheiros de cópia de segurança no armazenamento externo.</string>
+  <string name="request_permissions_notifications_title">Notificações</string>
+  <string name="request_permissions_notifications_description">Necessário para o lembrar das transações agendadas.</string>
+  <string name="request_permissions_camera_title">Câmara</string>
+  <string name="request_permissions_camera_description">Necessário para tirar fotografias e anexá-las às transações.</string>
+  <string name="request_permissions_get_accounts_title">Contactos</string>
+  <string name="request_permissions_get_accounts_description">Necessário para permitir a cópia de segurança no seu Google Drive pessoal.</string>
+  <string name="request_permissions_storage_not_granted">Permissão de escrita no armazenamento externo não concedida</string>
 </resources>

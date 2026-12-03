@@ -605,4 +605,16 @@
     <item>Filtre avec récents</item>
   </string-array>
   <string name="no_recent_items">Rien n\'a encore été utilisé</string>
+
+  <string name="request_permissions_title">Finanziere nécessite que vous accordiez manuellement quelques autorisations.</string>
+  <string name="request_permissions_description">Accordez les autorisations requises ci-dessous, puis revenez à l\'écran précédent et répétez l\'opération. Les autorisations peuvent être révoquées dans les paramètres système, rubrique Autorisations des applications.</string>
+  <string name="request_permissions_storage_title">Stockage</string>
+  <string name="request_permissions_storage_description">Nécessaire pour lire et écrire des sauvegardes sur le stockage externe.</string>
+  <string name="request_permissions_notifications_title">Notifications</string>
+  <string name="request_permissions_notifications_description">Nécessaire pour vous rappeler les transactions planifiées.</string>
+  <string name="request_permissions_camera_title">Appareil photo</string>
+  <string name="request_permissions_camera_description">Nécessaire pour prendre des photos et les joindre aux transactions.</string>
+  <string name="request_permissions_get_accounts_title">Contacts</string>
+  <string name="request_permissions_get_accounts_description">Nécessaire pour sauvegarder sur votre Google Drive personnel.</string>
+  <string name="request_permissions_storage_not_granted">L\'autorisation d\'écriture sur le stockage externe n\'a pas été accordée</string>
 </resources>

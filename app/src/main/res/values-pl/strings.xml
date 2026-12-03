@@ -603,4 +603,16 @@
     <item>Filtr z ostatnimi</item>
   </string-array>
   <string name="no_recent_items">Nic jeszcze nie użyto</string>
+
+  <string name="request_permissions_title">Finanziere wymaga ręcznego przyznania kilku uprawnień.</string>
+  <string name="request_permissions_description">Przyznaj poniżej wymagane uprawnienia, wróć do poprzedniego ekranu i powtórz operację. Uprawnienia można cofnąć w ustawieniach systemu w sekcji Uprawnienia aplikacji.</string>
+  <string name="request_permissions_storage_title">Pamięć</string>
+  <string name="request_permissions_storage_description">Wymagane do odczytu i zapisu kopii zapasowych w pamięci zewnętrznej.</string>
+  <string name="request_permissions_notifications_title">Powiadomienia</string>
+  <string name="request_permissions_notifications_description">Wymagane do przypominania o zaplanowanych transakcjach.</string>
+  <string name="request_permissions_camera_title">Aparat</string>
+  <string name="request_permissions_camera_description">Wymagane do robienia zdjęć i dołączania ich do transakcji.</string>
+  <string name="request_permissions_get_accounts_title">Kontakty</string>
+  <string name="request_permissions_get_accounts_description">Wymagane do tworzenia kopii zapasowych na osobistym Dysku Google.</string>
+  <string name="request_permissions_storage_not_granted">Nie przyznano uprawnienia do zapisu w pamięci zewnętrznej</string>
 </resources>
