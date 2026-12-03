@@ -18,6 +18,14 @@ $env:JAVA_HOME = "C:\Users\agrin\.jdks\jdk-17.0.21.0.3"
 Outputs: `app\build\outputs\apk\googleplay\debug\` and `app\build\outputs\bundle\googleplayRelease\`.
 The wrapper uses Gradle 8.11.1, the same as easy-vocabulary. `local.properties` must contain `sdk.dir=C\:\\Users\\agrin\\Android` (Android Studio creates it).
 
+## Release checklist (do this before every `bundleGoogleplayRelease`)
+
+1. Raise `versionCode` (and `versionName` if needed) in `app/build.gradle`. Play rejects a versionCode it has already seen.
+2. Update the in-app notes in `app/src/main/assets/whatsnew.htm`: add a new `<p><b>version, date</b></p>` block with the changes of this release, so the notes inside the app match the release. Do this first, because the file is packaged into the bundle.
+3. Write the Play notes into `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` (max 500 characters, plain text, one `•` bullet per line). Keep the same facts as `whatsnew.htm`.
+4. Build the bundle, then give the owner the Play text ready to paste: the contents of that file wrapped in `<en-US>` and `</en-US>` tags, in a code block, with its character count.
+5. Commit all three changes together and do not build from a tree where they differ.
+
 ## Signing key
 
 Same layout as the other apps, outside git, in `C:\Users\agrin\.android-keys\`:
