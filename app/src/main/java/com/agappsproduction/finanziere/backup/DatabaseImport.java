@@ -98,7 +98,16 @@ public class DatabaseImport extends FullDatabaseImport {
         String line;
         String tableName = null;
         long rowNum = 0;
+        boolean validBackup = false;
         while ((line = br.readLine()) != null) {
+            if (!validBackup) {
+                // a real backup starts with "PACKAGE:..." and contains "#START"; anything else
+                // (a photo, a CSV, ...) must not wipe the database
+                if ("#START".equals(line)) {
+                    validBackup = true;
+                }
+                continue;
+            }
             if (line.startsWith("$")) {
                 if ("$$".equals(line)) {
                     if (tableName != null && values.size() > 0) {
@@ -134,6 +143,9 @@ public class DatabaseImport extends FullDatabaseImport {
                     }
                 }
             }
+        }
+        if (!validBackup) {
+            throw new IOException("This file is not a Finanziere or Financier backup.");
         }
     }
 

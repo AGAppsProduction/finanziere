@@ -211,6 +211,8 @@
     <string name="backup_database_gdocs_inprogress">Backing up database…</string>
     <string name="csv_export">CSV Export</string>
     <string name="csv_export_inprogress">Exporting database to CSV…</string>
+    <string name="restore_from_file">From file…</string>
+    <string name="restore_from_file_confirm">Restore the database from the chosen file? This replaces all data currently in the app.</string>
     <string name="restore_database">Restore Database</string>
     <string name="restore_database_inprogress">Restoring database…</string>
     <string name="restore_database_success">Database has been successfully restored.</string>

@@ -258,6 +258,24 @@ public class LegacyDatabaseRestoreTest extends AbstractDbTest {
         return transactions.get(0);
     }
 
+    @Test
+    public void should_reject_a_file_that_is_not_a_backup_and_keep_existing_data() throws Exception {
+        //given an account already in the database
+        long accountsBefore = db.getAllAccountsList().size();
+        com.agappsproduction.finanziere.test.AccountBuilder.createDefault(db);
+        long expected = db.getAllAccountsList().size();
+        assertEquals(accountsBefore + 1, expected);
+        //when a random file is restored
+        try {
+            restoreDatabase("id,date,amount\n1,2020-01-01,10\n");
+            fail("expected an IOException");
+        } catch (IOException expectedException) {
+            // ok
+        }
+        //then nothing is lost
+        assertEquals(expected, db.getAllAccountsList().size());
+    }
+
     private void restoreDatabase(String fileContent) throws IOException {
         Context context = getContext();
         String fileName = createBackupFile(fileContent);

@@ -11,6 +11,7 @@ package com.agappsproduction.finanziere.export;
 import android.app.Activity;
 import android.app.ProgressDialog;
 import android.content.Context;
+import android.net.Uri;
 
 import com.agappsproduction.finanziere.R;
 import com.agappsproduction.finanziere.backup.DatabaseImport;
@@ -29,7 +30,17 @@ public class BackupImportTask extends ImportExportAsyncTask {
 
     @Override
     protected Object work(Context context, DatabaseAdapter db, String... params) throws Exception {
-        DatabaseImport.createFromFileBackup(context, db, params[0]).importDatabase();
+        if (params[0].startsWith("content://")) {
+            // a file chosen with the system file picker (Drive, Downloads, ...)
+            try (java.io.InputStream in = context.getContentResolver().openInputStream(Uri.parse(params[0]))) {
+                if (in == null) {
+                    throw new java.io.IOException("Cannot open " + params[0]);
+                }
+                new DatabaseImport(context, db, in).importDatabase();
+            }
+        } else {
+            DatabaseImport.createFromFileBackup(context, db, params[0]).importDatabase();
+        }
         return true;
     }
 
