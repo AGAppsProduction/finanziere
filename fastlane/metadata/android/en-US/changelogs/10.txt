@@ -1,0 +1,10 @@
+First release of Finanziere, a private, open-source personal finance tracker based on Financier and Financisto.
+• Accounts, budgets, reports and multiple currencies
+• Scheduled transactions with reminders
+• Receipt photos
+• CSV and QIF import and export
+• Local and optional Google Drive backup; restore any backup file
+• Home-screen widgets, PIN and fingerprint lock
+• Quick pick from recently used payees, places and categories
+• No ads, analytics or crash reporting
+Coming from Financier? SMS import and Dropbox are not included.
