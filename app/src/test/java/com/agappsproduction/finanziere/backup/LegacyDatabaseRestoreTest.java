@@ -22,6 +22,9 @@ import com.agappsproduction.finanziere.export.Export;
 import com.agappsproduction.finanziere.model.Account;
 import com.agappsproduction.finanziere.model.AccountType;
 import com.agappsproduction.finanziere.model.Attribute;
+import com.agappsproduction.finanziere.model.Category;
+import com.agappsproduction.finanziere.model.CategoryTree;
+import com.agappsproduction.finanziere.test.CategoryBuilder;
 import com.agappsproduction.finanziere.model.ElectronicPaymentType;
 import com.agappsproduction.finanziere.model.MyLocation;
 import com.agappsproduction.finanziere.model.TransactionInfo;
@@ -250,6 +253,55 @@ public class LegacyDatabaseRestoreTest extends AbstractDbTest {
         List<Account> accounts = db.getAllAccountsList();
         assertEquals(1, accounts.size());
         return accounts.get(0);
+    }
+
+    @Test
+    public void should_restore_category_hierarchy_over_categories_already_in_the_app() throws Exception {
+        //given categories that use the same ids as the ones in the backup, and are loaded into the cache
+        CategoryBuilder.createDefaultHierarchy(db);
+        //when
+        restoreDatabase(backupWithCategories());
+        //then the hierarchy of the backup is shown, not mixed with the replaced one
+        CategoryTree<Category> tree = db.getCategoriesTree(false);
+        assertEquals(2, tree.size());
+        Category food = tree.getAt(0);
+        assertEquals("Food", food.title);
+        assertEquals(2, food.children.size());
+        assertEquals("Cafe", food.children.getAt(0).title);
+        assertEquals("Shop", food.children.getAt(1).title);
+        Category salary = tree.getAt(1);
+        assertEquals("Salary", salary.title);
+        assertFalse(salary.hasChildren());
+        //and the stored left and right values still describe the same tree
+        Category cafe = db.getCategoryWithParent(2);
+        assertEquals(1, cafe.parent.id);
+    }
+
+    private static String backupWithCategories() {
+        return "PACKAGE:ru.orangesoftware.financisto\n" +
+                "VERSION_CODE:88\n" +
+                "VERSION_NAME:2.0.25\n" +
+                "DATABASE_VERSION:204\n" +
+                "#START\n" +
+                category(0, "No category", -1, 100, 0) +
+                category(1, "Food", 2, 7, 0) +
+                category(2, "Cafe", 3, 4, 0) +
+                category(3, "Shop", 5, 6, 0) +
+                category(4, "Salary", 8, 9, 1) +
+                "#END";
+    }
+
+    private static String category(int id, String title, int left, int right, int type) {
+        return "$ENTITY:category\n" +
+                "_id:" + id + "\n" +
+                "title:" + title + "\n" +
+                "left:" + left + "\n" +
+                "right:" + right + "\n" +
+                "last_location_id:0\n" +
+                "last_project_id:0\n" +
+                "sort_order:0\n" +
+                "type:" + type + "\n" +
+                "$$\n";
     }
 
     private TransactionInfo getTransaction(Account account) {

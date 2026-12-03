@@ -1626,6 +1626,10 @@ open class DatabaseAdapter(context: Context?) : MyEntityManager(context) {
     private fun restoreCategories() {
         reInsertEntity(noCategory())
         reInsertEntity(splitCategory())
+        // The cache survives a database import or restore, so it can still hold the categories that
+        // were replaced. Re-indexing a tree built from it would write the old left/right values over
+        // the imported rows and mix the whole hierarchy together.
+        updateCategoriesCache(true)
         val tree = getCategoriesTree(false)
         tree.reIndex()
         updateCategoryTree(tree)

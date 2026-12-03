@@ -632,4 +632,16 @@
     <item>Bugete</item>
     <item>Rapoarte</item>
   </string-array>
+
+  <string name="entity_selector">Selector de elemente</string>
+  <string name="payee_selector_title">Selector de agenți</string>
+  <string name="location_selector_title">Selector de locații</string>
+  <string name="project_selector_title">Selector de proiecte</string>
+  <string name="entity_selector_summary">Afișează o listă sau un filtru la atingere. Opțiunea cu recente afișează ultimele 10 elemente folosite.</string>
+  <string-array name="entity_selector_entities">
+    <item>Afișează filtrul</item>
+    <item>Afișează lista</item>
+    <item>Filtru cu recente</item>
+  </string-array>
+  <string name="no_recent_items">Nimic nu a fost folosit încă</string>
 </resources>

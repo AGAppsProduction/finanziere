@@ -43,6 +43,16 @@ public class LocationSelector<A extends AbstractActivity> extends MyEntitySelect
     }
 
     @Override
+    protected boolean isRecentPickConfigured() {
+        return MyPreferences.isLocationSelectorRecent(getActivity());
+    }
+
+    @Override
+    protected String getRecentTransactionColumn() {
+        return "location_id";
+    }
+
+    @Override
     protected boolean isListPickConfigured() {
         return MyPreferences.isLocationSelectorList(getActivity());
     }

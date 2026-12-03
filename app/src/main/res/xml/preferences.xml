@@ -81,6 +81,13 @@
             android:key="transaction_screen_key"
             android:title="@string/transaction_screen">
             <PreferenceCategory android:title="@string/category_selector">
+                <ListPreference
+                    android:defaultValue="filter"
+                    android:entries="@array/entity_selector_entities"
+                    android:entryValues="@array/entity_selector_values"
+                    android:key="category_selector"
+                    android:summary="@string/entity_selector_summary"
+                    android:title="@string/category_selector" />
                 <!-- todo.mb: remove it as not used really >> -->
                 <CheckBoxPreference 
                     android:defaultValue="true"

@@ -768,12 +768,14 @@
     <string name="payee_selector_title">Выбор получателей</string>
     <string name="location_selector_title">Выбор местоположения</string>
     <string name="project_selector_title">Выбор проектов</string>
-    <string name="entity_selector_summary">Использовать список или фильтр</string>
+    <string name="entity_selector_summary">Показывать список или фильтр при нажатии. Вариант «Фильтр и недавние» показывает 10 последних использованных элементов.</string>
 
     <string-array name="entity_selector_entities">
         <item>Фильтр</item>
         <item>Список</item>
+        <item>Фильтр и недавние</item>
     </string-array>
+    <string name="no_recent_items">Пока ничего не использовалось</string>
 
     <string name="enable_crash_reporting">Позволить отправлять отчёты о ошибках</string>
     <string name="enable_crash_reporting_summary">Ошибки собираются и отправляются с использованием открытой библиотеки ACRA на наш внутренний сервер Acrarium, без передачи личных данных</string>

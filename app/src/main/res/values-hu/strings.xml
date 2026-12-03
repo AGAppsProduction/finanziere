@@ -632,4 +632,16 @@
     <item>Költségvetések</item>
     <item>Jelentések</item>
   </string-array>
+
+  <string name="entity_selector">Elemválasztó</string>
+  <string name="payee_selector_title">Partnerválasztó</string>
+  <string name="location_selector_title">Helyválasztó</string>
+  <string name="project_selector_title">Projektválasztó</string>
+  <string name="entity_selector_summary">Koppintásra listát vagy szűrőt mutat. A legutóbbiakat mutató beállítás az utolsó 10 használt elemet jeleníti meg.</string>
+  <string-array name="entity_selector_entities">
+    <item>Szűrő megjelenítése</item>
+    <item>Lista megjelenítése</item>
+    <item>Szűrő legutóbbiakkal</item>
+  </string-array>
+  <string name="no_recent_items">Még nem használt semmit</string>
 </resources>

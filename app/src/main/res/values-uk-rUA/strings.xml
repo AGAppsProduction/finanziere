@@ -819,7 +819,7 @@
   <string name="payee_selector_title">Вибір одержувача</string>
   <string name="location_selector_title">Вибір місцезнаходження</string>
   <string name="project_selector_title">Вибір проєкту</string>
-  <string name="entity_selector_summary">Показати список або фільтр</string>
+  <string name="entity_selector_summary">Показувати список або фільтр при дотику. Варіант «Фільтр і нещодавні» показує 10 останніх використаних елементів.</string>
 
   <string name="type_template">Тип шаблону…</string>
 
@@ -829,6 +829,8 @@
   <string-array name="entity_selector_entities">
     <item>Показати фільтри</item>
     <item>Показати список</item>
+    <item>Фільтр і нещодавні</item>
   </string-array>
+  <string name="no_recent_items">Ще нічого не використовувалось</string>
 
 </resources>

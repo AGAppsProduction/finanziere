@@ -26,6 +26,7 @@ public class MyPreferences {
 
     private static final String ENTITY_SELECTOR_LIST = "list";
     private static final String ENTITY_SELECTOR_FILTER = "filter";
+    private static final String ENTITY_SELECTOR_FILTER_RECENT = "filter_recent";
 
     public enum AccountSortOrder {
         SORT_ORDER_ASC("sortOrder", true),
@@ -264,6 +265,33 @@ public class MyPreferences {
     public static boolean isProjectSelectorList(Context context) {
         SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context);
         return ENTITY_SELECTOR_LIST.equals(sharedPreferences.getString("project_selector", ENTITY_SELECTOR_FILTER));
+    }
+
+    /** Filter on tap, with a list button that offers the entities used last. */
+    private static boolean isEntitySelectorRecent(Context context, String key) {
+        SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context);
+        return ENTITY_SELECTOR_FILTER_RECENT.equals(sharedPreferences.getString(key, ENTITY_SELECTOR_FILTER));
+    }
+
+    public static boolean isPayeeSelectorRecent(Context context) {
+        return isEntitySelectorRecent(context, "payee_selector");
+    }
+
+    public static boolean isProjectSelectorRecent(Context context) {
+        return isEntitySelectorRecent(context, "project_selector");
+    }
+
+    public static boolean isLocationSelectorRecent(Context context) {
+        return isEntitySelectorRecent(context, "location_selector");
+    }
+
+    public static boolean isCategorySelectorRecent(Context context) {
+        return isEntitySelectorRecent(context, "category_selector");
+    }
+
+    public static boolean isCategorySelectorList(Context context) {
+        SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context);
+        return ENTITY_SELECTOR_LIST.equals(sharedPreferences.getString("category_selector", ENTITY_SELECTOR_FILTER));
     }
 
     public static boolean isLocationSelectorList(Context context) {

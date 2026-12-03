@@ -21,6 +21,8 @@ import com.agappsproduction.finanziere.activity.ActivityLayout.FilterNode
 import com.agappsproduction.finanziere.db.CategoriesCache
 import com.agappsproduction.finanziere.db.DatabaseAdapter
 import com.agappsproduction.finanziere.db.DatabaseHelper
+import com.agappsproduction.finanziere.db.MyEntityManager
+import com.agappsproduction.finanziere.utils.MyPreferences
 import com.agappsproduction.finanziere.model.*
 import com.agappsproduction.finanziere.utils.ArrUtils
 import com.agappsproduction.finanziere.utils.TransactionUtils
@@ -167,7 +169,7 @@ class CategorySelector<A : AbstractActivity?> @JvmOverloads constructor(private 
             } else {
                 showFilter()
             }
-            R.id.category_show_list -> pickCategory()
+            R.id.category_show_list -> if (isRecentPick) pickRecentCategory() else pickCategory()
             R.id.category_add -> addCategory()
             R.id.category_split -> selectCategory(Category.SPLIT_CATEGORY_ID)
             R.id.category_clear -> clearCategory()
@@ -182,7 +184,29 @@ class CategorySelector<A : AbstractActivity?> @JvmOverloads constructor(private 
     }
 
     private val isListPick: Boolean
-        private get() = false
+        get() = activity != null && MyPreferences.isCategorySelectorList(activity)
+
+    /** The filter is shown on tap and its list button offers the categories used last. */
+    private val isRecentPick: Boolean
+        get() = activity != null && !isMultiSelect() && !isListPick && MyPreferences.isCategorySelectorRecent(activity)
+
+    private fun pickRecentCategory() {
+        db.updateCategoriesCache(false)
+        val recent = db.getRecentlyUsedIds("category_id", MyEntityManager.RECENT_ENTITIES_COUNT * 5)
+                .mapNotNull { CategoriesCache.getCategory(it) }
+                .filter { it.id > 0 }
+                .take(MyEntityManager.RECENT_ENTITIES_COUNT)
+        if (recent.isEmpty()) {
+            Toast.makeText(activity, R.string.no_recent_items, Toast.LENGTH_SHORT).show()
+            return
+        }
+        val titles = recent.map { it.getNestedTitle() }
+        val adapter = object : ArrayAdapter<String>(activity!!, android.R.layout.simple_list_item_single_choice, android.R.id.text1, titles) {
+            override fun getItemId(position: Int): Long = recent[position].id
+        }
+        val selectedPos = recent.indexOfFirst { it.id == selectedCategoryId }
+        x.selectItemId(activity!!, R.id.category, R.string.category, adapter, selectedPos)
+    }
 
     private fun addCategory() {
         val intent = Intent(activity, CategoryActivity::class.java)

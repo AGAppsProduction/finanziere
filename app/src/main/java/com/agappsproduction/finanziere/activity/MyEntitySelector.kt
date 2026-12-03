@@ -7,6 +7,7 @@ import android.view.View
 import android.widget.*
 import android.widget.AdapterView.OnItemClickListener
 import com.agappsproduction.finanziere.R
+import com.agappsproduction.finanziere.adapter.MyEntityAdapter
 import com.agappsproduction.finanziere.activity.ActivityLayout.FilterNode
 import com.agappsproduction.finanziere.db.DatabaseHelper
 import com.agappsproduction.finanziere.db.MyEntityManager
@@ -105,7 +106,11 @@ abstract class MyEntitySelector<T : MyEntity, A : AbstractActivity?> internal co
         } else if (id == actBtnId) {
             createEntity()
         } else if (id == showListId) {
-            pickEntity()
+            if (isRecentPick && !isMultiSelect) {
+                pickRecentEntity()
+            } else {
+                pickEntity()
+            }
         } else if (id == clearBtnId) {
             clearSelection()
         } else if (id == showFilterId) {
@@ -128,6 +133,31 @@ abstract class MyEntitySelector<T : MyEntity, A : AbstractActivity?> internal co
     private val isListPick: Boolean
         get() = isListPickConfigured
     protected abstract val isListPickConfigured: Boolean
+
+    /** The filter is shown on tap and its list button offers the entities used last instead of all of them. */
+    private val isRecentPick: Boolean
+        get() = !isListPick && isRecentPickConfigured
+    protected open val isRecentPickConfigured: Boolean
+        get() = false
+
+    /** The column of the transactions table that refers to the entity, used to find the entities used last. */
+    protected open val recentTransactionColumn: String?
+        get() = null
+
+    private fun fetchRecentEntities(): List<T> {
+        val column = recentTransactionColumn ?: return emptyList()
+        return em.getRecentlyUsedEntities(entityClass, column)
+    }
+
+    private fun pickRecentEntity() {
+        val recent = fetchRecentEntities()
+        if (recent.isEmpty()) {
+            Toast.makeText(activity, R.string.no_recent_items, Toast.LENGTH_SHORT).show()
+            return
+        }
+        val recentAdapter = MyEntityAdapter(activity, android.R.layout.simple_list_item_single_choice, android.R.id.text1, recent)
+        x.selectItemId(activity!!, layoutId, labelResId, recentAdapter, MyEntity.indexOf(recent, selectedEntityId))
+    }
     private fun clearSelection() {
         selectedEntityId = 0
         if (text != null) {

@@ -593,4 +593,16 @@
   </string-array>
     <string name="planner">A venir</string>
       
+
+  <string name="entity_selector">Sélecteur d\'entités</string>
+  <string name="payee_selector_title">Sélecteur de bénéficiaires</string>
+  <string name="location_selector_title">Sélecteur de lieux</string>
+  <string name="project_selector_title">Sélecteur de projets</string>
+  <string name="entity_selector_summary">Affiche une liste ou un filtre au toucher. L\'option avec récents affiche les 10 derniers éléments utilisés.</string>
+  <string-array name="entity_selector_entities">
+    <item>Afficher le filtre</item>
+    <item>Afficher la liste</item>
+    <item>Filtre avec récents</item>
+  </string-array>
+  <string name="no_recent_items">Rien n\'a encore été utilisé</string>
 </resources>

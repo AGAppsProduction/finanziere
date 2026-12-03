@@ -591,4 +591,16 @@
     <item>10 minut</item>
     <item>15 minut</item>
   </string-array>
+
+  <string name="entity_selector">Wybór elementów</string>
+  <string name="payee_selector_title">Wybór odbiorcy</string>
+  <string name="location_selector_title">Wybór lokalizacji</string>
+  <string name="project_selector_title">Wybór projektu</string>
+  <string name="entity_selector_summary">Po dotknięciu pokazuje listę lub filtr. Opcja z ostatnimi pokazuje 10 ostatnio użytych elementów.</string>
+  <string-array name="entity_selector_entities">
+    <item>Pokaż filtr</item>
+    <item>Pokaż listę</item>
+    <item>Filtr z ostatnimi</item>
+  </string-array>
+  <string name="no_recent_items">Nic jeszcze nie użyto</string>
 </resources>

@@ -48,6 +48,16 @@ public class ProjectSelector<A extends AbstractActivity> extends MyEntitySelecto
     }
 
     @Override
+    protected boolean isRecentPickConfigured() {
+        return MyPreferences.isProjectSelectorRecent(getActivity());
+    }
+
+    @Override
+    protected String getRecentTransactionColumn() {
+        return "project_id";
+    }
+
+    @Override
     protected boolean isListPickConfigured() {
         return MyPreferences.isProjectSelectorList(getActivity());
     }

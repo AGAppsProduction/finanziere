@@ -826,7 +826,7 @@
     <string name="payee_selector_title">Payee selector</string>
     <string name="location_selector_title">Location selector</string>
     <string name="project_selector_title">Project selector</string>
-    <string name="entity_selector_summary">Show list or filter on tap</string>
+    <string name="entity_selector_summary">Show a list or a filter on tap. "Show Filter with recent list" shows the last 10 used items from its list button.</string>
 
     <string name="type_template">Type template…</string>
 
@@ -836,7 +836,9 @@
     <string-array name="entity_selector_entities">
         <item>Show Filter</item>
         <item>Show List</item>
+        <item>Show Filter with recent list</item>
     </string-array>
+    <string name="no_recent_items">Nothing has been used yet</string>
 
     <string name="load_sample_data">Load sample data</string>
     <string name="load_sample_data_summary">Add example accounts, categories and transactions to try the app</string>

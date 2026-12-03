@@ -632,4 +632,16 @@
     <item>Budgets</item>
     <item>Reports</item>
   </string-array>
+
+  <string name="entity_selector">Selector de entidades</string>
+  <string name="payee_selector_title">Selector de beneficiarios</string>
+  <string name="location_selector_title">Selector de ubicaciones</string>
+  <string name="project_selector_title">Selector de proyectos</string>
+  <string name="entity_selector_summary">Muestra una lista o un filtro al tocar. La opción con recientes muestra los 10 últimos elementos usados.</string>
+  <string-array name="entity_selector_entities">
+    <item>Mostrar filtro</item>
+    <item>Mostrar lista</item>
+    <item>Filtro con recientes</item>
+  </string-array>
+  <string name="no_recent_items">Aún no se ha usado nada</string>
 </resources>
