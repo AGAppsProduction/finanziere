@@ -96,6 +96,12 @@ public enum MenuListItem implements SummaryEntityEnum {
                             new BackupImportTask(activity, d).execute(selectedBackupFile);
                         }
                     })
+                    .setNeutralButton(R.string.restore_from_file, (dialog, which) -> {
+                        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                        intent.addCategory(Intent.CATEGORY_OPENABLE);
+                        intent.setType("*/*");
+                        activity.startActivityForResult(intent, ACTIVITY_RESTORE_FROM_FILE);
+                    })
                     .setSingleChoiceItems(backupFiles, -1, (dialog, which) -> {
                         if (backupFiles != null && which >= 0 && which < backupFiles.length) {
                             selectedBackupFile[0] = backupFiles[which];
@@ -247,6 +253,7 @@ public enum MenuListItem implements SummaryEntityEnum {
     public static final int ACTIVITY_CSV_IMPORT = 4;
     public static final int ACTIVITY_QIF_IMPORT = 5;
     public static final int ACTIVITY_CHANGE_PREFERENCES = 6;
+    public static final int ACTIVITY_RESTORE_FROM_FILE = 7;
 
     public abstract void call(Activity activity);
 

@@ -35,7 +35,9 @@ import com.agappsproduction.finanziere.app.FinancierApp
 import com.agappsproduction.finanziere.base.AbstractListFragment
 import com.agappsproduction.finanziere.bus.RefreshData
 import com.agappsproduction.finanziere.databinding.MainBinding
+import com.agappsproduction.finanziere.activity.MenuListItem
 import com.agappsproduction.finanziere.db.DatabaseAdapter
+import com.agappsproduction.finanziere.export.BackupImportTask
 import com.agappsproduction.finanziere.db.DatabaseHelper
 import com.agappsproduction.finanziere.dialog.WebViewDialog
 import com.agappsproduction.finanziere.utils.DriveSignInErrors
@@ -193,6 +195,11 @@ class MainActivity : FragmentActivity() {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == CHOOSE_ACCOUNT) {
             handleSignInResult(data)
+        } else if (requestCode == MenuListItem.ACTIVITY_RESTORE_FROM_FILE) {
+            val uri = data?.data
+            if (resultCode == Activity.RESULT_OK && uri != null) {
+                confirmRestoreFromFile(uri)
+            }
         } else {
             for(fragment in supportFragmentManager.fragments) {
                 if(fragment.isVisible && fragment is MenuListFragment) {
@@ -200,6 +207,18 @@ class MainActivity : FragmentActivity() {
                 }
             }
         }
+    }
+
+    private fun confirmRestoreFromFile(uri: android.net.Uri) {
+        android.app.AlertDialog.Builder(this)
+            .setTitle(R.string.restore_database)
+            .setMessage(R.string.restore_from_file_confirm)
+            .setPositiveButton(R.string.restore) { _, _ ->
+                val progress = android.app.ProgressDialog.show(this, null, getString(R.string.restore_database_inprogress), true)
+                BackupImportTask(this, progress).execute(uri.toString())
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 
     fun googleDriveLogin() {
