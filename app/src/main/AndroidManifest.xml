@@ -40,7 +40,7 @@
         android:required="false" />
 
     <application
-        android:name="com.handydev.financier.app.FinancierApp_"
+        android:name="com.agappsproduction.finanziere.app.FinancierApp_"
         android:allowBackup="false"
         android:enableOnBackInvokedCallback="false"
         android:description="@string/app_description"
@@ -52,7 +52,7 @@
 
         <receiver
             android:exported="false"
-            android:name="com.handydev.financier.activity.AccountWidget"
+            android:name="com.agappsproduction.finanziere.activity.AccountWidget"
             android:label="@string/widget_2x1">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -65,7 +65,7 @@
 
         <receiver
             android:exported="false"
-            android:name="com.handydev.financier.activity.AccountWidget3x1"
+            android:name="com.agappsproduction.finanziere.activity.AccountWidget3x1"
             android:label="@string/widget_3x1">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -78,7 +78,7 @@
 
         <receiver
             android:exported="false"
-            android:name="com.handydev.financier.activity.AccountWidget4x1"
+            android:name="com.agappsproduction.finanziere.activity.AccountWidget4x1"
             android:label="@string/widget_4x1">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -89,7 +89,7 @@
                 android:resource="@xml/widget_4x1" />
         </receiver>
 
-        <receiver android:name="com.handydev.financier.activity.ScheduledAlarmReceiver"
+        <receiver android:name="com.agappsproduction.finanziere.activity.ScheduledAlarmReceiver"
             android:exported="false"
             >
             <intent-filter>
@@ -99,7 +99,7 @@
             </intent-filter>
         </receiver>
 
-        <receiver android:name="com.handydev.financier.activity.PackageReplaceReceiver"
+        <receiver android:name="com.agappsproduction.finanziere.activity.PackageReplaceReceiver"
             android:exported="false"
             >
             <intent-filter>
@@ -111,7 +111,7 @@
         </receiver>
 
         <service
-            android:name="com.handydev.financier.service.FinancierService"
+            android:name="com.agappsproduction.finanziere.service.FinancierService"
             android:exported="true"
             android:enabled="true"
             android:permission="android.permission.BIND_JOB_SERVICE">
@@ -135,7 +135,7 @@
         </provider>
 
         <activity
-            android:name="com.handydev.financier.MainActivity"
+            android:name="com.agappsproduction.finanziere.MainActivity"
             android:exported="true"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:label="@string/app_name">
@@ -146,7 +146,7 @@
         </activity>
 
         <activity
-            android:name="com.handydev.financier.activity.TransactionActivity"
+            android:name="com.agappsproduction.finanziere.activity.TransactionActivity"
             android:exported="true"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:icon="@drawable/icon_transaction"
@@ -161,7 +161,7 @@
         </activity>
 
         <activity
-            android:name="com.handydev.financier.activity.TransferActivity"
+            android:name="com.agappsproduction.finanziere.activity.TransferActivity"
             android:exported="true"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:icon="@drawable/icon_transfer"
@@ -176,90 +176,90 @@
         </activity>
 
         <activity
-            android:name="com.handydev.financier.activity.PinActivity"
+            android:name="com.agappsproduction.finanziere.activity.PinActivity"
             android:label="@string/app_name"
             android:launchMode="singleTop" />
 
         <activity
-            android:name="com.handydev.financier.activity.BlotterActivity"
+            android:name="com.agappsproduction.finanziere.activity.BlotterActivity"
             android:label="@string/blotter" />
         <activity
-            android:name="com.handydev.financier.activity.BlotterActivity2"
+            android:name="com.agappsproduction.finanziere.activity.BlotterActivity2"
             android:label="@string/blotter" />
 
         <activity
-            android:name="com.handydev.financier.activity.PlannerActivity"
+            android:name="com.agappsproduction.finanziere.activity.PlannerActivity"
             android:label="@string/planner" />
 
         <activity
-            android:name="com.handydev.financier.activity.MassOpActivity"
+            android:name="com.agappsproduction.finanziere.activity.MassOpActivity"
             android:label="@string/mass_operations" />
 
         <activity
-            android:name="com.handydev.financier.activity.BudgetBlotterActivity"
+            android:name="com.agappsproduction.finanziere.activity.BudgetBlotterActivity"
             android:label="@string/budget" />
 
         <activity
-            android:name="com.handydev.financier.activity.SplitsBlotterActivity"
+            android:name="com.agappsproduction.finanziere.activity.SplitsBlotterActivity"
             android:label="@string/report" />
 
         <activity
-            android:name="com.handydev.financier.activity.RecurActivity"
+            android:name="com.agappsproduction.finanziere.activity.RecurActivity"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:icon="@drawable/icon_transfer"
             android:label="@string/recur"
             android:theme="@style/Theme.AppCompat.Dialog" />
 
         <activity
-            android:name="com.handydev.financier.activity.RecurrenceActivity"
+            android:name="com.agappsproduction.finanziere.activity.RecurrenceActivity"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:label="@string/recur"
             android:theme="@style/Theme.AppCompat.Dialog" />
 
         <activity
-            android:name="com.handydev.financier.activity.NotificationOptionsActivity"
+            android:name="com.agappsproduction.finanziere.activity.NotificationOptionsActivity"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:label="@string/notification"
             android:theme="@style/Theme.AppCompat.Dialog" />
 
         <activity
-            android:name="com.handydev.financier.activity.CurrencyListActivity"
+            android:name="com.agappsproduction.finanziere.activity.CurrencyListActivity"
             android:label="@string/currencies" />
 
         <activity
-            android:name="com.handydev.financier.activity.ExchangeRatesListActivity"
+            android:name="com.agappsproduction.finanziere.activity.ExchangeRatesListActivity"
             android:label="@string/exchange_rates" />
 
         <activity
-            android:name="com.handydev.financier.activity.ExchangeRateActivity"
+            android:name="com.agappsproduction.finanziere.activity.ExchangeRateActivity"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:label="@string/exchange_rate" />
 
         <activity
-            android:name="com.handydev.financier.activity.CategoryListActivity2"
+            android:name="com.agappsproduction.finanziere.activity.CategoryListActivity2"
             android:label="@string/categories" />
 
         <activity
-            android:name="com.handydev.financier.activity.AttributeListActivity"
+            android:name="com.agappsproduction.finanziere.activity.AttributeListActivity"
             android:label="@string/attributes" />
 
         <activity
-            android:name="com.handydev.financier.activity.AccountActivity"
+            android:name="com.agappsproduction.finanziere.activity.AccountActivity"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:label="@string/account" />
 
         <activity
-            android:name="com.handydev.financier.activity.ReportActivity"
+            android:name="com.agappsproduction.finanziere.activity.ReportActivity"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:label="@string/report" />
 
         <activity
-            android:name="com.handydev.financier.activity.CurrencyActivity"
+            android:name="com.agappsproduction.finanziere.activity.CurrencyActivity"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:label="@string/currency" />
 
         <activity
-            android:name="com.handydev.financier.activity.AttributeActivity"
+            android:name="com.agappsproduction.finanziere.activity.AttributeActivity"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:label="@string/attribute"
             android:theme="@style/Theme.AppCompat.Dialog" />
@@ -267,162 +267,162 @@
 
 
         <activity
-            android:name="com.handydev.financier.activity.DateFilterActivity"
+            android:name="com.agappsproduction.finanziere.activity.DateFilterActivity"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:label="@string/filter"
             android:theme="@style/Theme.AppCompat.Dialog" />
 
         <activity
-            android:name="com.handydev.financier.activity.NoteFilterActivity"
+            android:name="com.agappsproduction.finanziere.activity.NoteFilterActivity"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:label="@string/filter"
             android:theme="@style/Theme.AppCompat.Dialog" />
 
         <activity
-            android:name="com.handydev.financier.activity.BlotterFilterActivity"
+            android:name="com.agappsproduction.finanziere.activity.BlotterFilterActivity"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:label="@string/filter"
             android:theme="@style/Theme.AppCompat.Dialog" />
 
         <activity
-            android:name="com.handydev.financier.activity.ReportFilterActivity"
+            android:name="com.agappsproduction.finanziere.activity.ReportFilterActivity"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:label="@string/filter"
             android:theme="@style/Theme.AppCompat.Dialog" />
 
         <activity
-            android:name="com.handydev.financier.activity.CategoryActivity"
+            android:name="com.agappsproduction.finanziere.activity.CategoryActivity"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:label="@string/category" />
 
         <activity
-            android:name="com.handydev.financier.activity.BudgetActivity"
+            android:name="com.agappsproduction.finanziere.activity.BudgetActivity"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:label="@string/budgets" />
 
         <activity
-            android:name="com.handydev.financier.activity.PreferencesActivity"
+            android:name="com.agappsproduction.finanziere.activity.PreferencesActivity"
             android:label="@string/preferences"
             android:theme="@style/Theme.AppCompat" />
 
         <activity
-            android:name="com.handydev.financier.activity.ProjectActivity"
+            android:name="com.agappsproduction.finanziere.activity.ProjectActivity"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:label="@string/project"
             android:theme="@style/Theme.AppCompat.Dialog" />
 
         <activity
-            android:name="com.handydev.financier.activity.ProjectListActivity"
+            android:name="com.agappsproduction.finanziere.activity.ProjectListActivity"
             android:label="@string/projects"/>
 
         <activity
-            android:name="com.handydev.financier.activity.PayeeActivity"
+            android:name="com.agappsproduction.finanziere.activity.PayeeActivity"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:label="@string/payee"
             android:theme="@style/Theme.AppCompat.Dialog" />
 
         <activity
-            android:name="com.handydev.financier.activity.PayeeListActivity"
+            android:name="com.agappsproduction.finanziere.activity.PayeeListActivity"
             android:label="@string/payees" />
 
         <activity
-            android:name="com.handydev.financier.activity.LocationActivity"
+            android:name="com.agappsproduction.finanziere.activity.LocationActivity"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:label="@string/location"
             android:theme="@style/Theme.AppCompat.Dialog" />
 
         <activity
-            android:name="com.handydev.financier.activity.LocationsListActivity"
+            android:name="com.agappsproduction.finanziere.activity.LocationsListActivity"
             android:label="@string/locations" />
 
         <activity
-            android:name="com.handydev.financier.activity.TemplatesListActivity"
+            android:name="com.agappsproduction.finanziere.activity.TemplatesListActivity"
             android:label="@string/transaction_templates" />
 
         <activity
-            android:name="com.handydev.financier.activity.ScheduledListActivity"
+            android:name="com.agappsproduction.finanziere.activity.ScheduledListActivity"
             android:label="@string/scheduled_transactions" />
 
         <activity
-            android:name="com.handydev.financier.activity.SelectTemplateActivity"
+            android:name="com.agappsproduction.finanziere.activity.SelectTemplateActivity"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:label="@string/transaction_templates"
             android:theme="@style/Theme.AppCompat.Dialog" />
 
         <activity
-            android:name="com.handydev.financier.activity.CsvExportActivity"
+            android:name="com.agappsproduction.finanziere.activity.CsvExportActivity"
             android:label="@string/csv_export" />
         <activity
-            android:name="com.handydev.financier.activity.CsvImportActivity"
+            android:name="com.agappsproduction.finanziere.activity.CsvImportActivity"
             android:label="@string/csv_import" />
 
         <activity
-            android:name="com.handydev.financier.activity.QifExportActivity"
+            android:name="com.agappsproduction.finanziere.activity.QifExportActivity"
             android:label="@string/qif_export" />
         <activity
-            android:name="com.handydev.financier.activity.QifImportActivity"
+            android:name="com.agappsproduction.finanziere.activity.QifImportActivity"
             android:label="@string/qif_import" />
 
         <activity
-            android:name="com.handydev.financier.activity.MonthlyViewActivity"
+            android:name="com.agappsproduction.finanziere.activity.MonthlyViewActivity"
             android:label="@string/monthly_view" />
         <activity
-            android:name="com.handydev.financier.activity.CCardStatementClosingDayActivity"
+            android:name="com.agappsproduction.finanziere.activity.CCardStatementClosingDayActivity"
             android:label="@string/closing_day" />
 
         <activity
-            android:name="com.handydev.financier.activity.Report2DChartActivity"
+            android:name="com.agappsproduction.finanziere.activity.Report2DChartActivity"
             android:label="@string/report" />
         <activity
-            android:name="com.handydev.financier.activity.ReportPreferencesActivity"
+            android:name="com.agappsproduction.finanziere.activity.ReportPreferencesActivity"
             android:label="@string/report_preferences" />
         <activity
-            android:name="com.handydev.financier.activity.AboutActivity"
+            android:name="com.agappsproduction.finanziere.activity.AboutActivity"
             android:label="@string/about" />
         <activity
-            android:name="com.handydev.financier.activity.WebViewActivity"
+            android:name="com.agappsproduction.finanziere.activity.WebViewActivity"
             android:label="@string/about" />
 
         <activity
-            android:name="com.handydev.financier.activity.SplitTransactionActivity"
+            android:name="com.agappsproduction.finanziere.activity.SplitTransactionActivity"
             android:label="@string/split_transaction" />
         <activity
-            android:name="com.handydev.financier.activity.SplitTransferActivity"
+            android:name="com.agappsproduction.finanziere.activity.SplitTransferActivity"
             android:label="@string/split_transfer" />
 
         <activity
-            android:name="com.handydev.financier.dialog.FolderBrowser"
+            android:name="com.agappsproduction.finanziere.dialog.FolderBrowser"
             android:label="@string/select_folder" />
         <activity
-            android:name="com.handydev.financier.activity.CategorySelectorActivity"
+            android:name="com.agappsproduction.finanziere.activity.CategorySelectorActivity"
             android:label="@string/select_category" />
 
         <activity
-            android:name="com.handydev.financier.activity.AccountListTotalsDetailsActivity"
+            android:name="com.agappsproduction.finanziere.activity.AccountListTotalsDetailsActivity"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:label="@string/totals"
             android:theme="@style/DialogStyle" />
 
         <activity
-            android:name="com.handydev.financier.activity.BlotterTotalsDetailsActivity"
+            android:name="com.agappsproduction.finanziere.activity.BlotterTotalsDetailsActivity"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:label="@string/totals"
             android:theme="@style/DialogStyle" />
 
         <activity
-            android:name="com.handydev.financier.activity.BudgetListTotalsDetailsActivity"
+            android:name="com.agappsproduction.finanziere.activity.BudgetListTotalsDetailsActivity"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:label="@string/totals"
             android:theme="@style/DialogStyle" />
 
         <activity
-            android:name="com.handydev.financier.activity.PurgeAccountActivity"
+            android:name="com.agappsproduction.finanziere.activity.PurgeAccountActivity"
             android:label="@string/delete_old_transactions" />
 
         <activity android:name="org.achartengine.GraphicalActivity" />
 
         <activity
-            android:name="com.handydev.financier.activity.RequestPermissionActivity_"
+            android:name="com.agappsproduction.finanziere.activity.RequestPermissionActivity_"
             android:label="@string/permissions"
             android:theme="@style/Theme.AppCompat.Dialog" />
 
