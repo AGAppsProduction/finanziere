@@ -21,6 +21,9 @@ import com.handydev.financier.rates.ExchangeRateProviderFactory;
 
 public class MyPreferences {
 
+    /** Google Drive folder used when the user has not chosen one. */
+    public static final String DEFAULT_DRIVE_BACKUP_FOLDER = "Finanziere Backups";
+
     private static final String ENTITY_SELECTOR_LIST = "list";
     private static final String ENTITY_SELECTOR_FILTER = "filter";
 
@@ -289,7 +292,8 @@ public class MyPreferences {
      */
     public static String getBackupFolder(Context context) {
         SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context);
-        return sharedPreferences.getString("backup_folder", null);
+        String folder = sharedPreferences.getString("backup_folder", null);
+        return folder == null || folder.trim().isEmpty() ? DEFAULT_DRIVE_BACKUP_FOLDER : folder.trim();
     }
 
     /**
