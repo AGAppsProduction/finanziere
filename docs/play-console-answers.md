@@ -1,10 +1,10 @@
 # Play Console: answers for every questionnaire (Finanziere 1.0.0)
 
-Checked against the release bundle built from commit `61c92a3` (versionCode 1, versionName 1.0.0, package `com.agappsproduction.finanziere`). Play Console wording changes now and then: read each question and pick the option that matches the answer given here. Where a question depends on a judgement call, the recommended answer comes first and the alternative is explained.
+Checked against the release bundle built from main after PR #8 (versionCode 3, versionName 1.0.0, package `com.agappsproduction.finanziere`). Play Console wording changes now and then: read each question and pick the option that matches the answer given here. Where a question depends on a judgement call, the recommended answer comes first and the alternative is explained.
 
 Facts the answers rest on (verified in the merged release manifest and the bundle):
 
-- Declared permissions: `CAMERA`, `INTERNET`, `RECEIVE_BOOT_COMPLETED`, `VIBRATE`, `WAKE_LOCK`, `USE_FINGERPRINT`, `INSTALL_SHORTCUT`. No storage, contacts, accounts, location, SMS, microphone, phone or advertising-ID (`AD_ID`) permission.
+- Declared permissions: `CAMERA`, `INTERNET`, `RECEIVE_BOOT_COMPLETED`, `POST_NOTIFICATIONS` (reminders on Android 13+), `VIBRATE`, `WAKE_LOCK`, `USE_FINGERPRINT`, `INSTALL_SHORTCUT`. No storage, contacts, accounts, location, SMS, microphone, phone or advertising-ID (`AD_ID`) permission.
 - No ads, analytics, crash-reporting or attribution SDK. Third-party code that talks to the network: Google Play services Sign-In and the Google Drive API client (optional backup), OkHttp (exchange-rate download).
 - No developer server. All data is stored in the app's own database on the phone.
 - No native libraries (pure Java/Kotlin, 64-bit compatible), min SDK 24, target SDK 36.
@@ -101,7 +101,7 @@ Nothing to declare, because the app uses none of the restricted permissions:
 
 | Declaration | Status |
 |---|---|
-| SMS and Call Log permissions | Not used. (`SmsReceiver` exists in the manifest but the app has no SMS permission, so it never receives messages; see section 7.) |
+| SMS and Call Log permissions | Not used. The SMS feature and its receiver were removed from the app. |
 | Photo and video permissions (`READ_MEDIA_*`) | Not used: pictures are chosen with the system photo picker and taken with the system camera app. |
 | All files access (`MANAGE_EXTERNAL_STORAGE`) | Not used. |
 | Exact alarms (`SCHEDULE_EXACT_ALARM` / `USE_EXACT_ALARM`) | Not declared. Reminders use exact alarms when allowed and an inexact alarm otherwise. |
@@ -164,14 +164,21 @@ Translations: the app UI is translated into about 20 languages, but the store li
 - Upload key certificate: SHA-1 `04:85:F0:BA:B7:D8:56:58:1B:6B:4F:62:B0:69:3E:71:2E:21:12:F6`, SHA-256 `DA:2E:84:99:FB:1C:CC:61:D3:C9:FC:29:4B:A3:4E:39:A3:36:48:35:A4:9F:79:1B:D0:B8:95:22:63:BE:8D:55`.
 - After the app exists in Play Console, copy the **App signing key certificate** SHA-1 from *Test and release > App integrity* and add it as one more Android OAuth client in Google Cloud (see `docs/release-and-oauth.md`), otherwise Google Drive backup will fail for people who install from Play.
 - Bundle to upload: `app/build/outputs/bundle/googleplayRelease/app-googleplay-release.aab`. Rebuild it from the final commit right before uploading.
-- Release name: `1.0.0 (1)`.
+- Release name: `1.0.0 (3)` (versionCode must be higher than anything already uploaded; the text is also kept in `fastlane/metadata/android/en-US/changelogs/3.txt`).
 - Release notes (en-US), max 500 characters:
 
 ```
-First release of Finanziere, an open-source personal finance tracker based on Financier and Financisto.
-- Private by design: no ads, no analytics, no crash reporting
-- Optional backup to your own Google Drive
-- New app icon
+<en-US>
+First release of Finanziere, a private, open-source personal finance tracker based on Financier and Financisto.
+• Accounts, budgets, reports and multiple currencies
+• Scheduled transactions with reminders
+• Receipt photos
+• CSV and QIF import and export
+• Local backup and optional Google Drive backup
+• Home-screen widgets, PIN and fingerprint lock
+• No ads, analytics or crash reporting
+Coming from Financier? SMS import and Dropbox backup are not included.
+</en-US>
 ```
 
 ---
@@ -186,10 +193,10 @@ A newly created personal developer account usually has to run a **closed test** 
 
 These are not blockers, but a reviewer or a user might notice them:
 
-1. **`SmsReceiver` is still declared in the manifest** (with the `SMS_RECEIVED` filter) in the Play flavour although the app has no SMS permission. It never fires, and the Permissions Declaration form only triggers on SMS permissions. Removing it from the Play flavour is cleaner and avoids any question.
-2. **Preferences still show an SMS section** (Transaction status, Saving SMS text) that does nothing in the Play build. Hide it or leave it.
+1. **Done:** the SMS feature (receiver, templates, preferences) was removed.
+2. **Done:** reminders ask for the notification permission on Android 13+ and use notification channels.
 3. **`CAMERA` permission:** the picture feature uses the system camera app, which does not need the permission. Removing `CAMERA` from the manifest would remove the camera permission prompt and the "camera" entry from the permissions screen. The code already copes with it either way.
 4. **`allowBackup="true"`:** Android's automatic backup may copy the app's database to the user's Google account (a system feature). It is covered by Google's own privacy terms; mention it in the privacy policy if you want to be exact, or set `allowBackup="false"` if you prefer.
 5. **Donations:** your original goal included a donate option through Google. It is not implemented (the menu item is commented out). Adding it would mean Play Billing in-app products, a payments profile, and changing the "No in-app purchases" answers above.
-6. **Exchange-rate provider with plain `http://`:** `WebserviceXConversionRateDownloader` uses an `http` URL. On target SDK 36 cleartext traffic is blocked by default, so it simply fails; the other providers use HTTPS. Consider removing that provider so the "encrypted in transit" answer is clearly true.
+6. **Done:** the only exchange-rate provider with plain `http://` (WebserviceX) was removed, so all downloads use HTTPS.
 7. **Unit tests** run in GitHub Actions (`.github/workflows/unit-tests.yml`); check that the latest run is green before you promote the build to production.
