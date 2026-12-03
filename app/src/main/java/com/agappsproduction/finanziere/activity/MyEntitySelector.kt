@@ -155,7 +155,7 @@ abstract class MyEntitySelector<T : MyEntity, A : AbstractActivity?> internal co
             Toast.makeText(activity, R.string.no_recent_items, Toast.LENGTH_SHORT).show()
             return
         }
-        val recentAdapter = MyEntityAdapter(activity, R.layout.simple_list_item_single_choice, R.id.text1, recent)
+        val recentAdapter = MyEntityAdapter(activity, android.R.layout.simple_list_item_single_choice, android.R.id.text1, recent)
         x.selectItemId(activity!!, layoutId, labelResId, recentAdapter, MyEntity.indexOf(recent, selectedEntityId))
     }
     private fun clearSelection() {

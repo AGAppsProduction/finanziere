@@ -201,7 +201,7 @@ class CategorySelector<A : AbstractActivity?> @JvmOverloads constructor(private 
             return
         }
         val titles = recent.map { it.getNestedTitle() }
-        val adapter = object : ArrayAdapter<String>(activity!!, R.layout.simple_list_item_single_choice, R.id.text1, titles) {
+        val adapter = object : ArrayAdapter<String>(activity!!, android.R.layout.simple_list_item_single_choice, android.R.id.text1, titles) {
             override fun getItemId(position: Int): Long = recent[position].id
         }
         val selectedPos = recent.indexOfFirst { it.id == selectedCategoryId }
