@@ -22,5 +22,6 @@ Date of the first modified release: 29 November 2026 (Finanziere 1.0.0). Compare
 - Privacy policy link in About now points to https://agappsproduction.com/finanziere/privacy.html.
 - Updated to Android 16 (API 36) with newer Gradle, Android Gradle Plugin and Kotlin; edge-to-edge handling added.
 - New "Load sample data" menu item.
+- Internal Java package renamed from `com.handydev.financier` to `com.agappsproduction.finanziere`; app-lock PIN stored as a salted PBKDF2 hash; automatic Android backup disabled.
 
 The full list of changes is in the git history of this repository, which starts with the unmodified import of Financier 2.0.25.
