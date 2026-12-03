@@ -148,6 +148,7 @@
         <activity
             android:name="com.agappsproduction.finanziere.activity.TransactionActivity"
             android:exported="true"
+            android:taskAffinity="com.agappsproduction.finanziere.quickadd"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:icon="@drawable/icon_transaction"
             android:label="@string/transaction"
@@ -163,6 +164,7 @@
         <activity
             android:name="com.agappsproduction.finanziere.activity.TransferActivity"
             android:exported="true"
+            android:taskAffinity="com.agappsproduction.finanziere.quickadd"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:icon="@drawable/icon_transfer"
             android:label="@string/transfer"
