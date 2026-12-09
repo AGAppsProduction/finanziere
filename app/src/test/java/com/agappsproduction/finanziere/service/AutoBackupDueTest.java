@@ -32,6 +32,15 @@ public class AutoBackupDueTest {
     }
 
     @Test
+    public void should_not_try_again_within_an_hour_of_an_attempt() {
+        long now = date(2026, 12, 9).at(10, 0, 0, 0).asLong();
+        assertTrue(DailyAutoBackupScheduler.mayTryAgain(now, 0));
+        assertFalse(DailyAutoBackupScheduler.mayTryAgain(now, now - 30 * 60 * 1000L));
+        assertTrue(DailyAutoBackupScheduler.mayTryAgain(now, now - 61 * 60 * 1000L));
+        assertTrue(DailyAutoBackupScheduler.mayTryAgain(now, now + 5 * 60 * 1000L));
+    }
+
+    @Test
     public void should_not_be_due_when_no_backup_was_ever_recorded() {
         assertFalse(DailyAutoBackupScheduler.isBackupDue(SIX, date(2026, 12, 9).at(12, 0, 0, 0).asLong(), 0));
     }
