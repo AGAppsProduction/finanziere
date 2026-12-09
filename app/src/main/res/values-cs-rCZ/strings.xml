@@ -656,4 +656,12 @@
   <string name="request_permissions_get_accounts_title">Kontakty</string>
   <string name="request_permissions_get_accounts_description">Potřebné pro zálohování na váš osobní Disk Google.</string>
   <string name="request_permissions_storage_not_granted">Oprávnění k zápisu na externí úložiště nebylo uděleno</string>
+  <string name="show_is_ccard_payment">Zobrazit „Platba kreditní kartou“</string>
+  <string name="show_is_ccard_payment_summary">Zobrazit políčko pro označení plateb kreditní kartou</string>
+  <string name="auto_backup_enabled_summary_at">Zálohovat databázi denně v %1$s</string>
+  <string name="backup_cleanup_enabled">Ponechat jen nejnovější zálohy</string>
+  <string name="backup_cleanup_enabled_summary">Po každé úspěšné záloze smazat starší zálohy ze složky aplikace a z Disku Google</string>
+  <string name="backup_keep_count">Počet ponechaných záloh</string>
+  <string name="backup_keep_count_summary">Ponechává se posledních %1$d záloh</string>
+  <string name="backup_keep_count_invalid">Zadejte celé číslo od %1$d do %2$d</string>
 </resources>

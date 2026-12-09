@@ -15,6 +15,8 @@ import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager.NameNotFoundException;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
+import android.util.Log;
+import com.agappsproduction.finanziere.utils.MyPreferences;
 import com.agappsproduction.finanziere.export.Export;
 import com.agappsproduction.finanziere.utils.Utils;
 
@@ -40,6 +42,20 @@ public class DatabaseExport extends Export {
     @Override
     protected String getExtension() {
         return ".backup";
+    }
+
+    @Override
+    public String export() throws Exception {
+        String fileName = super.export();
+        try {
+            if (MyPreferences.isBackupCleanupEnabled(context)) {
+                BackupRetention.pruneFolder(getBackupFolder(context), MyPreferences.getBackupKeepCount(context));
+            }
+        } catch (Exception e) {
+            // removing old backups must never fail the backup that has just been made
+            Log.e("DatabaseExport", "Unable to remove old backups", e);
+        }
+        return fileName;
     }
 
     @Override

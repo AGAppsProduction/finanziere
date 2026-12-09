@@ -296,6 +296,16 @@
             android:key="auto_backup_warning_enabled"
             android:summary="@string/auto_backup_warning_summary"
             android:title="@string/auto_backup_warning_enabled" />
+        <CheckBoxPreference
+            android:defaultValue="false"
+            android:key="backup_cleanup_enabled"
+            android:summary="@string/backup_cleanup_enabled_summary"
+            android:title="@string/backup_cleanup_enabled" />
+        <EditTextPreference
+            android:defaultValue="7"
+            android:dependency="backup_cleanup_enabled"
+            android:key="backup_keep_count"
+            android:title="@string/backup_keep_count" />
     </PreferenceCategory>
 
     <PreferenceCategory android:title="@string/gdocs_backup">

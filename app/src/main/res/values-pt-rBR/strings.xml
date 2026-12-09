@@ -656,4 +656,12 @@
   <string name="request_permissions_get_accounts_title">Contatos</string>
   <string name="request_permissions_get_accounts_description">Necessário para permitir o backup no seu Google Drive pessoal.</string>
   <string name="request_permissions_storage_not_granted">Permissão de gravação no armazenamento externo não concedida</string>
+  <string name="show_is_ccard_payment">Mostrar “Pagamento de cartão de crédito”</string>
+  <string name="show_is_ccard_payment_summary">Mostrar a caixa de seleção para marcar pagamentos de cartão de crédito</string>
+  <string name="auto_backup_enabled_summary_at">Fazer backup do banco de dados diariamente às %1$s</string>
+  <string name="backup_cleanup_enabled">Manter apenas os backups mais recentes</string>
+  <string name="backup_cleanup_enabled_summary">Após cada backup bem-sucedido, excluir os backups mais antigos da pasta do aplicativo e do Google Drive</string>
+  <string name="backup_keep_count">Número de backups a manter</string>
+  <string name="backup_keep_count_summary">Os %1$d backups mais recentes são mantidos</string>
+  <string name="backup_keep_count_invalid">Digite um número inteiro de %1$d a %2$d</string>
 </resources>

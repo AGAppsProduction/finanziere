@@ -615,4 +615,12 @@
   <string name="request_permissions_get_accounts_title">Kontakter</string>
   <string name="request_permissions_get_accounts_description">Kreves for å sikkerhetskopiere til din personlige Google Disk.</string>
   <string name="request_permissions_storage_not_granted">Tillatelse til å skrive til ekstern lagring er ikke gitt</string>
+  <string name="show_is_ccard_payment">Vis «Kredittkortbetaling»</string>
+  <string name="show_is_ccard_payment_summary">Vis avkrysningsboks for å markere kredittkortbetalinger</string>
+  <string name="auto_backup_enabled_summary_at">Sikkerhetskopier databasen daglig kl. %1$s</string>
+  <string name="backup_cleanup_enabled">Behold bare de nyeste sikkerhetskopiene</string>
+  <string name="backup_cleanup_enabled_summary">Etter hver vellykkede sikkerhetskopi slettes eldre kopier fra appmappen og Google Disk</string>
+  <string name="backup_keep_count">Antall sikkerhetskopier som beholdes</string>
+  <string name="backup_keep_count_summary">De siste %1$d sikkerhetskopiene beholdes</string>
+  <string name="backup_keep_count_invalid">Skriv inn et heltall fra %1$d til %2$d</string>
 </resources>

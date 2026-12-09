@@ -159,6 +159,7 @@ public abstract class AbstractTransactionActivity extends AbstractActivity imple
 
         categorySelector = new CategorySelector<>(this, db, activityLayout);
         categorySelector.setListener(this);
+        categorySelector.setPayeeIdProvider(() -> isShowPayee && payeeSelector != null ? payeeSelector.getSelectedEntityId() : 0L);
         fetchCategories();
 
         long accountId = -1;

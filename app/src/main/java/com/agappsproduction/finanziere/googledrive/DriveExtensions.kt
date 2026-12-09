@@ -88,3 +88,30 @@ fun Drive.listBackupFiles(folderId: String): FileList {
 fun Drive.readFile(fileId: String): ByteArray {
     return files().get(fileId).executeMediaAsInputStream().use { it.readBytes() }
 }
+
+/**
+ * Lists the id and name of every live file that sits directly in the folder [folderId], following all pages.
+ */
+fun Drive.listAllFileNames(folderId: String): List<File> {
+    val result = mutableListOf<File>()
+    var pageToken: String? = null
+    do {
+        val page = files().list()
+                .setSpaces("drive")
+                .setQ("'$folderId' in parents and mimeType != '$DRIVE_FOLDER_MIME_TYPE' and trashed = false")
+                .setFields("nextPageToken,files(id,name)")
+                .setPageSize(200)
+                .setPageToken(pageToken)
+                .execute()
+        page.files?.let { result.addAll(it) }
+        pageToken = page.nextPageToken
+    } while (pageToken != null)
+    return result
+}
+
+/**
+ * Permanently deletes the file [fileId]; the app can only reach files it has created itself.
+ */
+fun Drive.deleteFile(fileId: String) {
+    files().delete(fileId).execute()
+}

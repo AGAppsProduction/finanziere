@@ -1,6 +1,7 @@
 package com.agappsproduction.finanziere.utils;
 
 import android.content.Context;
+import com.agappsproduction.finanziere.backup.BackupRetention;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
@@ -530,6 +531,21 @@ public class MyPreferences {
         return sharedPreferences.getInt("auto_backup_time", 600);
     }
 
+    public static boolean isBackupCleanupEnabled(Context context) {
+        return getBoolean(context, "backup_cleanup_enabled", false);
+    }
+
+    public static int getBackupKeepCount(Context context) {
+        SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context);
+        int count;
+        try {
+            count = Integer.parseInt(sharedPreferences.getString("backup_keep_count", String.valueOf(BackupRetention.DEFAULT_KEEP_COUNT)).trim());
+        } catch (Exception e) {
+            count = -1;
+        }
+        return BackupRetention.sanitizeKeepCount(count);
+    }
+
     public static boolean isCollapseBlotterButtons(Context context) {
         SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context);
         return sharedPreferences.getBoolean("collapse_blotter_buttons", false);
@@ -689,7 +705,8 @@ public class MyPreferences {
     }
 
     public static boolean isGoogleDriveUploadAutoBackups(Context context) {
-        return getBoolean(context, "google_drive_upload_autobackup", false);
+        // the automatic backup follows the visible "Upload Backups" setting
+        return isGoogleDriveUploadBackups(context);
     }
 
     public static long getLastAutobackupCheck(Context context) {

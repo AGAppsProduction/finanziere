@@ -656,4 +656,12 @@
   <string name="request_permissions_get_accounts_title">联系人</string>
   <string name="request_permissions_get_accounts_description">需要此权限以备份到您的个人 Google 云端硬盘。</string>
   <string name="request_permissions_storage_not_granted">未授予写入外部存储的权限</string>
+  <string name="show_is_ccard_payment">显示“信用卡还款”</string>
+  <string name="show_is_ccard_payment_summary">显示用于标记信用卡付款的复选框</string>
+  <string name="auto_backup_enabled_summary_at">每天 %1$s 备份数据库</string>
+  <string name="backup_cleanup_enabled">仅保留最新的备份</string>
+  <string name="backup_cleanup_enabled_summary">每次备份成功后，删除应用文件夹和 Google 云端硬盘中较旧的备份</string>
+  <string name="backup_keep_count">保留的备份数量</string>
+  <string name="backup_keep_count_summary">保留最近的 %1$d 个备份</string>
+  <string name="backup_keep_count_invalid">请输入 %1$d 到 %2$d 之间的整数</string>
 </resources>

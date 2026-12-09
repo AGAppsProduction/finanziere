@@ -658,4 +658,12 @@
   <string name="request_permissions_get_accounts_title">Kontakte</string>
   <string name="request_permissions_get_accounts_description">Erforderlich, um Sicherungen in Ihrem persönlichen Google Drive zu ermöglichen.</string>
   <string name="request_permissions_storage_not_granted">Berechtigung zum Schreiben auf den externen Speicher nicht erteilt</string>
+  <string name="show_is_ccard_payment">„Kreditkartenzahlung“ anzeigen</string>
+  <string name="show_is_ccard_payment_summary">Kontrollkästchen zum Markieren von Kreditkartenzahlungen anzeigen</string>
+  <string name="auto_backup_enabled_summary_at">Datenbank täglich um %1$s sichern</string>
+  <string name="backup_cleanup_enabled">Nur die neuesten Sicherungen behalten</string>
+  <string name="backup_cleanup_enabled_summary">Nach jeder erfolgreichen Sicherung ältere Sicherungen im App-Ordner und in Google Drive löschen</string>
+  <string name="backup_keep_count">Anzahl der zu behaltenden Sicherungen</string>
+  <string name="backup_keep_count_summary">Die neuesten %1$d Sicherungen werden behalten</string>
+  <string name="backup_keep_count_invalid">Geben Sie eine ganze Zahl von %1$d bis %2$d ein</string>
 </resources>

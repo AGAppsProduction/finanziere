@@ -615,4 +615,12 @@
   <string name="request_permissions_get_accounts_title">Kontakty</string>
   <string name="request_permissions_get_accounts_description">Wymagane do tworzenia kopii zapasowych na osobistym Dysku Google.</string>
   <string name="request_permissions_storage_not_granted">Nie przyznano uprawnienia do zapisu w pamięci zewnętrznej</string>
+  <string name="show_is_ccard_payment">Pokaż „Płatność kartą kredytową”</string>
+  <string name="show_is_ccard_payment_summary">Pokaż pole wyboru do oznaczania płatności kartą kredytową</string>
+  <string name="auto_backup_enabled_summary_at">Codziennie o %1$s twórz kopię zapasową bazy danych</string>
+  <string name="backup_cleanup_enabled">Zachowaj tylko najnowsze kopie zapasowe</string>
+  <string name="backup_cleanup_enabled_summary">Po każdej udanej kopii usuń starsze kopie z folderu aplikacji i z Dysku Google</string>
+  <string name="backup_keep_count">Liczba kopii zapasowych do zachowania</string>
+  <string name="backup_keep_count_summary">Zachowywanych jest ostatnich kopii: %1$d</string>
+  <string name="backup_keep_count_invalid">Wpisz liczbę całkowitą od %1$d do %2$d</string>
 </resources>

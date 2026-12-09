@@ -112,6 +112,9 @@ public class FinancierService extends JobIntentService {
     }
 
     private void doAutoBackup() {
+        if (!MyPreferences.isAutoBackupEnabled(this)) {
+            return; // turned off after the alarm was set
+        }
         try {
             try {
                 long t0 = System.currentTimeMillis();

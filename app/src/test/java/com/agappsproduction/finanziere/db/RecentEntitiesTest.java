@@ -75,6 +75,51 @@ public class RecentEntitiesTest extends AbstractDbTest {
         db.getRecentlyUsedIds("title; drop table transactions", 10);
     }
 
+    @Test
+    public void should_list_only_the_categories_used_with_the_payee_newest_first() {
+        com.agappsproduction.finanziere.model.Category food = category("Food");
+        com.agappsproduction.finanziere.model.Category fuel = category("Fuel");
+        com.agappsproduction.finanziere.model.Category gifts = category("Gifts");
+        paymentIn("Shop", food);
+        paymentIn("Shop", fuel);
+        paymentIn("Other", gifts);
+        paymentIn("Shop", food);
+        long shop = db.findEntityByTitle(Payee.class, "Shop").id;
+        assertEquals(java.util.Arrays.asList(food.id, fuel.id), db.getRecentCategoryIdsForPayee(shop, 10));
+    }
+
+    @Test
+    public void should_limit_the_payee_categories_and_ignore_none_and_templates() {
+        List<Long> expected = new ArrayList<>();
+        for (int i = 1; i <= 12; i++) {
+            com.agappsproduction.finanziere.model.Category c = category("C" + i);
+            paymentIn("Shop", c);
+            expected.add(0, c.id);
+        }
+        TransactionBuilder.withDb(db).account(account).amount(-100).payee("Shop").create(); // no category
+        TransactionBuilder.withDb(db).account(account).amount(-100).payee("Shop").category(category("T")).makeTemplate().create();
+        long shop = db.findEntityByTitle(Payee.class, "Shop").id;
+        assertEquals(expected.subList(0, 9), db.getRecentCategoryIdsForPayee(shop, 9));
+        assertEquals(expected, db.getRecentCategoryIdsForPayee(shop, 20));
+    }
+
+    @Test
+    public void should_return_nothing_for_no_payee_or_a_payee_without_history() {
+        paymentIn("Shop", category("Food"));
+        payment("New");
+        assertEquals(0, db.getRecentCategoryIdsForPayee(0, 10).size());
+        assertEquals(0, db.getRecentCategoryIdsForPayee(db.findEntityByTitle(Payee.class, "New").id, 10).size());
+        assertEquals(0, db.getRecentCategoryIdsForPayee(987654, 10).size());
+    }
+
+    private com.agappsproduction.finanziere.model.Category category(String name) {
+        return new com.agappsproduction.finanziere.test.CategoryBuilder(db).withTitle(name).create();
+    }
+
+    private void paymentIn(String payee, com.agappsproduction.finanziere.model.Category category) {
+        TransactionBuilder.withDb(db).account(account).amount(-100).payee(payee).category(category).create();
+    }
+
     private void payment(String payee) {
         TransactionBuilder.withDb(db).account(account).amount(-100).payee(payee).create();
     }

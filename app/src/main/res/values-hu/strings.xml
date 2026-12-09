@@ -656,4 +656,12 @@
   <string name="request_permissions_get_accounts_title">Névjegyek</string>
   <string name="request_permissions_get_accounts_description">A személyes Google Drive-ra történő mentéshez szükséges.</string>
   <string name="request_permissions_storage_not_granted">A külső tárhelyre írási engedély nincs megadva</string>
+  <string name="show_is_ccard_payment">„Hitelkártyás fizetés” megjelenítése</string>
+  <string name="show_is_ccard_payment_summary">Jelölőnégyzet megjelenítése a hitelkártyás fizetések jelöléséhez</string>
+  <string name="auto_backup_enabled_summary_at">Az adatbázis napi mentése ekkor: %1$s</string>
+  <string name="backup_cleanup_enabled">Csak a legutóbbi mentések megtartása</string>
+  <string name="backup_cleanup_enabled_summary">Minden sikeres mentés után a régebbi mentések törlése az alkalmazás mappájából és a Google Drive-ról</string>
+  <string name="backup_keep_count">Megtartandó mentések száma</string>
+  <string name="backup_keep_count_summary">A legutóbbi %1$d mentés marad meg</string>
+  <string name="backup_keep_count_invalid">Adjon meg egy egész számot %1$d és %2$d között</string>
 </resources>

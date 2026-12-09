@@ -781,4 +781,10 @@
     <string name="enable_crash_reporting_summary">Ошибки собираются и отправляются с использованием открытой библиотеки ACRA на наш внутренний сервер Acrarium, без передачи личных данных</string>
 
 
+    <string name="auto_backup_enabled_summary_at">Ежедневно в %1$s создавать резервную копию базы данных</string>
+    <string name="backup_cleanup_enabled">Хранить только последние резервные копии</string>
+    <string name="backup_cleanup_enabled_summary">После каждого успешного копирования удалять старые копии из папки приложения и с Google Диска</string>
+    <string name="backup_keep_count">Сколько резервных копий хранить</string>
+    <string name="backup_keep_count_summary">Хранятся последние резервные копии: %1$d</string>
+    <string name="backup_keep_count_invalid">Введите целое число от %1$d до %2$d</string>
 </resources>

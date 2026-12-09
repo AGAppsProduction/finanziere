@@ -656,4 +656,12 @@
   <string name="request_permissions_get_accounts_title">Contactos</string>
   <string name="request_permissions_get_accounts_description">Necessário para permitir a cópia de segurança no seu Google Drive pessoal.</string>
   <string name="request_permissions_storage_not_granted">Permissão de escrita no armazenamento externo não concedida</string>
+  <string name="show_is_ccard_payment">Mostrar “Pagamento com cartão de crédito”</string>
+  <string name="show_is_ccard_payment_summary">Mostrar a caixa de seleção para assinalar pagamentos com cartão de crédito</string>
+  <string name="auto_backup_enabled_summary_at">Fazer uma cópia de segurança da base de dados diariamente às %1$s</string>
+  <string name="backup_cleanup_enabled">Manter apenas as cópias de segurança mais recentes</string>
+  <string name="backup_cleanup_enabled_summary">Após cada cópia de segurança bem-sucedida, eliminar as mais antigas da pasta da aplicação e do Google Drive</string>
+  <string name="backup_keep_count">Número de cópias de segurança a manter</string>
+  <string name="backup_keep_count_summary">As %1$d cópias de segurança mais recentes são mantidas</string>
+  <string name="backup_keep_count_invalid">Introduza um número inteiro de %1$d a %2$d</string>
 </resources>

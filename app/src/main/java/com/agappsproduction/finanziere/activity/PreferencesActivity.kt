@@ -9,6 +9,12 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.widget.Toast
+import android.text.InputType
+import androidx.preference.EditTextPreference
+import java.util.Calendar
+import com.agappsproduction.finanziere.backup.BackupRetention
+import com.agappsproduction.finanziere.datetime.DateUtils
+import com.agappsproduction.finanziere.service.DailyAutoBackupScheduler
 import android.content.SharedPreferences
 import android.os.Bundle
 import androidx.appcompat.app.AlertDialog
@@ -50,6 +56,45 @@ class PreferencesFragment: PreferenceFragmentCompat(), SharedPreferences.OnShare
 
     override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences?, key: String?) {
         setGDriveBackupFolder()
+        if (key == "auto_backup_enabled") {
+            // schedule (or cancel) right away instead of waiting for the next app start
+            context?.let { DailyAutoBackupScheduler.scheduleNextAutoBackup(it) }
+        }
+    }
+
+    private fun setAutoBackupSummary() {
+        val ctx = context ?: return
+        val hhmm = MyPreferences.getAutoBackupTime(ctx)
+        val time = Calendar.getInstance().apply {
+            set(Calendar.HOUR_OF_DAY, hhmm / 100)
+            set(Calendar.MINUTE, hhmm % 100)
+        }.time
+        preferenceScreen?.findPreference<Preference>("auto_backup_enabled")?.summary =
+            getString(R.string.auto_backup_enabled_summary_at, DateUtils.getTimeFormat(ctx).format(time))
+    }
+
+    private fun setBackupKeepCount() {
+        val pKeep: EditTextPreference? = preferenceScreen?.findPreference("backup_keep_count")
+        val ctx = context ?: return
+        pKeep?.summary = getString(R.string.backup_keep_count_summary, MyPreferences.getBackupKeepCount(ctx))
+        pKeep?.setOnBindEditTextListener { editText ->
+            editText.inputType = InputType.TYPE_CLASS_NUMBER
+            editText.setText(MyPreferences.getBackupKeepCount(ctx).toString())
+            editText.setSelection(editText.text.length)
+        }
+        pKeep?.setOnPreferenceChangeListener { preference, newValue ->
+            val count = BackupRetention.parseKeepCount(newValue as? String)
+            if (count < 0) {
+                // empty, zero, negative or not a number: keep the previous value
+                Toast.makeText(ctx, getString(R.string.backup_keep_count_invalid, BackupRetention.MIN_KEEP_COUNT, BackupRetention.MAX_KEEP_COUNT), Toast.LENGTH_LONG).show()
+                false
+            } else {
+                preference.summary = getString(R.string.backup_keep_count_summary, count)
+                // store the cleaned number (e.g. without spaces)
+                PreferenceManager.getDefaultSharedPreferences(ctx).edit().putString("backup_keep_count", count.toString()).apply()
+                false
+            }
+        }
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -140,6 +185,8 @@ class PreferencesFragment: PreferenceFragmentCompat(), SharedPreferences.OnShare
             )
             useFingerprint?.isEnabled = false
         }
+        setAutoBackupSummary()
+        setBackupKeepCount()
         setCurrentDatabaseBackupFolder()
         enableOpenExchangeApp()
         selectAccount()

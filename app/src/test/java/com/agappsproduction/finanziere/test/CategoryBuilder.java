@@ -62,7 +62,7 @@ public class CategoryBuilder {
         return db.getCategoryWithParent(Category.NO_CATEGORY_ID);
     }
 
-    private CategoryBuilder(DatabaseAdapter db) {
+    public CategoryBuilder(DatabaseAdapter db) {
         this.db = db;
     }
 

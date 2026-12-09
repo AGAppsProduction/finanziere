@@ -85,6 +85,26 @@ public abstract class MyEntityManager extends EntityManager {
         return ids;
     }
 
+    /**
+     * Ids of the categories used with the given payee in transactions, newest first. Only the payee's own
+     * categories are returned: the list is empty for a payee without history (or without a category).
+     */
+    public List<Long> getRecentCategoryIdsForPayee(long payeeId, int limit) {
+        List<Long> ids = new ArrayList<>();
+        if (payeeId <= 0) {
+            return ids;
+        }
+        String sql = "select category_id from " + TRANSACTION_TABLE
+                + " where payee_id = ? and category_id > 0 and is_template = 0"
+                + " group by category_id order by max(_id) desc limit " + Math.max(limit, 0);
+        try (Cursor c = db().rawQuery(sql, new String[]{String.valueOf(payeeId)})) {
+            while (c.moveToNext()) {
+                ids.add(c.getLong(0));
+            }
+        }
+        return ids;
+    }
+
     private static final Set<String> RECENT_COLUMNS = new HashSet<>(Arrays.asList(
             "payee_id", "project_id", "location_id", "category_id"));
 

@@ -656,4 +656,12 @@
   <string name="request_permissions_get_accounts_title">Contacte</string>
   <string name="request_permissions_get_accounts_description">Necesar pentru copia de rezervă pe contul tău personal Google Drive.</string>
   <string name="request_permissions_storage_not_granted">Permisiunea de scriere în stocarea externă nu a fost acordată</string>
+  <string name="show_is_ccard_payment">Afișează „Plată cu cardul de credit”</string>
+  <string name="show_is_ccard_payment_summary">Afișează caseta pentru marcarea plăților cu cardul de credit</string>
+  <string name="auto_backup_enabled_summary_at">Fă zilnic o copie de rezervă a bazei de date la %1$s</string>
+  <string name="backup_cleanup_enabled">Păstrează doar ultimele copii de rezervă</string>
+  <string name="backup_cleanup_enabled_summary">După fiecare copie de rezervă reușită, șterge copiile mai vechi din dosarul aplicației și din Google Drive</string>
+  <string name="backup_keep_count">Numărul de copii de rezervă păstrate</string>
+  <string name="backup_keep_count_summary">Se păstrează ultimele %1$d copii de rezervă</string>
+  <string name="backup_keep_count_invalid">Introduceți un număr întreg între %1$d și %2$d</string>
 </resources>

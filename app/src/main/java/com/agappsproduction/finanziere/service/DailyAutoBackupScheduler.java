@@ -13,6 +13,7 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.util.Log;
+import androidx.core.app.AlarmManagerCompat;
 
 import java.util.Calendar;
 import java.util.Date;
@@ -37,7 +38,17 @@ public class DailyAutoBackupScheduler {
             int hh = hhmm/100;
             int mm = hhmm - 100*hh;
             new DailyAutoBackupScheduler(hh, mm, System.currentTimeMillis()).scheduleBackup(context);
+        } else {
+            cancelAutoBackup(context);
         }
+    }
+
+    /**
+     * Removes the pending alarm, so that turning the auto-backup off really stops it.
+     */
+    public static void cancelAutoBackup(Context context) {
+        AlarmManager service = (AlarmManager)context.getSystemService(Context.ALARM_SERVICE);
+        service.cancel(createPendingIntent(context));
     }
     
     DailyAutoBackupScheduler(int hh, int mm, long now) {
@@ -50,11 +61,12 @@ public class DailyAutoBackupScheduler {
         AlarmManager service = (AlarmManager)context.getSystemService(Context.ALARM_SERVICE);
         PendingIntent pendingIntent = createPendingIntent(context);
         Date scheduledTime = getScheduledTime();
-        service.set(AlarmManager.RTC_WAKEUP, scheduledTime.getTime(), pendingIntent);
+        // may also fire while the device is in Doze, unlike a plain set()
+        AlarmManagerCompat.setAndAllowWhileIdle(service, AlarmManager.RTC_WAKEUP, scheduledTime.getTime(), pendingIntent);
         Log.i("Financier", "Next auto-backup scheduled at "+scheduledTime);
     }
 
-    private PendingIntent createPendingIntent(Context context) {
+    private static PendingIntent createPendingIntent(Context context) {
         Intent intent = new Intent("com.agappsproduction.finanziere.SCHEDULED_BACKUP");
         intent.setClass(context, ScheduledAlarmReceiver.class);
         return PendingIntent.getBroadcast(context, -100, intent, PendingIntent.FLAG_CANCEL_CURRENT | PendingIntent.FLAG_IMMUTABLE);
