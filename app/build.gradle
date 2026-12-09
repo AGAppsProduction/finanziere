@@ -52,7 +52,7 @@ android {
         applicationId "com.agappsproduction.finanziere"
         minSdkVersion 24
         targetSdkVersion 36
-        versionCode 14
+        versionCode 15
         versionName "1.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled true
@@ -112,6 +112,15 @@ android {
     }
 
     namespace 'com.agappsproduction.finanziere'
+
+    bundle {
+        language {
+            // The app has its own language setting, so every translation must be installed. With
+            // language splits Google Play only delivers the languages the device is set to.
+            enableSplit = false
+        }
+    }
+
     lint {
         abortOnError false
         checkReleaseBuilds false
