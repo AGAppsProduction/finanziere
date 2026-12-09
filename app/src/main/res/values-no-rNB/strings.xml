@@ -619,7 +619,7 @@
   <string name="request_permissions_storage_not_granted">Tillatelse til å skrive til ekstern lagring er ikke gitt</string>
   <string name="show_is_ccard_payment">Vis «Kredittkortbetaling»</string>
   <string name="show_is_ccard_payment_summary">Vis avkrysningsboks for å markere kredittkortbetalinger</string>
-  <string name="auto_backup_enabled_summary_at">Sikkerhetskopier databasen daglig kl. %1$s</string>
+  <string name="auto_backup_enabled_summary_at">Sikkerhetskopier databasen daglig etter kl. %1$s</string>
   <string name="backup_cleanup_enabled">Behold bare de nyeste sikkerhetskopiene</string>
   <string name="backup_cleanup_enabled_summary">Etter hver vellykkede sikkerhetskopi slettes eldre kopier fra appmappen og Google Disk</string>
   <string name="backup_keep_count">Antall sikkerhetskopier som beholdes</string>

@@ -28,6 +28,8 @@ import com.agappsproduction.finanziere.utils.MyPreferences;
  */
 public class DailyAutoBackupScheduler {
 
+    private static final long ATTEMPT_PAUSE_MS = 60 * 60 * 1000L;
+
     private final int hh;
     private final int mm;
     private final long now;
@@ -51,11 +53,20 @@ public class DailyAutoBackupScheduler {
         if (!MyPreferences.isAutoBackupEnabled(context)) {
             return;
         }
-        if (isBackupDue(MyPreferences.getAutoBackupTime(context), System.currentTimeMillis(),
-                MyPreferences.getLastAutoBackupSuccess(context))) {
+        long now = System.currentTimeMillis();
+        if (isBackupDue(MyPreferences.getAutoBackupTime(context), now, MyPreferences.getLastAutoBackupSuccess(context))
+                && mayTryAgain(now, MyPreferences.getLastAutoBackupAttempt(context))) {
+            MyPreferences.setLastAutoBackupAttempt(context, now);
             Intent serviceIntent = new Intent(FinancierService.ACTION_AUTO_BACKUP, null, context, FinancierService.class);
             FinancierService.enqueueWork(context, serviceIntent);
         }
+    }
+
+    /**
+     * A failing catch-up backup is not retried more than once an hour, however often the app is opened.
+     */
+    static boolean mayTryAgain(long now, long lastAttempt) {
+        return lastAttempt <= 0 || now - lastAttempt >= ATTEMPT_PAUSE_MS || now < lastAttempt;
     }
 
     /**

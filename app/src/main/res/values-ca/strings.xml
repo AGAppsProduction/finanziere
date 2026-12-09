@@ -658,7 +658,7 @@
   <string name="request_permissions_storage_not_granted">No s\'ha concedit el permís d\'escriptura a l\'emmagatzematge extern</string>
   <string name="show_is_ccard_payment">Mostra «Pagament amb targeta de crèdit»</string>
   <string name="show_is_ccard_payment_summary">Mostra la casella per marcar els pagaments amb targeta de crèdit</string>
-  <string name="auto_backup_enabled_summary_at">Fes una còpia de seguretat de la base de dades cada dia a les %1$s</string>
+  <string name="auto_backup_enabled_summary_at">Fes una còpia de seguretat de la base de dades cada dia després de les %1$s</string>
   <string name="backup_cleanup_enabled">Conserva només les últimes còpies de seguretat</string>
   <string name="backup_cleanup_enabled_summary">Després de cada còpia correcta, elimina les còpies més antigues de la carpeta de l\'aplicació i de Google Drive</string>
   <string name="backup_keep_count">Nombre de còpies a conservar</string>

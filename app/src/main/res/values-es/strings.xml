@@ -658,7 +658,7 @@
   <string name="request_permissions_storage_not_granted">No se concedió el permiso de escritura en el almacenamiento externo</string>
   <string name="show_is_ccard_payment">Mostrar «Pago con tarjeta de crédito»</string>
   <string name="show_is_ccard_payment_summary">Mostrar la casilla para marcar los pagos con tarjeta de crédito</string>
-  <string name="auto_backup_enabled_summary_at">Hacer una copia de seguridad de la base de datos cada día a las %1$s</string>
+  <string name="auto_backup_enabled_summary_at">Hacer una copia de seguridad de la base de datos cada día después de las %1$s</string>
   <string name="backup_cleanup_enabled">Conservar solo las últimas copias de seguridad</string>
   <string name="backup_cleanup_enabled_summary">Tras cada copia correcta, eliminar las copias más antiguas de la carpeta de la aplicación y de Google Drive</string>
   <string name="backup_keep_count">Número de copias de seguridad que conservar</string>

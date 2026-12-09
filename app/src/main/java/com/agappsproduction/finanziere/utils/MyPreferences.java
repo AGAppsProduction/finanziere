@@ -539,6 +539,14 @@ public class MyPreferences {
         PreferenceManager.getDefaultSharedPreferences(context).edit().putLong("auto_backup_last_success", time).apply();
     }
 
+    public static long getLastAutoBackupAttempt(Context context) {
+        return PreferenceManager.getDefaultSharedPreferences(context).getLong("auto_backup_last_attempt", 0);
+    }
+
+    public static void setLastAutoBackupAttempt(Context context, long time) {
+        PreferenceManager.getDefaultSharedPreferences(context).edit().putLong("auto_backup_last_attempt", time).apply();
+    }
+
     public static boolean isBackupCleanupEnabled(Context context) {
         return getBoolean(context, "backup_cleanup_enabled", false);
     }

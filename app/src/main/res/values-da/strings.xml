@@ -619,7 +619,7 @@
   <string name="request_permissions_storage_not_granted">Tilladelse til at skrive på ekstern lagerplads er ikke givet</string>
   <string name="show_is_ccard_payment">Vis »Kreditkortbetaling«</string>
   <string name="show_is_ccard_payment_summary">Vis afkrydsningsfelt til markering af kreditkortbetalinger</string>
-  <string name="auto_backup_enabled_summary_at">Sikkerhedskopiér databasen dagligt kl. %1$s</string>
+  <string name="auto_backup_enabled_summary_at">Sikkerhedskopiér databasen dagligt efter kl. %1$s</string>
   <string name="backup_cleanup_enabled">Behold kun de nyeste sikkerhedskopier</string>
   <string name="backup_cleanup_enabled_summary">Efter hver vellykket sikkerhedskopi slettes ældre kopier fra appens mappe og Google Drev</string>
   <string name="backup_keep_count">Antal sikkerhedskopier, der skal beholdes</string>

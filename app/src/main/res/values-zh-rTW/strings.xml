@@ -694,7 +694,7 @@
     <item>篩選並顯示最近</item>
   </string-array>
   <string name="no_recent_items">尚未使用任何項目</string>
-  <string name="auto_backup_enabled_summary_at">每天 %1$s 備份資料庫</string>
+  <string name="auto_backup_enabled_summary_at">每天 %1$s 之後備份資料庫</string>
   <string name="backup_cleanup_enabled">僅保留最新的備份</string>
   <string name="backup_cleanup_enabled_summary">每次備份成功後，刪除應用程式資料夾和 Google 雲端硬碟中較舊的備份</string>
   <string name="backup_keep_count">保留的備份數量</string>

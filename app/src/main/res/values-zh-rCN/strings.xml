@@ -658,7 +658,7 @@
   <string name="request_permissions_storage_not_granted">未授予写入外部存储的权限</string>
   <string name="show_is_ccard_payment">显示“信用卡还款”</string>
   <string name="show_is_ccard_payment_summary">显示用于标记信用卡付款的复选框</string>
-  <string name="auto_backup_enabled_summary_at">每天 %1$s 备份数据库</string>
+  <string name="auto_backup_enabled_summary_at">每天 %1$s 之后备份数据库</string>
   <string name="backup_cleanup_enabled">仅保留最新的备份</string>
   <string name="backup_cleanup_enabled_summary">每次备份成功后，删除应用文件夹和 Google 云端硬盘中较旧的备份</string>
   <string name="backup_keep_count">保留的备份数量</string>
