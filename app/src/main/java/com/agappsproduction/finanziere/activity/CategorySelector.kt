@@ -190,12 +190,26 @@ class CategorySelector<A : AbstractActivity?> @JvmOverloads constructor(private 
     private val isRecentPick: Boolean
         get() = activity != null && !isMultiSelect() && !isListPick && MyPreferences.isCategorySelectorRecent(activity)
 
+    /** The payee chosen in the transaction, 0 when there is none: its own categories are offered first. */
+    var payeeIdProvider: (() -> Long)? = null
+
+    private fun recentCategories(ids: List<Long>): List<Category> = ids
+            .mapNotNull { CategoriesCache.getCategory(it) }
+            .filter { it.id > 0 }
+            .take(MyEntityManager.RECENT_ENTITIES_COUNT)
+
     private fun pickRecentCategory() {
         db.updateCategoriesCache(false)
-        val recent = db.getRecentlyUsedIds("category_id", MyEntityManager.RECENT_ENTITIES_COUNT * 5)
-                .mapNotNull { CategoriesCache.getCategory(it) }
-                .filter { it.id > 0 }
-                .take(MyEntityManager.RECENT_ENTITIES_COUNT)
+        val payeeId = payeeIdProvider?.invoke() ?: 0L
+        // with a payee: only categories used with it; without history the overall recent list is shown
+        val payeeCategories = if (payeeId > 0) {
+            recentCategories(db.getRecentCategoryIdsForPayee(payeeId, MyEntityManager.RECENT_ENTITIES_COUNT * 5))
+        } else {
+            emptyList()
+        }
+        val recent = payeeCategories.ifEmpty {
+            recentCategories(db.getRecentlyUsedIds("category_id", MyEntityManager.RECENT_ENTITIES_COUNT * 5))
+        }
         if (recent.isEmpty()) {
             Toast.makeText(activity, R.string.no_recent_items, Toast.LENGTH_SHORT).show()
             return

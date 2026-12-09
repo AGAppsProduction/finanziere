@@ -112,6 +112,13 @@ public class FinancierService extends JobIntentService {
     }
 
     private void doAutoBackup() {
+        if (!MyPreferences.isAutoBackupEnabled(this)) {
+            return; // turned off after the alarm was set
+        }
+        if (!DailyAutoBackupScheduler.isBackupDueNow(this)) {
+            scheduleNextAutoBackup(this);
+            return; // already made, e.g. when the app was opened before the postponed alarm
+        }
         try {
             try {
                 long t0 = System.currentTimeMillis();
@@ -132,6 +139,7 @@ public class FinancierService extends JobIntentService {
                 if (successful) {
                     MyPreferences.notifyAutobackupSucceeded(this);
                 }
+                MyPreferences.setLastAutoBackupSuccess(this, System.currentTimeMillis());
             } catch (Exception e) {
                 Log.e(TAG, "Auto-backup unsuccessful", e);
                 MyPreferences.notifyAutobackupFailed(this, e);

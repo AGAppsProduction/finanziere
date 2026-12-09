@@ -12,6 +12,7 @@ import com.google.api.client.json.gson.GsonFactory
 import com.google.api.services.drive.Drive
 import com.google.api.services.drive.DriveScopes
 import com.agappsproduction.finanziere.R
+import com.agappsproduction.finanziere.backup.BackupRetention
 import com.agappsproduction.finanziere.backup.DatabaseExport
 import com.agappsproduction.finanziere.backup.DatabaseImport
 import com.agappsproduction.finanziere.db.DatabaseAdapter
@@ -128,6 +129,26 @@ class GoogleDriveClient(var context: Context) {
     private fun createFile(name: String, contents: ByteArray) {
         val service = connect()
         service.uploadFile(appFolderId!!, name, Export.BACKUP_MIME_TYPE, contents)
+        pruneOldBackups(service, appFolderId!!)
+    }
+
+    /**
+     * Removes the oldest backups from the Drive folder when the clean-up is enabled. Only files that look
+     * like the app's own backups are touched, and a failure here never fails the backup that was just uploaded.
+     */
+    private fun pruneOldBackups(service: Drive, folderId: String) {
+        if (!MyPreferences.isBackupCleanupEnabled(context)) {
+            return
+        }
+        try {
+            val files = service.listAllFileNames(folderId)
+            val byName = files.groupBy { it.name }
+            for (name in BackupRetention.namesToDelete(files.map { it.name }, MyPreferences.getBackupKeepCount(context))) {
+                byName[name]?.forEach { service.deleteFile(it.id) }
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "Unable to remove old backups from Google Drive", e)
+        }
     }
 
     /**

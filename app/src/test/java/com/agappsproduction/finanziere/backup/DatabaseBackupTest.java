@@ -80,6 +80,35 @@ public class DatabaseBackupTest extends AbstractImportExportTest {
         assertAccounts();
     }
 
+    @Test
+    public void should_remove_old_backups_after_a_backup_when_the_cleanup_is_enabled() throws Exception {
+        File folder = Export.getBackupFolder(getContext());
+        String[] old = {"20200101_060000_001.backup", "20200102_060000_001.backup", "20200103_060000_001.backup"};
+        for (String name : old) {
+            assertTrue(new File(folder, name).createNewFile());
+        }
+        assertTrue(new File(folder, "keep-me.txt").createNewFile());
+        androidx.preference.PreferenceManager.getDefaultSharedPreferences(getContext()).edit()
+                .putBoolean("backup_cleanup_enabled", true).putString("backup_keep_count", "2").commit();
+
+        String fileName = backupDatabase(true);
+
+        List<String> left = java.util.Arrays.asList(folder.list());
+        assertTrue(left.contains(fileName));
+        assertTrue(left.contains(old[2]));
+        assertFalse(left.contains(old[1]));
+        assertFalse(left.contains(old[0]));
+        assertTrue(left.contains("keep-me.txt"));
+    }
+
+    @Test
+    public void should_keep_all_backups_when_the_cleanup_is_not_enabled() throws Exception {
+        File folder = Export.getBackupFolder(getContext());
+        assertTrue(new File(folder, "20200101_060000_001.backup").createNewFile());
+        backupDatabase(true);
+        assertTrue(java.util.Arrays.asList(folder.list()).contains("20200101_060000_001.backup"));
+    }
+
     private String backupDatabase(boolean useGzip) throws Exception {
         Context context = getContext();
         DatabaseExport databaseExport = new DatabaseExport(context, db.db(), useGzip);

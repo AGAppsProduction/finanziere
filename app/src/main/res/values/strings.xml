@@ -844,4 +844,10 @@
     <string name="load_sample_data_summary">Add example accounts, categories and transactions to try the app</string>
     <string name="load_sample_data_confirm">This adds three example accounts with categories, transactions and a budget. Your existing data is not changed. You can delete the examples later.</string>
     <string name="load_sample_data_success">Sample data added</string>
+    <string name="auto_backup_enabled_summary_at">Back up the database daily at %1$s</string>
+    <string name="backup_cleanup_enabled">Keep only the latest backups</string>
+    <string name="backup_cleanup_enabled_summary">After each successful backup, delete older backups from the app folder and Google Drive</string>
+    <string name="backup_keep_count">Number of backups to keep</string>
+    <string name="backup_keep_count_summary">The latest %1$d backups are kept</string>
+    <string name="backup_keep_count_invalid">Enter a whole number from %1$d to %2$d</string>
 </resources>
