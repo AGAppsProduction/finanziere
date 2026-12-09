@@ -44,6 +44,53 @@ public class DailyAutoBackupScheduler {
     }
 
     /**
+     * Runs the backup right away when the daily alarm was postponed so far that today's backup is still missing
+     * (for example by the battery saver or app standby).
+     */
+    public static void backupNowIfMissed(Context context) {
+        if (!MyPreferences.isAutoBackupEnabled(context)) {
+            return;
+        }
+        if (isBackupDue(MyPreferences.getAutoBackupTime(context), System.currentTimeMillis(),
+                MyPreferences.getLastAutoBackupSuccess(context))) {
+            Intent serviceIntent = new Intent(FinancierService.ACTION_AUTO_BACKUP, null, context, FinancierService.class);
+            FinancierService.enqueueWork(context, serviceIntent);
+        }
+    }
+
+    /**
+     * The alarm always runs the backup unless one has already been made for the latest scheduled time.
+     */
+    public static boolean isBackupDueNow(Context context) {
+        long last = MyPreferences.getLastAutoBackupSuccess(context);
+        return last <= 0 || isBackupDue(MyPreferences.getAutoBackupTime(context), System.currentTimeMillis(), last);
+    }
+
+    /**
+     * @param hhmm      the backup time, e.g. 600 for 06:00
+     * @param lastSuccess when the last automatic backup succeeded, 0 when unknown (the alarm will make it)
+     * @return true when the latest scheduled time (today's, or yesterday's if it is not reached yet) has passed
+     * without a successful automatic backup after it
+     */
+    static boolean isBackupDue(int hhmm, long now, long lastSuccess) {
+        if (lastSuccess <= 0) {
+            return false;
+        }
+        int hh = hhmm / 100;
+        int mm = hhmm - 100 * hh;
+        Calendar c = Calendar.getInstance();
+        c.setTimeInMillis(now);
+        c.set(Calendar.HOUR_OF_DAY, hh);
+        c.set(Calendar.MINUTE, mm);
+        c.set(Calendar.SECOND, 0);
+        c.set(Calendar.MILLISECOND, 0);
+        if (c.getTimeInMillis() > now) {
+            c.add(Calendar.DAY_OF_MONTH, -1);
+        }
+        return lastSuccess < c.getTimeInMillis();
+    }
+
+    /**
      * Removes the pending alarm, so that turning the auto-backup off really stops it.
      */
     public static void cancelAutoBackup(Context context) {

@@ -47,6 +47,7 @@ import com.agappsproduction.finanziere.utils.NotificationSupport
 import com.agappsproduction.finanziere.protocol.IOnBackPressed
 import com.agappsproduction.finanziere.utils.CurrencyCache
 import com.agappsproduction.finanziere.utils.MyPreferences
+import com.agappsproduction.finanziere.service.DailyAutoBackupScheduler
 import com.agappsproduction.finanziere.utils.PinProtection
 import com.agappsproduction.finanziere.fragments.MenuListFragment
 import org.greenrobot.eventbus.EventBus
@@ -155,6 +156,8 @@ class MainActivity : FragmentActivity() {
             WebViewDialog.checkVersionAndShowWhatsNewIfNeeded(this)
             askNotificationPermissionIfScheduled()
         }
+        // the system may have postponed the daily alarm (battery saver, standby): do not miss the backup
+        DailyAutoBackupScheduler.backupNowIfMissed(this)
         EventBus.getDefault().register(this)
     }
 
