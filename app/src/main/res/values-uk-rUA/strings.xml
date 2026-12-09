@@ -839,4 +839,15 @@
   <string name="backup_keep_count">Кількість резервних копій для збереження</string>
   <string name="backup_keep_count_summary">Зберігаються останні резервні копії: %1$d</string>
   <string name="backup_keep_count_invalid">Введіть ціле число від %1$d до %2$d</string>
+  <string name="restore_from_file">З файлу…</string>
+  <string name="restore_from_file_confirm">Відновити базу даних із вибраного файлу? Усі дані, які зараз є в застосунку, буде замінено.</string>
+  <string name="shortcut_not_supported">Ваш лаунчер не може додавати ярлики із застосунку. Щоб додати застосунок, натисніть і утримуйте головний екран.</string>
+  <string name="notification_channel_transactions">Заплановані транзакції</string>
+  <string name="notification_channel_restored">Відновлені розклади</string>
+  <string name="google_drive_signin_not_registered">Вхід через Google не налаштовано для цієї версії застосунку (помилка 10). Оновіть застосунок або повідомте про проблему.</string>
+  <string name="google_drive_signin_failed">Не вдалося увійти через Google (%1$d: %2$s).</string>
+  <string name="load_sample_data">Завантажити демо-дані</string>
+  <string name="load_sample_data_summary">Додати приклади рахунків, категорій і транзакцій, щоб спробувати застосунок</string>
+  <string name="load_sample_data_confirm">Буде додано три приклади рахунків із категоріями, транзакціями та бюджетом. Ваші дані не зміняться. Приклади можна видалити пізніше.</string>
+  <string name="load_sample_data_success">Демо-дані додано</string>
 </resources>
