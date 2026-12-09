@@ -621,7 +621,7 @@
   <string name="request_permissions_storage_not_granted">L\'autorisation d\'écriture sur le stockage externe n\'a pas été accordée</string>
   <string name="show_is_ccard_payment">Afficher « Paiement par carte de crédit »</string>
   <string name="show_is_ccard_payment_summary">Afficher la case à cocher pour marquer les paiements par carte de crédit</string>
-  <string name="auto_backup_enabled_summary_at">Sauvegarder la base de données chaque jour à %1$s</string>
+  <string name="auto_backup_enabled_summary_at">Sauvegarder la base de données chaque jour après %1$s</string>
   <string name="backup_cleanup_enabled">Ne conserver que les dernières sauvegardes</string>
   <string name="backup_cleanup_enabled_summary">Après chaque sauvegarde réussie, supprimer les anciennes sauvegardes du dossier de l\'application et de Google Drive</string>
   <string name="backup_keep_count">Nombre de sauvegardes à conserver</string>

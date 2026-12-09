@@ -619,7 +619,7 @@
   <string name="request_permissions_storage_not_granted">외부 저장소 쓰기 권한이 허용되지 않았습니다</string>
   <string name="show_is_ccard_payment">‘신용카드 결제’ 표시</string>
   <string name="show_is_ccard_payment_summary">신용카드 결제를 표시하는 체크박스 보이기</string>
-  <string name="auto_backup_enabled_summary_at">매일 %1$s에 데이터베이스 백업</string>
+  <string name="auto_backup_enabled_summary_at">매일 %1$s 이후에 데이터베이스 백업</string>
   <string name="backup_cleanup_enabled">최근 백업만 보관</string>
   <string name="backup_cleanup_enabled_summary">백업이 성공할 때마다 앱 폴더와 Google 드라이브에서 오래된 백업을 삭제합니다</string>
   <string name="backup_keep_count">보관할 백업 개수</string>

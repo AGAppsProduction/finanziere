@@ -658,7 +658,7 @@
   <string name="request_permissions_storage_not_granted">Povolenie na zápis na externé úložisko nebolo udelené</string>
   <string name="show_is_ccard_payment">Zobraziť „Platba kreditnou kartou“</string>
   <string name="show_is_ccard_payment_summary">Zobraziť začiarkavacie políčko na označenie platieb kreditnou kartou</string>
-  <string name="auto_backup_enabled_summary_at">Zálohovať databázu denne o %1$s</string>
+  <string name="auto_backup_enabled_summary_at">Zálohovať databázu denne po %1$s</string>
   <string name="backup_cleanup_enabled">Ponechať iba najnovšie zálohy</string>
   <string name="backup_cleanup_enabled_summary">Po každej úspešnej zálohe odstrániť staršie zálohy z priečinka aplikácie a z Disku Google</string>
   <string name="backup_keep_count">Počet ponechaných záloh</string>

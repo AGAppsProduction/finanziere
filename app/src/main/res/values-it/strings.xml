@@ -658,7 +658,7 @@
   <string name="request_permissions_storage_not_granted">Autorizzazione di scrittura sull\'archiviazione esterna non concessa</string>
   <string name="show_is_ccard_payment">Mostra «Pagamento con carta di credito»</string>
   <string name="show_is_ccard_payment_summary">Mostra la casella per contrassegnare i pagamenti con carta di credito</string>
-  <string name="auto_backup_enabled_summary_at">Esegui il backup del database ogni giorno alle %1$s</string>
+  <string name="auto_backup_enabled_summary_at">Esegui il backup del database ogni giorno dopo le %1$s</string>
   <string name="backup_cleanup_enabled">Conserva solo gli ultimi backup</string>
   <string name="backup_cleanup_enabled_summary">Dopo ogni backup riuscito, elimina i backup più vecchi dalla cartella dell\'app e da Google Drive</string>
   <string name="backup_keep_count">Numero di backup da conservare</string>

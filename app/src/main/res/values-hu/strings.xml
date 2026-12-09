@@ -658,7 +658,7 @@
   <string name="request_permissions_storage_not_granted">A külső tárhelyre írási engedély nincs megadva</string>
   <string name="show_is_ccard_payment">„Hitelkártyás fizetés” megjelenítése</string>
   <string name="show_is_ccard_payment_summary">Jelölőnégyzet megjelenítése a hitelkártyás fizetések jelöléséhez</string>
-  <string name="auto_backup_enabled_summary_at">Az adatbázis napi mentése ekkor: %1$s</string>
+  <string name="auto_backup_enabled_summary_at">Az adatbázis napi mentése %1$s után</string>
   <string name="backup_cleanup_enabled">Csak a legutóbbi mentések megtartása</string>
   <string name="backup_cleanup_enabled_summary">Minden sikeres mentés után a régebbi mentések törlése az alkalmazás mappájából és a Google Drive-ról</string>
   <string name="backup_keep_count">Megtartandó mentések száma</string>
