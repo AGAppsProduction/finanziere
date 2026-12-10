@@ -118,7 +118,7 @@ android {
     }
 }
 
-def AAVersion = '4.7.0'
+def AAVersion = '4.8.0'
 def eventbus_version = '3.3.1'
 
 dependencies {
