@@ -20,6 +20,7 @@ import com.agappsproduction.finanziere.utils.RecurUtils.Recur;
 import com.agappsproduction.finanziere.utils.RecurUtils.RecurInterval;
 import android.content.Context;
 import android.text.format.DateUtils;
+import com.agappsproduction.finanziere.utils.MyPreferences;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -88,7 +89,7 @@ public class BudgetListAdapter extends BaseAdapter {
 		if (r.interval != RecurInterval.NO_RECUR) {
 			sb.append("#").append(b.recurNum+1).append(" ");
 		}
-		sb.append(DateUtils.formatDateRange(context, b.startDate, b.endDate, 
+		sb.append(MyPreferences.formatDateRange(context, b.startDate, b.endDate, 
 				DateUtils.FORMAT_SHOW_TIME|DateUtils.FORMAT_SHOW_DATE|DateUtils.FORMAT_ABBREV_MONTH));
 		v.topView.setText(sb.toString());
 		

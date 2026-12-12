@@ -492,15 +492,44 @@ public class MyPreferences {
     }
 
     public static Context switchLocale(Context context, String locale) {
-        if (DEFAULT.equals(locale)) {
-            return context;
-        } else {
-            String[] a = locale.split("-");
-            String language = a[0];
-            String country = a.length > 1 ? a[1] : null;
-            Locale newLocale = country != null ? new Locale(language, country) : new Locale(language);
-            return switchLocale(context, newLocale);
+        Locale newLocale = parseLocale(locale);
+        return newLocale == null ? context : switchLocale(context, newLocale);
+    }
+
+    /**
+     * @return the locale for a "ui_language" preference value, null for the system default
+     */
+    public static Locale parseLocale(String locale) {
+        if (locale == null || DEFAULT.equals(locale)) {
+            return null;
         }
+        String[] a = locale.split("-");
+        String language = a[0];
+        String country = a.length > 1 ? a[1] : null;
+        return country != null ? new Locale(language, country) : new Locale(language);
+    }
+
+    /**
+     * Android resets the JVM default locale to the system one on configuration changes, after the activities have
+     * set the language chosen in the app. Date formatting by the framework follows the JVM default, so every
+     * formatting call first puts the app language back.
+     */
+    public static void applyUiLanguage(Context context) {
+        SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context);
+        Locale locale = parseLocale(sharedPreferences.getString("ui_language", DEFAULT));
+        if (locale != null && !locale.equals(Locale.getDefault())) {
+            Locale.setDefault(locale);
+        }
+    }
+
+    public static String formatDateTime(Context context, long millis, int flags) {
+        applyUiLanguage(context);
+        return android.text.format.DateUtils.formatDateTime(context, millis, flags);
+    }
+
+    public static String formatDateRange(Context context, long start, long end, int flags) {
+        applyUiLanguage(context);
+        return android.text.format.DateUtils.formatDateRange(context, start, end, flags);
     }
 
     private static Context switchLocale(Context context, Locale locale) {
