@@ -52,7 +52,7 @@ public class Utils {
     }
 
     public static String formatRateDate(Context context, long date) {
-        return android.text.format.DateUtils.formatDateTime(context, date,
+        return MyPreferences.formatDateTime(context, date,
                 android.text.format.DateUtils.FORMAT_SHOW_DATE | android.text.format.DateUtils.FORMAT_ABBREV_MONTH);
     }
 

@@ -205,7 +205,7 @@ public class ReportActivity extends ListActivity implements RefreshSupportedActi
         } else {
             Criteria c = filter.get(ReportColumns.DATETIME);
             if (c != null) {
-                tv.setText(DateUtils.formatDateRange(this, c.getLongValue1(), c.getLongValue2(),
+                tv.setText(MyPreferences.formatDateRange(this, c.getLongValue1(), c.getLongValue2(),
                         DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_TIME | DateUtils.FORMAT_ABBREV_MONTH));
             } else {
                 tv.setText(R.string.no_filter);

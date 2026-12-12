@@ -14,6 +14,7 @@ import android.content.Context;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.text.format.DateUtils;
+import com.agappsproduction.finanziere.utils.MyPreferences;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -161,7 +162,7 @@ public class ScheduledListAdapter extends BaseAdapter {
             if (t.isTemplate == 2 && recurrence != null) {
                 if (t.nextDateTime != null) {
                     long nextDateTime = t.nextDateTime.getTime();
-                    v.bottomView.setText(DateUtils.formatDateTime(context, nextDateTime,
+                    v.bottomView.setText(MyPreferences.formatDateTime(context, nextDateTime,
                             DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_TIME | DateUtils.FORMAT_ABBREV_MONTH));
                 } else {
                     v.bottomView.setText("?");
@@ -170,7 +171,7 @@ public class ScheduledListAdapter extends BaseAdapter {
             } else {
                 long date = t.dateTime;
                 dt.setTime(date);
-                v.bottomView.setText(DateUtils.formatDateTime(context, dt.getTime(),
+                v.bottomView.setText(MyPreferences.formatDateTime(context, dt.getTime(),
                         DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_TIME | DateUtils.FORMAT_ABBREV_MONTH));
             }
         }

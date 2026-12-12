@@ -1,0 +1,3 @@
+• Automatic backup is re-armed at every app start and before each daily run, so it no longer waits for you to open the app
+• Dates in transaction lists, scheduled transactions, budgets and reports follow the app language, not the system language
+• Backup retention, per-payee recent categories and translations as in the previous version
