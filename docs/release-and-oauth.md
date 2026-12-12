@@ -32,6 +32,14 @@ Register one Android OAuth client per certificate, all with package `com.agappsp
 
 The OAuth consent screen needs the home page `https://agappsproduction.com/finanziere/`, the privacy policy and, optionally, `https://agappsproduction.com/finanziere/terms.html`.
 
+## Language splits are disabled
+
+`app/build.gradle` sets `bundle { language { enableSplit = false } }`. The app has its own language setting
+(Preferences, Locale), but Google Play builds a language split only for the languages a device is set to, so
+with the default the setting did nothing for other languages (the UI stayed English). With splits off the
+bundle contains all 19 translations and the setting works on every device. Do not remove it. Density and ABI
+splits are unchanged.
+
 ## Signing key
 
 Same layout as the other apps, outside git, in `C:\Users\agrin\.android-keys\`:
