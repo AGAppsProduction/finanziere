@@ -180,7 +180,7 @@ open class BlotterListAdapter @JvmOverloads constructor(
                 val date = cursor.getLong(BlotterColumns.datetime.ordinal)
                 dt.time = date
                 v.bottomView.text = StringUtil.capitalize(
-                    DateUtils.formatDateTime(
+                    MyPreferences.formatDateTime(
                         context, dt.time,
                         DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_ABBREV_MONTH or DateUtils.FORMAT_SHOW_WEEKDAY or DateUtils.FORMAT_ABBREV_WEEKDAY
                     )

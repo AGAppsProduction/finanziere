@@ -153,7 +153,7 @@ open class DatabaseAdapter(context: Context?) : MyEntityManager(context) {
     }
 
     private fun updateLocationCount(locationId: Long, count: Int) {
-        db().execSQL(LOCATION_COUNT_UPDATE, arrayOf(count, locationId))
+        db().execSQL(LOCATION_COUNT_UPDATE, arrayOf<Any>(count, locationId))
     }
 
     private fun updateLastUsed(t: Transaction?) {

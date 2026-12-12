@@ -14,6 +14,7 @@ import android.database.Cursor;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.text.format.DateUtils;
+import com.agappsproduction.finanziere.utils.MyPreferences;
 import android.view.View;
 import android.widget.ImageButton;
 import android.widget.ListAdapter;
@@ -169,7 +170,7 @@ public class PlannerActivity extends AbstractListActivity {
     private void updateFilterText(WhereFilter filter) {
         Criteria c = filter.get(DatabaseHelper.ReportColumns.DATETIME);
         if (c != null) {
-            filterText.setText(DateUtils.formatDateRange(this, c.getLongValue1(), c.getLongValue2(),
+            filterText.setText(MyPreferences.formatDateRange(this, c.getLongValue1(), c.getLongValue2(),
                     DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_TIME | DateUtils.FORMAT_ABBREV_MONTH));
         } else {
             filterText.setText(R.string.no_filter);

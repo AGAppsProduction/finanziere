@@ -1,0 +1,5 @@
+• Automatic backup is re-armed at every app start and before each daily run, so it no longer waits for you to open the app
+• Dates in lists and reports follow the app language, not the system language
+• Language setting works for all 19 languages
+• Optional cleanup of old backups; recent categories per payee
+• All settings translated

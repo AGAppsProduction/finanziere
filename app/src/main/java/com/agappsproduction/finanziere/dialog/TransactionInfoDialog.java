@@ -200,7 +200,7 @@ public class TransactionInfoDialog {
                         ? R.string.split
                         : (ti.toAccount == null ? R.string.transaction : R.string.transfer);
                 titleLabel.setText(titleId);
-                add(layout, R.string.date, DateUtils.formatDateTime(context, ti.dateTime,
+                add(layout, R.string.date, MyPreferences.formatDateTime(context, ti.dateTime,
                         DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_TIME | DateUtils.FORMAT_SHOW_YEAR),
                         ti.attachedPicture);
             }

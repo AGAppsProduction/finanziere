@@ -10,6 +10,7 @@
  ******************************************************************************/
 package com.agappsproduction.finanziere.activity;
 
+import com.agappsproduction.finanziere.service.DailyAutoBackupScheduler;
 import com.agappsproduction.finanziere.service.FinancierService;
 
 import android.content.Context;
@@ -31,6 +32,8 @@ public class ScheduledAlarmReceiver extends PackageReplaceReceiver {
             requestScheduleAll(context);
             requestScheduleAutoBackup(context);
         } else if (SCHEDULED_BACKUP.equals(action)) {
+            // arm tomorrow's alarm first, so that a failing or postponed job cannot break the daily chain
+            DailyAutoBackupScheduler.scheduleNextAutoBackup(context);
             requestAutoBackup(context);
         } else {
             requestScheduleOne(context, intent);
