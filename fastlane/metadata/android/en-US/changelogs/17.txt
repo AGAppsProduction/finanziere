@@ -1,0 +1,4 @@
+• New: back up and restore your app settings (not your data) from the menu, to the local folder or Google Drive
+• One-time actions: not counted as data backups by automatic backup or cleanup
+• PIN, fingerprint, API key and Google account are never saved
+• Settings screens translated into all languages

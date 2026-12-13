@@ -853,4 +853,17 @@
     <string name="auto_backup_last_run">Останній запуск: %1$s</string>
     <string name="auto_backup_drive_ok">Google Диск: завантажено</string>
     <string name="auto_backup_drive_failed">Google Диск: не вдалося завантажити (%1$s)</string>
+    <string name="backup_settings">Резервна копія налаштувань</string>
+    <string name="backup_settings_summary">Зберегти налаштування застосунку (не дані) у локальне сховище</string>
+    <string name="backup_settings_inprogress">Збереження налаштувань…</string>
+    <string name="restore_settings">Відновити налаштування</string>
+    <string name="restore_settings_summary">Відновити налаштування застосунку з локального сховища</string>
+    <string name="restore_settings_inprogress">Відновлення налаштувань…</string>
+    <string name="restore_settings_success">Налаштування відновлено</string>
+    <string name="restore_settings_from_file_confirm">Відновити налаштування з вибраного файлу? Поточні налаштування буде замінено. Ваші дані не зміняться.</string>
+    <string name="backup_settings_online_google_drive">Резервна копія налаштувань у Google Диск</string>
+    <string name="backup_settings_online_google_drive_summary">Зберегти налаштування застосунку в Google Диск</string>
+    <string name="restore_settings_online_google_drive">Відновлення налаштувань із Google Диска</string>
+    <string name="restore_settings_online_google_drive_summary">Відновити налаштування застосунку з Google Диска</string>
+    <string name="restore_settings_none_on_drive">На Google Диску не знайдено копій налаштувань</string>
 </resources>

@@ -247,6 +247,16 @@ class MainActivity : FragmentActivity() {
             if (resultCode == Activity.RESULT_OK && uri != null) {
                 confirmRestoreFromFile(uri)
             }
+        } else if (requestCode == MenuListItem.ACTIVITY_RESTORE_SETTINGS_FROM_FILE) {
+            val uri = data?.data
+            if (resultCode == Activity.RESULT_OK && uri != null) {
+                android.app.AlertDialog.Builder(this)
+                    .setTitle(R.string.restore_settings)
+                    .setMessage(R.string.restore_settings_from_file_confirm)
+                    .setPositiveButton(R.string.restore) { _, _ -> MenuListItem.runSettingsRestore(this, uri.toString()) }
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show()
+            }
         } else {
             for(fragment in supportFragmentManager.fragments) {
                 if(fragment.isVisible && fragment is MenuListFragment) {

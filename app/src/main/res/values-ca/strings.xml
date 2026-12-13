@@ -787,4 +787,17 @@
     <string name="auto_backup_last_run">Última execució: %1$s</string>
     <string name="auto_backup_drive_ok">Google Drive: pujada correcta</string>
     <string name="auto_backup_drive_failed">Google Drive: ha fallat la pujada (%1$s)</string>
+    <string name="backup_settings">Còpia de seguretat dels paràmetres</string>
+    <string name="backup_settings_summary">Desa els paràmetres de l\'aplicació (no les dades) a l\'emmagatzematge local</string>
+    <string name="backup_settings_inprogress">S\'està fent la còpia dels paràmetres…</string>
+    <string name="restore_settings">Restaura els paràmetres</string>
+    <string name="restore_settings_summary">Restaura els paràmetres de l\'aplicació des de l\'emmagatzematge local</string>
+    <string name="restore_settings_inprogress">S\'estan restaurant els paràmetres…</string>
+    <string name="restore_settings_success">Paràmetres restaurats</string>
+    <string name="restore_settings_from_file_confirm">Voleu restaurar els paràmetres del fitxer triat? Se substituiran els paràmetres actuals. Les dades no canvien.</string>
+    <string name="backup_settings_online_google_drive">Còpia de paràmetres a Google Drive</string>
+    <string name="backup_settings_online_google_drive_summary">Desa els paràmetres de l\'aplicació a Google Drive</string>
+    <string name="restore_settings_online_google_drive">Restauració de paràmetres des de Google Drive</string>
+    <string name="restore_settings_online_google_drive_summary">Restaura els paràmetres de l\'aplicació des de Google Drive</string>
+    <string name="restore_settings_none_on_drive">No s\'ha trobat cap còpia de paràmetres a Google Drive</string>
 </resources>

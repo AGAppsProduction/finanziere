@@ -787,4 +787,17 @@
     <string name="auto_backup_last_run">Última execução: %1$s</string>
     <string name="auto_backup_drive_ok">Google Drive: enviado</string>
     <string name="auto_backup_drive_failed">Google Drive: falha no envio (%1$s)</string>
+    <string name="backup_settings">Backup das configurações</string>
+    <string name="backup_settings_summary">Salvar as configurações do app (não os dados) no armazenamento local</string>
+    <string name="backup_settings_inprogress">Fazendo backup das configurações…</string>
+    <string name="restore_settings">Restaurar configurações</string>
+    <string name="restore_settings_summary">Restaurar as configurações do app a partir do armazenamento local</string>
+    <string name="restore_settings_inprogress">Restaurando as configurações…</string>
+    <string name="restore_settings_success">Configurações restauradas</string>
+    <string name="restore_settings_from_file_confirm">Restaurar as configurações do arquivo escolhido? Isso substitui as configurações atuais. Seus dados não são alterados.</string>
+    <string name="backup_settings_online_google_drive">Backup das configurações no Google Drive</string>
+    <string name="backup_settings_online_google_drive_summary">Salvar as configurações do app no Google Drive</string>
+    <string name="restore_settings_online_google_drive">Restauração das configurações do Google Drive</string>
+    <string name="restore_settings_online_google_drive_summary">Restaurar as configurações do app a partir do Google Drive</string>
+    <string name="restore_settings_none_on_drive">Nenhum backup de configurações encontrado no Google Drive</string>
 </resources>

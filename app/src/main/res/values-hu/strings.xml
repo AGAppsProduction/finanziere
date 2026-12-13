@@ -787,4 +787,17 @@
     <string name="auto_backup_last_run">Utolsó futás: %1$s</string>
     <string name="auto_backup_drive_ok">Google Drive: feltöltve</string>
     <string name="auto_backup_drive_failed">Google Drive: a feltöltés sikertelen (%1$s)</string>
+    <string name="backup_settings">Beállítások mentése</string>
+    <string name="backup_settings_summary">Az alkalmazás beállításainak (nem az adatoknak) mentése a helyi tárhelyre</string>
+    <string name="backup_settings_inprogress">Beállítások mentése…</string>
+    <string name="restore_settings">Beállítások visszaállítása</string>
+    <string name="restore_settings_summary">Az alkalmazás beállításainak visszaállítása a helyi tárhelyről</string>
+    <string name="restore_settings_inprogress">Beállítások visszaállítása…</string>
+    <string name="restore_settings_success">Beállítások visszaállítva</string>
+    <string name="restore_settings_from_file_confirm">Visszaállítja a beállításokat a kiválasztott fájlból? A jelenlegi beállítások felülíródnak. Az adatok nem változnak.</string>
+    <string name="backup_settings_online_google_drive">Beállítások mentése Google Drive-ra</string>
+    <string name="backup_settings_online_google_drive_summary">Az alkalmazás beállításainak mentése Google Drive-ra</string>
+    <string name="restore_settings_online_google_drive">Beállítások visszaállítása Google Drive-ról</string>
+    <string name="restore_settings_online_google_drive_summary">Az alkalmazás beállításainak visszaállítása Google Drive-ról</string>
+    <string name="restore_settings_none_on_drive">Nem található beállításmentés a Google Drive-on</string>
 </resources>

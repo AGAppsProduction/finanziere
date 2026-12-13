@@ -788,4 +788,17 @@
     <string name="auto_backup_last_run">上次執行：%1$s</string>
     <string name="auto_backup_drive_ok">Google 雲端硬碟：已上傳</string>
     <string name="auto_backup_drive_failed">Google 雲端硬碟：上傳失敗（%1$s）</string>
+    <string name="backup_settings">備份設定</string>
+    <string name="backup_settings_summary">將應用程式設定（不含資料）儲存到本機儲存空間</string>
+    <string name="backup_settings_inprogress">正在備份設定…</string>
+    <string name="restore_settings">還原設定</string>
+    <string name="restore_settings_summary">從本機儲存空間還原應用程式設定</string>
+    <string name="restore_settings_inprogress">正在還原設定…</string>
+    <string name="restore_settings_success">設定已還原</string>
+    <string name="restore_settings_from_file_confirm">要從所選檔案還原設定嗎？這會取代目前的設定，您的資料不會變更。</string>
+    <string name="backup_settings_online_google_drive">Google Drive 設定備份</string>
+    <string name="backup_settings_online_google_drive_summary">將應用程式設定儲存到 Google Drive</string>
+    <string name="restore_settings_online_google_drive">Google Drive 設定還原</string>
+    <string name="restore_settings_online_google_drive_summary">從 Google Drive 還原應用程式設定</string>
+    <string name="restore_settings_none_on_drive">在 Google Drive 上找不到設定備份</string>
 </resources>

@@ -787,4 +787,17 @@
     <string name="auto_backup_last_run">Poslední spuštění: %1$s</string>
     <string name="auto_backup_drive_ok">Google Drive: nahráno</string>
     <string name="auto_backup_drive_failed">Google Drive: nahrání selhalo (%1$s)</string>
+    <string name="backup_settings">Záloha nastavení</string>
+    <string name="backup_settings_summary">Uložit nastavení aplikace (ne data) do místního úložiště</string>
+    <string name="backup_settings_inprogress">Zálohuji nastavení…</string>
+    <string name="restore_settings">Obnovit nastavení</string>
+    <string name="restore_settings_summary">Obnovit nastavení aplikace z místního úložiště</string>
+    <string name="restore_settings_inprogress">Obnovuji nastavení…</string>
+    <string name="restore_settings_success">Nastavení obnoveno</string>
+    <string name="restore_settings_from_file_confirm">Obnovit nastavení z vybraného souboru? Současné nastavení bude nahrazeno. Vaše data se nezmění.</string>
+    <string name="backup_settings_online_google_drive">Záloha nastavení na Google Drive</string>
+    <string name="backup_settings_online_google_drive_summary">Uložit nastavení aplikace na Google Drive</string>
+    <string name="restore_settings_online_google_drive">Obnovení nastavení z Google Drive</string>
+    <string name="restore_settings_online_google_drive_summary">Obnovit nastavení aplikace z Google Drive</string>
+    <string name="restore_settings_none_on_drive">Na Google Drive nebyla nalezena žádná záloha nastavení</string>
 </resources>

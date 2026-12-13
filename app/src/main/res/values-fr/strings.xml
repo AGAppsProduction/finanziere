@@ -788,4 +788,17 @@
     <string name="auto_backup_last_run">Dernière exécution : %1$s</string>
     <string name="auto_backup_drive_ok">Google Drive : envoyé</string>
     <string name="auto_backup_drive_failed">Google Drive : échec de l\'envoi (%1$s)</string>
+    <string name="backup_settings">Sauvegarder les paramètres</string>
+    <string name="backup_settings_summary">Enregistrer les paramètres de l\'application (pas vos données) dans le stockage local</string>
+    <string name="backup_settings_inprogress">Sauvegarde des paramètres…</string>
+    <string name="restore_settings">Restaurer les paramètres</string>
+    <string name="restore_settings_summary">Restaurer les paramètres de l\'application depuis le stockage local</string>
+    <string name="restore_settings_inprogress">Restauration des paramètres…</string>
+    <string name="restore_settings_success">Paramètres restaurés</string>
+    <string name="restore_settings_from_file_confirm">Restaurer les paramètres depuis le fichier choisi ? Cela remplace les paramètres actuels. Vos données ne sont pas modifiées.</string>
+    <string name="backup_settings_online_google_drive">Sauvegarde des paramètres sur Google Drive</string>
+    <string name="backup_settings_online_google_drive_summary">Enregistrer les paramètres de l\'application sur Google Drive</string>
+    <string name="restore_settings_online_google_drive">Restauration des paramètres depuis Google Drive</string>
+    <string name="restore_settings_online_google_drive_summary">Restaurer les paramètres de l\'application depuis Google Drive</string>
+    <string name="restore_settings_none_on_drive">Aucune sauvegarde de paramètres trouvée sur Google Drive</string>
 </resources>

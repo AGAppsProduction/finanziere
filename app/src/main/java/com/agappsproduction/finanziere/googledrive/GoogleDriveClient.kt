@@ -15,6 +15,7 @@ import com.agappsproduction.finanziere.R
 import com.agappsproduction.finanziere.backup.BackupRetention
 import com.agappsproduction.finanziere.backup.DatabaseExport
 import com.agappsproduction.finanziere.backup.DatabaseImport
+import com.agappsproduction.finanziere.backup.SettingsBackup
 import com.agappsproduction.finanziere.db.DatabaseAdapter
 import com.agappsproduction.finanziere.db.DatabaseAdapter_
 import com.agappsproduction.finanziere.export.Export
@@ -157,6 +158,32 @@ class GoogleDriveClient(var context: Context) {
     fun uploadFile(file: File) {
         createFile(file.name, file.readBytes())
     }
+
+    /**
+     * The settings backups live in their own Drive folder (the data backup folder name plus " Settings"),
+     * so they never appear in the data restore list and the data backup clean-up never sees them.
+     */
+    @Synchronized
+    private fun settingsFolderId(): String {
+        val service = connect()
+        return service.fetchOrCreateFolder(getDriveFolderName() + SettingsBackup.DRIVE_FOLDER_SUFFIX)
+    }
+
+    /** One-time upload of a settings file; errors are passed on to the caller. */
+    fun uploadSettings(name: String, contents: ByteArray) {
+        val service = connect()
+        service.uploadFile(settingsFolderId(), name, SettingsBackup.MIME_TYPE, contents)
+    }
+
+    /** The settings files in Drive, newest first. */
+    fun listSettingsFiles(): List<com.google.api.services.drive.model.File> {
+        val service = connect()
+        return service.listAllFileNames(settingsFolderId())
+                .filter { SettingsBackup.isSettingsFileName(it.name) }
+                .sortedByDescending { it.name }
+    }
+
+    fun readSettingsFile(fileId: String): ByteArray = connect().readFile(fileId)
 
     private fun handleError(e: Exception, resumeRestore: Boolean) {
         Log.e(TAG, "Google Drive operation failed", e)
