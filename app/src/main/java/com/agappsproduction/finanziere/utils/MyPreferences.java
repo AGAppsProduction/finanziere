@@ -576,6 +576,31 @@ public class MyPreferences {
         PreferenceManager.getDefaultSharedPreferences(context).edit().putLong("auto_backup_last_attempt", time).apply();
     }
 
+    /**
+     * @return the name of the local backup whose Google Drive upload has failed and is still to be repeated, or null
+     */
+    public static String getPendingDriveUpload(Context context) {
+        return PreferenceManager.getDefaultSharedPreferences(context).getString("auto_backup_drive_pending", null);
+    }
+
+    public static int getPendingDriveUploadAttempts(Context context) {
+        return PreferenceManager.getDefaultSharedPreferences(context).getInt("auto_backup_drive_attempts", 0);
+    }
+
+    public static void setPendingDriveUpload(Context context, String fileName, int attempts) {
+        PreferenceManager.getDefaultSharedPreferences(context).edit()
+                .putString("auto_backup_drive_pending", fileName)
+                .putInt("auto_backup_drive_attempts", attempts)
+                .apply();
+    }
+
+    public static void clearPendingDriveUpload(Context context) {
+        PreferenceManager.getDefaultSharedPreferences(context).edit()
+                .remove("auto_backup_drive_pending")
+                .remove("auto_backup_drive_attempts")
+                .apply();
+    }
+
     public static boolean isBackupCleanupEnabled(Context context) {
         return getBoolean(context, "backup_cleanup_enabled", false);
     }

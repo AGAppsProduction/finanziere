@@ -44,4 +44,11 @@ public class AutoBackupDueTest {
     public void should_not_be_due_when_no_backup_was_ever_recorded() {
         assertFalse(DailyAutoBackupScheduler.isBackupDue(SIX, date(2026, 12, 9).at(12, 0, 0, 0).asLong(), 0));
     }
+
+    @Test
+    public void should_retry_a_failed_drive_upload_a_limited_number_of_times() {
+        assertTrue(DailyAutoBackupScheduler.mayRetryDriveUpload(1));
+        assertTrue(DailyAutoBackupScheduler.mayRetryDriveUpload(DailyAutoBackupScheduler.MAX_DRIVE_ATTEMPTS - 1));
+        assertFalse(DailyAutoBackupScheduler.mayRetryDriveUpload(DailyAutoBackupScheduler.MAX_DRIVE_ATTEMPTS));
+    }
 }

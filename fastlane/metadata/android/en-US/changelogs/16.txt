@@ -1,2 +1,3 @@
 • What's new now lists the changes of each version in its own section
-• Changes since 1.0.0: automatic backup runs reliably in the morning, backup cleanup option, recent categories per payee, dates follow the app language, all 19 languages work
+• Automatic backup that could not reach Google Drive is retried later and when you open the app
+• Changes since 1.0.0: automatic backup runs in the morning, backup cleanup option, recent categories per payee, dates follow the app language, all 19 languages work

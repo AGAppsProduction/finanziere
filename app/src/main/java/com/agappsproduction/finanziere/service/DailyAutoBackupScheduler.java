@@ -29,6 +29,8 @@ import com.agappsproduction.finanziere.utils.MyPreferences;
 public class DailyAutoBackupScheduler {
 
     private static final long ATTEMPT_PAUSE_MS = 60 * 60 * 1000L;
+    static final long DRIVE_RETRY_DELAY_MS = 20 * 60 * 1000L;
+    static final int MAX_DRIVE_ATTEMPTS = 6;
 
     private final int hh;
     private final int mm;
@@ -60,6 +62,38 @@ public class DailyAutoBackupScheduler {
             Intent serviceIntent = new Intent(FinancierService.ACTION_AUTO_BACKUP, null, context, FinancierService.class);
             FinancierService.enqueueWork(context, serviceIntent);
         }
+        retryDriveUploadIfPending(context);
+    }
+
+    /**
+     * Repeats a failed Google Drive upload of the latest automatic backup, for example when the phone had no
+     * network while it was idle, from the app start too.
+     */
+    public static void retryDriveUploadIfPending(Context context) {
+        if (MyPreferences.getPendingDriveUpload(context) == null) {
+            return;
+        }
+        Intent serviceIntent = new Intent(FinancierService.ACTION_DRIVE_RETRY, null, context, FinancierService.class);
+        FinancierService.enqueueWork(context, serviceIntent);
+    }
+
+    /**
+     * @return true when a failed upload that has been tried {@code attempts} times may be tried once more
+     */
+    static boolean mayRetryDriveUpload(int attempts) {
+        return attempts < MAX_DRIVE_ATTEMPTS;
+    }
+
+    public static void scheduleDriveRetry(Context context) {
+        AlarmManager service = (AlarmManager)context.getSystemService(Context.ALARM_SERVICE);
+        AlarmManagerCompat.setAndAllowWhileIdle(service, AlarmManager.RTC_WAKEUP,
+                System.currentTimeMillis() + DRIVE_RETRY_DELAY_MS, createDriveRetryIntent(context));
+    }
+
+    private static PendingIntent createDriveRetryIntent(Context context) {
+        Intent intent = new Intent("com.agappsproduction.finanziere.DRIVE_RETRY");
+        intent.setClass(context, ScheduledAlarmReceiver.class);
+        return PendingIntent.getBroadcast(context, -101, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
     /**
