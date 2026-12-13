@@ -784,4 +784,7 @@
     <item>按名称</item>
     <item>按金额</item>
   </string-array>
+    <string name="auto_backup_last_run">上次运行：%1$s</string>
+    <string name="auto_backup_drive_ok">Google 云端硬盘：已上传</string>
+    <string name="auto_backup_drive_failed">Google 云端硬盘：上传失败（%1$s）</string>
 </resources>

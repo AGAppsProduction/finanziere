@@ -850,4 +850,7 @@
     <string name="backup_keep_count">Number of backups to keep</string>
     <string name="backup_keep_count_summary">The latest %1$d backups are kept</string>
     <string name="backup_keep_count_invalid">Enter a whole number from %1$d to %2$d</string>
+    <string name="auto_backup_last_run">Last run: %1$s</string>
+    <string name="auto_backup_drive_ok">Google Drive: uploaded</string>
+    <string name="auto_backup_drive_failed">Google Drive: upload failed (%1$s)</string>
 </resources>

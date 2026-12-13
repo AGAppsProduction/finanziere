@@ -784,4 +784,7 @@
     <item>Podle názvu</item>
     <item>Podle částky</item>
   </string-array>
+    <string name="auto_backup_last_run">Poslední spuštění: %1$s</string>
+    <string name="auto_backup_drive_ok">Google Drive: nahráno</string>
+    <string name="auto_backup_drive_failed">Google Drive: nahrání selhalo (%1$s)</string>
 </resources>

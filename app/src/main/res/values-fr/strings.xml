@@ -785,4 +785,7 @@
     <item>Budgets</item>
     <item>Rapports</item>
   </string-array>
+    <string name="auto_backup_last_run">Dernière exécution : %1$s</string>
+    <string name="auto_backup_drive_ok">Google Drive : envoyé</string>
+    <string name="auto_backup_drive_failed">Google Drive : échec de l\'envoi (%1$s)</string>
 </resources>

@@ -784,4 +784,7 @@
     <item>Podľa názvu</item>
     <item>Podľa sumy</item>
   </string-array>
+    <string name="auto_backup_last_run">Posledné spustenie: %1$s</string>
+    <string name="auto_backup_drive_ok">Google Disk: nahrané</string>
+    <string name="auto_backup_drive_failed">Google Disk: nahrávanie zlyhalo (%1$s)</string>
 </resources>

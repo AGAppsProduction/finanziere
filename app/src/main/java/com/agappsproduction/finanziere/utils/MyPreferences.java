@@ -601,6 +601,36 @@ public class MyPreferences {
                 .apply();
     }
 
+    /**
+     * Remembers how the latest automatic backup went, to show it in the settings.
+     *
+     * @param driveError null when the upload to Google Drive worked, otherwise the reason it failed
+     * @param driveUsed  false when the backup is not uploaded to Google Drive at all
+     */
+    public static void setLastAutoBackupResult(Context context, long time, boolean driveUsed, String driveError) {
+        PreferenceManager.getDefaultSharedPreferences(context).edit()
+                .putLong("auto_backup_result_time", time)
+                .putBoolean("auto_backup_result_drive_used", driveUsed)
+                .putString("auto_backup_result_drive_error", driveError)
+                .apply();
+    }
+
+    public static void setLastAutoBackupDriveResult(Context context, String driveError) {
+        setLastAutoBackupResult(context, System.currentTimeMillis(), true, driveError);
+    }
+
+    public static long getLastAutoBackupResultTime(Context context) {
+        return PreferenceManager.getDefaultSharedPreferences(context).getLong("auto_backup_result_time", 0);
+    }
+
+    public static boolean isLastAutoBackupDriveUsed(Context context) {
+        return PreferenceManager.getDefaultSharedPreferences(context).getBoolean("auto_backup_result_drive_used", false);
+    }
+
+    public static String getLastAutoBackupDriveError(Context context) {
+        return PreferenceManager.getDefaultSharedPreferences(context).getString("auto_backup_result_drive_error", null);
+    }
+
     public static boolean isBackupCleanupEnabled(Context context) {
         return getBoolean(context, "backup_cleanup_enabled", false);
     }

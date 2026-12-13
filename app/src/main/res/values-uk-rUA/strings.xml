@@ -850,4 +850,7 @@
   <string name="load_sample_data_summary">Додати приклади рахунків, категорій і транзакцій, щоб спробувати застосунок</string>
   <string name="load_sample_data_confirm">Буде додано три приклади рахунків із категоріями, транзакціями та бюджетом. Ваші дані не зміняться. Приклади можна видалити пізніше.</string>
   <string name="load_sample_data_success">Демо-дані додано</string>
+    <string name="auto_backup_last_run">Останній запуск: %1$s</string>
+    <string name="auto_backup_drive_ok">Google Диск: завантажено</string>
+    <string name="auto_backup_drive_failed">Google Диск: не вдалося завантажити (%1$s)</string>
 </resources>

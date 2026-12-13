@@ -131,6 +131,8 @@ public class FinancierService extends JobIntentService {
                 DatabaseExport export = new DatabaseExport(this, db.db(), true);
                 String fileName = export.export();
                 boolean successful = true;
+                boolean driveUsed = MyPreferences.isGoogleDriveUploadAutoBackups(this);
+                String driveError = null;
                 if (MyPreferences.isGoogleDriveUploadAutoBackups(this)) {
                     try {
                         Export.uploadBackupFileToGoogleDrive(this, fileName);
@@ -138,6 +140,7 @@ public class FinancierService extends JobIntentService {
                     } catch (Exception e) {
                         Log.e(TAG, "Unable to upload auto-backup to Google Drive", e);
                         MyPreferences.notifyAutobackupFailed(this, e);
+                        driveError = String.valueOf(e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName());
                         // the phone may have had no network while it was idle: repeat the upload a bit later
                         MyPreferences.setPendingDriveUpload(this, fileName, 1);
                         DailyAutoBackupScheduler.scheduleDriveRetry(this);
@@ -149,6 +152,7 @@ public class FinancierService extends JobIntentService {
                     MyPreferences.notifyAutobackupSucceeded(this);
                 }
                 MyPreferences.setLastAutoBackupSuccess(this, System.currentTimeMillis());
+                MyPreferences.setLastAutoBackupResult(this, System.currentTimeMillis(), driveUsed, driveError);
             } catch (Exception e) {
                 Log.e(TAG, "Auto-backup unsuccessful", e);
                 MyPreferences.notifyAutobackupFailed(this, e);
@@ -172,11 +176,13 @@ public class FinancierService extends JobIntentService {
         try {
             Export.uploadBackupFileToGoogleDrive(this, fileName);
             MyPreferences.clearPendingDriveUpload(this);
+            MyPreferences.setLastAutoBackupDriveResult(this, null);
             MyPreferences.notifyAutobackupSucceeded(this);
             Log.i(TAG, "Auto-backup uploaded to Google Drive on retry " + (attempts + 1));
         } catch (Exception e) {
             Log.e(TAG, "Retry of the Google Drive upload failed", e);
             MyPreferences.notifyAutobackupFailed(this, e);
+            MyPreferences.setLastAutoBackupDriveResult(this, e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName());
             if (DailyAutoBackupScheduler.mayRetryDriveUpload(attempts + 1)) {
                 MyPreferences.setPendingDriveUpload(this, fileName, attempts + 1);
                 DailyAutoBackupScheduler.scheduleDriveRetry(this);

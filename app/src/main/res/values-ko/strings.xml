@@ -784,4 +784,7 @@
     <item>예산</item>
     <item>보고서</item>
   </string-array>
+    <string name="auto_backup_last_run">마지막 실행: %1$s</string>
+    <string name="auto_backup_drive_ok">Google 드라이브: 업로드됨</string>
+    <string name="auto_backup_drive_failed">Google 드라이브: 업로드 실패 (%1$s)</string>
 </resources>

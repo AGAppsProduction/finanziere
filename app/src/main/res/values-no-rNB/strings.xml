@@ -784,4 +784,7 @@
     <item>Budsjetter</item>
     <item>Rapporter</item>
   </string-array>
+    <string name="auto_backup_last_run">Siste kjøring: %1$s</string>
+    <string name="auto_backup_drive_ok">Google Disk: lastet opp</string>
+    <string name="auto_backup_drive_failed">Google Disk: opplasting mislyktes (%1$s)</string>
 </resources>
