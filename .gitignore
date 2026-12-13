@@ -20,3 +20,6 @@ fastlane/report.xml
 *.jks
 *.keystore
 Keys/
+
+# Kotlin compiler session data
+.kotlin/
