@@ -787,4 +787,17 @@
     <string name="auto_backup_last_run">Última execução: %1$s</string>
     <string name="auto_backup_drive_ok">Google Drive: enviado</string>
     <string name="auto_backup_drive_failed">Google Drive: falha no envio (%1$s)</string>
+    <string name="backup_settings">Cópia de segurança das definições</string>
+    <string name="backup_settings_summary">Guardar as definições da aplicação (não os dados) no armazenamento local</string>
+    <string name="backup_settings_inprogress">A guardar as definições…</string>
+    <string name="restore_settings">Restaurar definições</string>
+    <string name="restore_settings_summary">Restaurar as definições da aplicação a partir do armazenamento local</string>
+    <string name="restore_settings_inprogress">A restaurar as definições…</string>
+    <string name="restore_settings_success">Definições restauradas</string>
+    <string name="restore_settings_from_file_confirm">Restaurar as definições do ficheiro escolhido? Isto substitui as definições atuais. Os seus dados não são alterados.</string>
+    <string name="backup_settings_online_google_drive">Cópia das definições no Google Drive</string>
+    <string name="backup_settings_online_google_drive_summary">Guardar as definições da aplicação no Google Drive</string>
+    <string name="restore_settings_online_google_drive">Restauro das definições do Google Drive</string>
+    <string name="restore_settings_online_google_drive_summary">Restaurar as definições da aplicação a partir do Google Drive</string>
+    <string name="restore_settings_none_on_drive">Nenhuma cópia de definições encontrada no Google Drive</string>
 </resources>

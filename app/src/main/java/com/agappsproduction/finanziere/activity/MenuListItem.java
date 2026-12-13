@@ -14,6 +14,9 @@ import androidx.core.content.FileProvider;
 import com.agappsproduction.finanziere.BuildConfig;
 import com.agappsproduction.finanziere.R;
 import com.agappsproduction.finanziere.backup.Backup;
+import com.agappsproduction.finanziere.backup.SettingsBackup;
+import com.agappsproduction.finanziere.export.SettingsLocalTask;
+import com.agappsproduction.finanziere.googledrive.SettingsDriveActions;
 import com.agappsproduction.finanziere.db.DatabaseAdapter;
 import com.agappsproduction.finanziere.export.BackupExportTask;
 import com.agappsproduction.finanziere.export.BackupImportTask;
@@ -126,6 +129,57 @@ public enum MenuListItem implements SummaryEntityEnum {
                 return;
             }
             EventBus.getDefault().post(new MenuListFragment.StartDriveRestore());
+        }
+    },
+    MENU_SETTINGS_BACKUP(R.string.backup_settings, R.string.backup_settings_summary, R.drawable.actionbar_db_backup) {
+        @Override
+        public void call(Activity activity) {
+            if (isRequestingPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
+                return;
+            }
+            ProgressDialog d = ProgressDialog.show(activity, null, activity.getString(R.string.backup_settings_inprogress), true);
+            new SettingsLocalTask(activity, d, false).execute();
+        }
+    },
+    MENU_SETTINGS_RESTORE(R.string.restore_settings, R.string.restore_settings_summary, R.drawable.actionbar_db_restore) {
+        @Override
+        public void call(final Activity activity) {
+            if (isRequestingPermission(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
+                return;
+            }
+            final String[] files = SettingsBackup.listFiles(Export.getBackupFolder(activity));
+            final String[] selected = new String[1];
+            new AlertDialog.Builder(activity)
+                    .setTitle(R.string.restore_settings)
+                    .setPositiveButton(R.string.restore, (dialog, which) -> {
+                        if (selected[0] != null) {
+                            runSettingsRestore(activity, selected[0]);
+                        }
+                    })
+                    .setNeutralButton(R.string.restore_from_file, (dialog, which) -> {
+                        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                        intent.addCategory(Intent.CATEGORY_OPENABLE);
+                        intent.setType("*/*");
+                        activity.startActivityForResult(intent, ACTIVITY_RESTORE_SETTINGS_FROM_FILE);
+                    })
+                    .setSingleChoiceItems(files, -1, (dialog, which) -> {
+                        if (which >= 0 && which < files.length) {
+                            selected[0] = files[which];
+                        }
+                    })
+                    .show();
+        }
+    },
+    GOOGLE_DRIVE_SETTINGS_BACKUP(R.string.backup_settings_online_google_drive, R.string.backup_settings_online_google_drive_summary, R.drawable.actionbar_google_drive) {
+        @Override
+        public void call(Activity activity) {
+            SettingsDriveActions.backup(activity);
+        }
+    },
+    GOOGLE_DRIVE_SETTINGS_RESTORE(R.string.restore_settings_online_google_drive, R.string.restore_settings_online_google_drive_summary, R.drawable.actionbar_google_drive) {
+        @Override
+        public void call(Activity activity) {
+            SettingsDriveActions.restore(activity);
         }
     },
     MENU_BACKUP_TO(R.string.backup_database_to, R.string.backup_database_to_summary, R.drawable.actionbar_share) {
@@ -254,6 +308,15 @@ public enum MenuListItem implements SummaryEntityEnum {
     public static final int ACTIVITY_QIF_IMPORT = 5;
     public static final int ACTIVITY_CHANGE_PREFERENCES = 6;
     public static final int ACTIVITY_RESTORE_FROM_FILE = 7;
+    public static final int ACTIVITY_RESTORE_SETTINGS_FROM_FILE = 8;
+
+    /** Restores the settings from a local file name or a content:// uri and reloads the screen (language, theme). */
+    public static void runSettingsRestore(Activity activity, String fileOrUri) {
+        ProgressDialog d = ProgressDialog.show(activity, null, activity.getString(R.string.restore_settings_inprogress), true);
+        SettingsLocalTask task = new SettingsLocalTask(activity, d, true);
+        task.setListener(result -> activity.recreate());
+        task.execute(fileOrUri);
+    }
 
     public abstract void call(Activity activity);
 

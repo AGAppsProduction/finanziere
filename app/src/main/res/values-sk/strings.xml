@@ -787,4 +787,17 @@
     <string name="auto_backup_last_run">Posledné spustenie: %1$s</string>
     <string name="auto_backup_drive_ok">Google Disk: nahrané</string>
     <string name="auto_backup_drive_failed">Google Disk: nahrávanie zlyhalo (%1$s)</string>
+    <string name="backup_settings">Záloha nastavení</string>
+    <string name="backup_settings_summary">Uložiť nastavenia aplikácie (nie údaje) do lokálneho úložiska</string>
+    <string name="backup_settings_inprogress">Zálohujem nastavenia…</string>
+    <string name="restore_settings">Obnoviť nastavenia</string>
+    <string name="restore_settings_summary">Obnoviť nastavenia aplikácie z lokálneho úložiska</string>
+    <string name="restore_settings_inprogress">Obnovujem nastavenia…</string>
+    <string name="restore_settings_success">Nastavenia obnovené</string>
+    <string name="restore_settings_from_file_confirm">Obnoviť nastavenia z vybraného súboru? Aktuálne nastavenia sa nahradia. Vaše údaje sa nezmenia.</string>
+    <string name="backup_settings_online_google_drive">Záloha nastavení na Google Drive</string>
+    <string name="backup_settings_online_google_drive_summary">Uložiť nastavenia aplikácie na Google Drive</string>
+    <string name="restore_settings_online_google_drive">Obnovenie nastavení z Google Drive</string>
+    <string name="restore_settings_online_google_drive_summary">Obnoviť nastavenia aplikácie z Google Drive</string>
+    <string name="restore_settings_none_on_drive">Na Google Drive sa nenašla žiadna záloha nastavení</string>
 </resources>

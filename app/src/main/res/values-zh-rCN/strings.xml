@@ -787,4 +787,17 @@
     <string name="auto_backup_last_run">上次运行：%1$s</string>
     <string name="auto_backup_drive_ok">Google 云端硬盘：已上传</string>
     <string name="auto_backup_drive_failed">Google 云端硬盘：上传失败（%1$s）</string>
+    <string name="backup_settings">备份设置</string>
+    <string name="backup_settings_summary">将应用设置（不含数据）保存到本地存储</string>
+    <string name="backup_settings_inprogress">正在备份设置…</string>
+    <string name="restore_settings">恢复设置</string>
+    <string name="restore_settings_summary">从本地存储恢复应用设置</string>
+    <string name="restore_settings_inprogress">正在恢复设置…</string>
+    <string name="restore_settings_success">设置已恢复</string>
+    <string name="restore_settings_from_file_confirm">要从所选文件恢复设置吗？这将替换当前设置，您的数据不会更改。</string>
+    <string name="backup_settings_online_google_drive">Google Drive 设置备份</string>
+    <string name="backup_settings_online_google_drive_summary">将应用设置保存到 Google Drive</string>
+    <string name="restore_settings_online_google_drive">Google Drive 设置恢复</string>
+    <string name="restore_settings_online_google_drive_summary">从 Google Drive 恢复应用设置</string>
+    <string name="restore_settings_none_on_drive">在 Google Drive 上未找到设置备份</string>
 </resources>

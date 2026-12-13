@@ -787,4 +787,17 @@
     <string name="auto_backup_last_run">Última ejecución: %1$s</string>
     <string name="auto_backup_drive_ok">Google Drive: subida correcta</string>
     <string name="auto_backup_drive_failed">Google Drive: error al subir (%1$s)</string>
+    <string name="backup_settings">Copia de seguridad de ajustes</string>
+    <string name="backup_settings_summary">Guardar los ajustes de la aplicación (no sus datos) en el almacenamiento local</string>
+    <string name="backup_settings_inprogress">Guardando los ajustes…</string>
+    <string name="restore_settings">Restaurar ajustes</string>
+    <string name="restore_settings_summary">Restaurar los ajustes de la aplicación desde el almacenamiento local</string>
+    <string name="restore_settings_inprogress">Restaurando los ajustes…</string>
+    <string name="restore_settings_success">Ajustes restaurados</string>
+    <string name="restore_settings_from_file_confirm">¿Restaurar los ajustes desde el archivo elegido? Esto reemplaza los ajustes actuales. Sus datos no cambian.</string>
+    <string name="backup_settings_online_google_drive">Copia de ajustes en Google Drive</string>
+    <string name="backup_settings_online_google_drive_summary">Guardar los ajustes de la aplicación en Google Drive</string>
+    <string name="restore_settings_online_google_drive">Restaurar ajustes desde Google Drive</string>
+    <string name="restore_settings_online_google_drive_summary">Restaurar los ajustes de la aplicación desde Google Drive</string>
+    <string name="restore_settings_none_on_drive">No se encontraron copias de ajustes en Google Drive</string>
 </resources>

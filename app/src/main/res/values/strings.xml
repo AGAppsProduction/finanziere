@@ -853,4 +853,17 @@
     <string name="auto_backup_last_run">Last run: %1$s</string>
     <string name="auto_backup_drive_ok">Google Drive: uploaded</string>
     <string name="auto_backup_drive_failed">Google Drive: upload failed (%1$s)</string>
+    <string name="backup_settings">Backup Settings</string>
+    <string name="backup_settings_summary">Save the app settings (not your data) to the local storage</string>
+    <string name="backup_settings_inprogress">Backing up settings…</string>
+    <string name="restore_settings">Restore Settings</string>
+    <string name="restore_settings_summary">Restore the app settings from the local storage</string>
+    <string name="restore_settings_inprogress">Restoring settings…</string>
+    <string name="restore_settings_success">Settings restored</string>
+    <string name="restore_settings_from_file_confirm">Restore the settings from the chosen file? This replaces the current settings. Your data is not changed.</string>
+    <string name="backup_settings_online_google_drive">Google Drive Settings Backup</string>
+    <string name="backup_settings_online_google_drive_summary">Save the app settings to Google Drive</string>
+    <string name="restore_settings_online_google_drive">Google Drive Settings Restore</string>
+    <string name="restore_settings_online_google_drive_summary">Restore the app settings from Google Drive</string>
+    <string name="restore_settings_none_on_drive">No settings backups found on Google Drive</string>
 </resources>

@@ -787,4 +787,17 @@
     <string name="auto_backup_last_run">Siste kjøring: %1$s</string>
     <string name="auto_backup_drive_ok">Google Disk: lastet opp</string>
     <string name="auto_backup_drive_failed">Google Disk: opplasting mislyktes (%1$s)</string>
+    <string name="backup_settings">Sikkerhetskopier innstillinger</string>
+    <string name="backup_settings_summary">Lagre appens innstillinger (ikke dataene) i det lokale lagret</string>
+    <string name="backup_settings_inprogress">Sikkerhetskopierer innstillinger…</string>
+    <string name="restore_settings">Gjenopprett innstillinger</string>
+    <string name="restore_settings_summary">Gjenopprett appens innstillinger fra det lokale lagret</string>
+    <string name="restore_settings_inprogress">Gjenoppretter innstillinger…</string>
+    <string name="restore_settings_success">Innstillinger gjenopprettet</string>
+    <string name="restore_settings_from_file_confirm">Gjenopprette innstillingene fra den valgte filen? De gjeldende innstillingene erstattes. Dataene dine endres ikke.</string>
+    <string name="backup_settings_online_google_drive">Innstillinger til Google Drive</string>
+    <string name="backup_settings_online_google_drive_summary">Lagre appens innstillinger på Google Drive</string>
+    <string name="restore_settings_online_google_drive">Gjenopprett innstillinger fra Google Drive</string>
+    <string name="restore_settings_online_google_drive_summary">Gjenopprett appens innstillinger fra Google Drive</string>
+    <string name="restore_settings_none_on_drive">Fant ingen sikkerhetskopier av innstillinger på Google Drive</string>
 </resources>

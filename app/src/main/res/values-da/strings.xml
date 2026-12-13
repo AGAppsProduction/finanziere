@@ -787,4 +787,17 @@
     <string name="auto_backup_last_run">Sidste kørsel: %1$s</string>
     <string name="auto_backup_drive_ok">Google Drev: uploadet</string>
     <string name="auto_backup_drive_failed">Google Drev: upload mislykkedes (%1$s)</string>
+    <string name="backup_settings">Sikkerhedskopiér indstillinger</string>
+    <string name="backup_settings_summary">Gem appens indstillinger (ikke dine data) i det lokale lager</string>
+    <string name="backup_settings_inprogress">Sikkerhedskopierer indstillinger…</string>
+    <string name="restore_settings">Gendan indstillinger</string>
+    <string name="restore_settings_summary">Gendan appens indstillinger fra det lokale lager</string>
+    <string name="restore_settings_inprogress">Gendanner indstillinger…</string>
+    <string name="restore_settings_success">Indstillinger gendannet</string>
+    <string name="restore_settings_from_file_confirm">Gendan indstillingerne fra den valgte fil? De nuværende indstillinger erstattes. Dine data ændres ikke.</string>
+    <string name="backup_settings_online_google_drive">Indstillinger til Google Drive</string>
+    <string name="backup_settings_online_google_drive_summary">Gem appens indstillinger på Google Drive</string>
+    <string name="restore_settings_online_google_drive">Gendan indstillinger fra Google Drive</string>
+    <string name="restore_settings_online_google_drive_summary">Gendan appens indstillinger fra Google Drive</string>
+    <string name="restore_settings_none_on_drive">Ingen sikkerhedskopier af indstillinger fundet på Google Drive</string>
 </resources>

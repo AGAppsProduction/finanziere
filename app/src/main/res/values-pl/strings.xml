@@ -787,4 +787,17 @@
     <string name="auto_backup_last_run">Ostatnie uruchomienie: %1$s</string>
     <string name="auto_backup_drive_ok">Dysk Google: przesłano</string>
     <string name="auto_backup_drive_failed">Dysk Google: przesyłanie nie powiodło się (%1$s)</string>
+    <string name="backup_settings">Kopia ustawień</string>
+    <string name="backup_settings_summary">Zapisz ustawienia aplikacji (nie dane) w pamięci lokalnej</string>
+    <string name="backup_settings_inprogress">Tworzenie kopii ustawień…</string>
+    <string name="restore_settings">Przywróć ustawienia</string>
+    <string name="restore_settings_summary">Przywróć ustawienia aplikacji z pamięci lokalnej</string>
+    <string name="restore_settings_inprogress">Przywracanie ustawień…</string>
+    <string name="restore_settings_success">Ustawienia przywrócone</string>
+    <string name="restore_settings_from_file_confirm">Przywrócić ustawienia z wybranego pliku? Obecne ustawienia zostaną zastąpione. Twoje dane nie zmienią się.</string>
+    <string name="backup_settings_online_google_drive">Kopia ustawień na Dysku Google</string>
+    <string name="backup_settings_online_google_drive_summary">Zapisz ustawienia aplikacji na Dysku Google</string>
+    <string name="restore_settings_online_google_drive">Przywracanie ustawień z Dysku Google</string>
+    <string name="restore_settings_online_google_drive_summary">Przywróć ustawienia aplikacji z Dysku Google</string>
+    <string name="restore_settings_none_on_drive">Nie znaleziono kopii ustawień na Dysku Google</string>
 </resources>

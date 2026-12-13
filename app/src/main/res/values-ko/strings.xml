@@ -787,4 +787,17 @@
     <string name="auto_backup_last_run">마지막 실행: %1$s</string>
     <string name="auto_backup_drive_ok">Google 드라이브: 업로드됨</string>
     <string name="auto_backup_drive_failed">Google 드라이브: 업로드 실패 (%1$s)</string>
+    <string name="backup_settings">설정 백업</string>
+    <string name="backup_settings_summary">앱 설정(데이터 제외)을 로컬 저장소에 저장</string>
+    <string name="backup_settings_inprogress">설정을 백업하는 중…</string>
+    <string name="restore_settings">설정 복원</string>
+    <string name="restore_settings_summary">로컬 저장소에서 앱 설정 복원</string>
+    <string name="restore_settings_inprogress">설정을 복원하는 중…</string>
+    <string name="restore_settings_success">설정을 복원했습니다</string>
+    <string name="restore_settings_from_file_confirm">선택한 파일에서 설정을 복원할까요? 현재 설정이 대체됩니다. 데이터는 변경되지 않습니다.</string>
+    <string name="backup_settings_online_google_drive">Google Drive 설정 백업</string>
+    <string name="backup_settings_online_google_drive_summary">앱 설정을 Google Drive에 저장</string>
+    <string name="restore_settings_online_google_drive">Google Drive 설정 복원</string>
+    <string name="restore_settings_online_google_drive_summary">Google Drive에서 앱 설정 복원</string>
+    <string name="restore_settings_none_on_drive">Google Drive에서 설정 백업을 찾을 수 없습니다</string>
 </resources>

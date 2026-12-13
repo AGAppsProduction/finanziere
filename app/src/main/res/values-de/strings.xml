@@ -787,4 +787,17 @@
     <string name="auto_backup_last_run">Letzter Lauf: %1$s</string>
     <string name="auto_backup_drive_ok">Google Drive: hochgeladen</string>
     <string name="auto_backup_drive_failed">Google Drive: Hochladen fehlgeschlagen (%1$s)</string>
+    <string name="backup_settings">Einstellungen sichern</string>
+    <string name="backup_settings_summary">App-Einstellungen (nicht die Daten) im lokalen Speicher sichern</string>
+    <string name="backup_settings_inprogress">Einstellungen werden gesichert…</string>
+    <string name="restore_settings">Einstellungen wiederherstellen</string>
+    <string name="restore_settings_summary">App-Einstellungen aus dem lokalen Speicher wiederherstellen</string>
+    <string name="restore_settings_inprogress">Einstellungen werden wiederhergestellt…</string>
+    <string name="restore_settings_success">Einstellungen wiederhergestellt</string>
+    <string name="restore_settings_from_file_confirm">Einstellungen aus der gewählten Datei wiederherstellen? Die aktuellen Einstellungen werden ersetzt. Ihre Daten bleiben unverändert.</string>
+    <string name="backup_settings_online_google_drive">Einstellungen auf Google Drive sichern</string>
+    <string name="backup_settings_online_google_drive_summary">App-Einstellungen auf Google Drive sichern</string>
+    <string name="restore_settings_online_google_drive">Einstellungen von Google Drive wiederherstellen</string>
+    <string name="restore_settings_online_google_drive_summary">App-Einstellungen von Google Drive wiederherstellen</string>
+    <string name="restore_settings_none_on_drive">Keine Einstellungssicherungen auf Google Drive gefunden</string>
 </resources>
