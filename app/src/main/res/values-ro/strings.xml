@@ -784,4 +784,7 @@
     <item>După nume</item>
     <item>După sumă</item>
   </string-array>
+    <string name="auto_backup_last_run">Ultima rulare: %1$s</string>
+    <string name="auto_backup_drive_ok">Google Drive: încărcat</string>
+    <string name="auto_backup_drive_failed">Google Drive: încărcarea a eșuat (%1$s)</string>
 </resources>

@@ -784,4 +784,7 @@
     <item>Per nome</item>
     <item>Per importo</item>
   </string-array>
+    <string name="auto_backup_last_run">Ultima esecuzione: %1$s</string>
+    <string name="auto_backup_drive_ok">Google Drive: caricato</string>
+    <string name="auto_backup_drive_failed">Google Drive: caricamento non riuscito (%1$s)</string>
 </resources>

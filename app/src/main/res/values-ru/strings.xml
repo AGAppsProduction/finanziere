@@ -805,4 +805,7 @@
     <string name="load_sample_data_summary">Добавить примеры счетов, категорий и транзакций, чтобы попробовать приложение</string>
     <string name="load_sample_data_confirm">Будут добавлены три примера счетов с категориями, транзакциями и бюджетом. Ваши данные не изменятся. Примеры можно удалить позже.</string>
     <string name="load_sample_data_success">Демо-данные добавлены</string>
+    <string name="auto_backup_last_run">Последний запуск: %1$s</string>
+    <string name="auto_backup_drive_ok">Google Диск: загружено</string>
+    <string name="auto_backup_drive_failed">Google Диск: не удалось загрузить (%1$s)</string>
 </resources>

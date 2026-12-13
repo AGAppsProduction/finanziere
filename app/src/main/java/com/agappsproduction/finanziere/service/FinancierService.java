@@ -47,6 +47,8 @@ public class FinancierService extends JobIntentService {
     public static final String ACTION_SCHEDULE_AUTO_BACKUP = "com.agappsproduction.finanziere.ACTION_SCHEDULE_AUTO_BACKUP";
     public static final String ACTION_AUTO_BACKUP = "com.agappsproduction.finanziere.ACTION_AUTO_BACKUP";
 
+    public static final String ACTION_DRIVE_RETRY = "com.agappsproduction.finanziere.ACTION_DRIVE_RETRY";
+
     private static final int RESTORED_NOTIFICATION_ID = 0;
 
     private DatabaseAdapter db;
@@ -89,6 +91,9 @@ public class FinancierService extends JobIntentService {
                 case ACTION_AUTO_BACKUP:
                     doAutoBackup();
                     break;
+                case ACTION_DRIVE_RETRY:
+                    retryDriveUpload();
+                    break;
             }
         }
     }
@@ -126,12 +131,19 @@ public class FinancierService extends JobIntentService {
                 DatabaseExport export = new DatabaseExport(this, db.db(), true);
                 String fileName = export.export();
                 boolean successful = true;
+                boolean driveUsed = MyPreferences.isGoogleDriveUploadAutoBackups(this);
+                String driveError = null;
                 if (MyPreferences.isGoogleDriveUploadAutoBackups(this)) {
                     try {
                         Export.uploadBackupFileToGoogleDrive(this, fileName);
+                        MyPreferences.clearPendingDriveUpload(this);
                     } catch (Exception e) {
                         Log.e(TAG, "Unable to upload auto-backup to Google Drive", e);
                         MyPreferences.notifyAutobackupFailed(this, e);
+                        driveError = String.valueOf(e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName());
+                        // the phone may have had no network while it was idle: repeat the upload a bit later
+                        MyPreferences.setPendingDriveUpload(this, fileName, 1);
+                        DailyAutoBackupScheduler.scheduleDriveRetry(this);
                         successful = false;
                     }
                 }
@@ -140,12 +152,43 @@ public class FinancierService extends JobIntentService {
                     MyPreferences.notifyAutobackupSucceeded(this);
                 }
                 MyPreferences.setLastAutoBackupSuccess(this, System.currentTimeMillis());
+                MyPreferences.setLastAutoBackupResult(this, System.currentTimeMillis(), driveUsed, driveError);
             } catch (Exception e) {
                 Log.e(TAG, "Auto-backup unsuccessful", e);
                 MyPreferences.notifyAutobackupFailed(this, e);
             }
         } finally {
             scheduleNextAutoBackup(this);
+        }
+    }
+
+    private void retryDriveUpload() {
+        String fileName = MyPreferences.getPendingDriveUpload(this);
+        if (fileName == null) {
+            return;
+        }
+        int attempts = MyPreferences.getPendingDriveUploadAttempts(this);
+        if (!MyPreferences.isAutoBackupEnabled(this) || !MyPreferences.isGoogleDriveUploadAutoBackups(this)
+                || !Export.getBackupFile(this, fileName).exists()) {
+            MyPreferences.clearPendingDriveUpload(this);
+            return;
+        }
+        try {
+            Export.uploadBackupFileToGoogleDrive(this, fileName);
+            MyPreferences.clearPendingDriveUpload(this);
+            MyPreferences.setLastAutoBackupDriveResult(this, null);
+            MyPreferences.notifyAutobackupSucceeded(this);
+            Log.i(TAG, "Auto-backup uploaded to Google Drive on retry " + (attempts + 1));
+        } catch (Exception e) {
+            Log.e(TAG, "Retry of the Google Drive upload failed", e);
+            MyPreferences.notifyAutobackupFailed(this, e);
+            MyPreferences.setLastAutoBackupDriveResult(this, e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName());
+            if (DailyAutoBackupScheduler.mayRetryDriveUpload(attempts + 1)) {
+                MyPreferences.setPendingDriveUpload(this, fileName, attempts + 1);
+                DailyAutoBackupScheduler.scheduleDriveRetry(this);
+            } else {
+                MyPreferences.clearPendingDriveUpload(this);
+            }
         }
     }
 

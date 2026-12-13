@@ -784,4 +784,7 @@
     <item>Név szerint</item>
     <item>Összeg szerint</item>
   </string-array>
+    <string name="auto_backup_last_run">Utolsó futás: %1$s</string>
+    <string name="auto_backup_drive_ok">Google Drive: feltöltve</string>
+    <string name="auto_backup_drive_failed">Google Drive: a feltöltés sikertelen (%1$s)</string>
 </resources>

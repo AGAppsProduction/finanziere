@@ -784,4 +784,7 @@
     <item>Per nom</item>
     <item>Per import</item>
   </string-array>
+    <string name="auto_backup_last_run">Última execució: %1$s</string>
+    <string name="auto_backup_drive_ok">Google Drive: pujada correcta</string>
+    <string name="auto_backup_drive_failed">Google Drive: ha fallat la pujada (%1$s)</string>
 </resources>

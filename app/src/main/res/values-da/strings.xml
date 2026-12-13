@@ -784,4 +784,7 @@
     <item>Budgetter</item>
     <item>Rapporter</item>
   </string-array>
+    <string name="auto_backup_last_run">Sidste kørsel: %1$s</string>
+    <string name="auto_backup_drive_ok">Google Drev: uploadet</string>
+    <string name="auto_backup_drive_failed">Google Drev: upload mislykkedes (%1$s)</string>
 </resources>

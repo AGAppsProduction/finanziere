@@ -576,6 +576,61 @@ public class MyPreferences {
         PreferenceManager.getDefaultSharedPreferences(context).edit().putLong("auto_backup_last_attempt", time).apply();
     }
 
+    /**
+     * @return the name of the local backup whose Google Drive upload has failed and is still to be repeated, or null
+     */
+    public static String getPendingDriveUpload(Context context) {
+        return PreferenceManager.getDefaultSharedPreferences(context).getString("auto_backup_drive_pending", null);
+    }
+
+    public static int getPendingDriveUploadAttempts(Context context) {
+        return PreferenceManager.getDefaultSharedPreferences(context).getInt("auto_backup_drive_attempts", 0);
+    }
+
+    public static void setPendingDriveUpload(Context context, String fileName, int attempts) {
+        PreferenceManager.getDefaultSharedPreferences(context).edit()
+                .putString("auto_backup_drive_pending", fileName)
+                .putInt("auto_backup_drive_attempts", attempts)
+                .apply();
+    }
+
+    public static void clearPendingDriveUpload(Context context) {
+        PreferenceManager.getDefaultSharedPreferences(context).edit()
+                .remove("auto_backup_drive_pending")
+                .remove("auto_backup_drive_attempts")
+                .apply();
+    }
+
+    /**
+     * Remembers how the latest automatic backup went, to show it in the settings.
+     *
+     * @param driveError null when the upload to Google Drive worked, otherwise the reason it failed
+     * @param driveUsed  false when the backup is not uploaded to Google Drive at all
+     */
+    public static void setLastAutoBackupResult(Context context, long time, boolean driveUsed, String driveError) {
+        PreferenceManager.getDefaultSharedPreferences(context).edit()
+                .putLong("auto_backup_result_time", time)
+                .putBoolean("auto_backup_result_drive_used", driveUsed)
+                .putString("auto_backup_result_drive_error", driveError)
+                .apply();
+    }
+
+    public static void setLastAutoBackupDriveResult(Context context, String driveError) {
+        setLastAutoBackupResult(context, System.currentTimeMillis(), true, driveError);
+    }
+
+    public static long getLastAutoBackupResultTime(Context context) {
+        return PreferenceManager.getDefaultSharedPreferences(context).getLong("auto_backup_result_time", 0);
+    }
+
+    public static boolean isLastAutoBackupDriveUsed(Context context) {
+        return PreferenceManager.getDefaultSharedPreferences(context).getBoolean("auto_backup_result_drive_used", false);
+    }
+
+    public static String getLastAutoBackupDriveError(Context context) {
+        return PreferenceManager.getDefaultSharedPreferences(context).getString("auto_backup_result_drive_error", null);
+    }
+
     public static boolean isBackupCleanupEnabled(Context context) {
         return getBoolean(context, "backup_cleanup_enabled", false);
     }

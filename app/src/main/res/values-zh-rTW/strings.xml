@@ -785,4 +785,7 @@
     <item>依名稱</item>
     <item>依金額</item>
   </string-array>
+    <string name="auto_backup_last_run">上次執行：%1$s</string>
+    <string name="auto_backup_drive_ok">Google 雲端硬碟：已上傳</string>
+    <string name="auto_backup_drive_failed">Google 雲端硬碟：上傳失敗（%1$s）</string>
 </resources>

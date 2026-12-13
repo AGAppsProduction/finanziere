@@ -22,6 +22,7 @@ import com.agappsproduction.finanziere.service.RecurrenceScheduler;
 public class ScheduledAlarmReceiver extends PackageReplaceReceiver {
 
     private static final String BOOT_COMPLETED = "android.intent.action.BOOT_COMPLETED";
+    private static final String DRIVE_RETRY = "com.agappsproduction.finanziere.DRIVE_RETRY";
     private static final String SCHEDULED_BACKUP = "com.agappsproduction.finanziere.SCHEDULED_BACKUP";
 
     @Override
@@ -35,6 +36,8 @@ public class ScheduledAlarmReceiver extends PackageReplaceReceiver {
             // arm tomorrow's alarm first, so that a failing or postponed job cannot break the daily chain
             DailyAutoBackupScheduler.scheduleNextAutoBackup(context);
             requestAutoBackup(context);
+        } else if (DRIVE_RETRY.equals(action)) {
+            DailyAutoBackupScheduler.retryDriveUploadIfPending(context);
         } else {
             requestScheduleOne(context, intent);
         }

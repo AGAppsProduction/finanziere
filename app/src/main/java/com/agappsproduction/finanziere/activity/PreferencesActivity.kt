@@ -69,8 +69,21 @@ class PreferencesFragment: PreferenceFragmentCompat(), SharedPreferences.OnShare
             set(Calendar.HOUR_OF_DAY, hhmm / 100)
             set(Calendar.MINUTE, hhmm % 100)
         }.time
-        preferenceScreen?.findPreference<Preference>("auto_backup_enabled")?.summary =
-            getString(R.string.auto_backup_enabled_summary_at, DateUtils.getTimeFormat(ctx).format(time))
+        val summary = StringBuilder(getString(R.string.auto_backup_enabled_summary_at, DateUtils.getTimeFormat(ctx).format(time)))
+        val lastRun = MyPreferences.getLastAutoBackupResultTime(ctx)
+        if (lastRun > 0) {
+            val whenText = android.text.format.DateUtils.formatDateTime(ctx, lastRun,
+                android.text.format.DateUtils.FORMAT_SHOW_DATE or android.text.format.DateUtils.FORMAT_SHOW_TIME or android.text.format.DateUtils.FORMAT_ABBREV_MONTH)
+            summary.append("\n").append(getString(R.string.auto_backup_last_run, whenText))
+            if (MyPreferences.isLastAutoBackupDriveUsed(ctx)) {
+                val error = MyPreferences.getLastAutoBackupDriveError(ctx)
+                summary.append("\n").append(
+                    if (error == null) getString(R.string.auto_backup_drive_ok)
+                    else getString(R.string.auto_backup_drive_failed, error)
+                )
+            }
+        }
+        preferenceScreen?.findPreference<Preference>("auto_backup_enabled")?.summary = summary.toString()
     }
 
     private fun setBackupKeepCount() {

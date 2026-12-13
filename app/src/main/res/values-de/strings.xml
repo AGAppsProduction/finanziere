@@ -784,4 +784,7 @@
     <item>Nach Name</item>
     <item>Nach Betrag</item>
   </string-array>
+    <string name="auto_backup_last_run">Letzter Lauf: %1$s</string>
+    <string name="auto_backup_drive_ok">Google Drive: hochgeladen</string>
+    <string name="auto_backup_drive_failed">Google Drive: Hochladen fehlgeschlagen (%1$s)</string>
 </resources>

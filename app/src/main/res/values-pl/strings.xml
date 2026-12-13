@@ -784,4 +784,7 @@
     <item>Budżety</item>
     <item>Raporty</item>
   </string-array>
+    <string name="auto_backup_last_run">Ostatnie uruchomienie: %1$s</string>
+    <string name="auto_backup_drive_ok">Dysk Google: przesłano</string>
+    <string name="auto_backup_drive_failed">Dysk Google: przesyłanie nie powiodło się (%1$s)</string>
 </resources>
