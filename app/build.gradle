@@ -159,7 +159,7 @@ dependencies {
     implementation 'com.squareup.okio:okio:2.9.0'
     implementation "org.greenrobot:eventbus:$eventbus_version"
     kapt "org.greenrobot:eventbus-annotation-processor:$eventbus_version"
-    implementation 'com.wdullaer:materialdatetimepicker:3.6.4'
+    implementation 'com.wdullaer:materialdatetimepicker:4.2.3'
     implementation 'commons-io:commons-io:2.22.0'
     // rxfingerprint was only published on JCenter, which is gone; use the JitPack build
     implementation 'com.github.Mauin:RxFingerprint:v2.2.1'
